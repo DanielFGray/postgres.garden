@@ -96,10 +96,7 @@ export class TooManyRequests extends S.TaggedError<
   { readonly brand: unique symbol }
 >()("TooManyRequests", { message: S.String, retryAfterSeconds: S.Int }, { httpApiStatus: 429 }) {}
 
-/**
- * The submission filled the honeypot, so only a form-filling bot sent it. The
- * message says nothing about why, so the refusal teaches the sender nothing.
- */
+/** The submission filled the honeypot, a field only a form-filling bot fills. */
 export class SpamRefused extends S.TaggedError<SpamRefused, { readonly brand: unique symbol }>()(
   "SpamRefused",
   { message: S.String },

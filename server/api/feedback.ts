@@ -7,8 +7,8 @@ import { Feedback } from "../services/feedback.js";
 
 /**
  * The feedback endpoint. A submission that fills the honeypot is refused with
- * a plain 400 that says nothing about why, and an accepted one becomes one log
- * record with the sender's session attached.
+ * 400 `SpamRefused` and logs nothing, and an accepted one becomes one log
+ * record with the user id of the sender's session attached.
  */
 export const FeedbackApiGroupLive = HttpApiBuilder.group(PgGardenApi, "feedback", (handlers) =>
   handlers.handleAll({
