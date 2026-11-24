@@ -1,10 +1,11 @@
 import { Logger, References } from "effect";
+import type { ReadonlyRecord } from "effect/Record";
 
 /** One line the app logged, with the annotations the fiber carried. */
 export type RecordLine = {
   readonly level: string;
   readonly message: unknown;
-  readonly annotations: Record<string, unknown>;
+  readonly annotations: ReadonlyRecord<string, unknown>;
 };
 
 /**

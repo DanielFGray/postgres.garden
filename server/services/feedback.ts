@@ -32,8 +32,9 @@ export const FEEDBACK_EVENT = "feedback";
  * OpenObserve sees each field as a column.
  */
 export class Feedback extends Context.Service<Feedback>()("postgres-garden/feedback", {
-  make: Effect.gen(function* () {
-    const submit = (record: FeedbackRecord) =>
+  make: Effect.succeed({
+    /** Emits the one log record; nothing else is written, so one submit is one record. */
+    submit: (record: FeedbackRecord) =>
       Effect.logInfo(record.message).pipe(
         Effect.annotateLogs({
           event: FEEDBACK_EVENT,
@@ -44,9 +45,7 @@ export class Feedback extends Context.Service<Feedback>()("postgres-garden/feedb
           app_version: record.appVersion,
           user_id: record.userId,
         }),
-      );
-
-    return { submit } as const;
+      ),
   }),
 }) {
   static readonly layer = Layer.effect(this, this.make);

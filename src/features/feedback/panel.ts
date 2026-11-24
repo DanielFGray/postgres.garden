@@ -7,7 +7,8 @@ import { buildWebviewHtml } from "../webview/hostBridge";
 
 /** What the panel needs to do its one job: send a form and hear the answer. */
 export interface FeedbackPanelDeps {
-  readonly submit: (form: FeedbackForm) => Effect.Effect<void, unknown>;
+  /** Fails with the error the call failed with; the panel reads its message. */
+  readonly submit: (form: FeedbackForm) => Effect.Effect<void, Error>;
 }
 
 export class FeedbackPanelProvider {

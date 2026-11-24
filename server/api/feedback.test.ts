@@ -12,8 +12,8 @@ import { makeTestApi } from "../test/apiHarness.js";
 const { records, clear, layer: recordLogger } = makeRecordLogger();
 
 const post = Effect.fnUntraced(function* (
-  body: unknown,
-  ip: string | undefined = undefined,
+  body: Record<string, string | undefined>,
+  ip?: string,
   cookie = "",
 ) {
   const client = yield* HttpClient.HttpClient;
