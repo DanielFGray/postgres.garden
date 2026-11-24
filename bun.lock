@@ -151,15 +151,15 @@
         "@codingame/monaco-vscode-xml-default-extension": "39.0.4",
         "@codingame/monaco-vscode-yaml-default-extension": "39.0.4",
         "@danielfgray/stompbox": "github:DanielFGray/effect-stompbox#v0.2.0",
-        "@effect/ai-anthropic": "4.1.3",
-        "@effect/ai-openai": "4.1.3",
-        "@effect/ai-openai-compat": "4.1.3",
-        "@effect/ai-openrouter": "4.1.3",
-        "@effect/opentelemetry": "4.1.3",
-        "@effect/platform-browser": "4.1.3",
-        "@effect/platform-bun": "4.1.3",
-        "@effect/platform-node": "4.1.3",
-        "@effect/sql-pg": "4.1.3",
+        "@effect/ai-anthropic": "4.1.5",
+        "@effect/ai-openai": "4.1.5",
+        "@effect/ai-openai-compat": "4.1.5",
+        "@effect/ai-openrouter": "4.1.5",
+        "@effect/opentelemetry": "4.1.5",
+        "@effect/platform-browser": "4.1.5",
+        "@effect/platform-bun": "4.1.5",
+        "@effect/platform-node": "4.1.5",
+        "@effect/sql-pg": "4.1.5",
         "@electric-sql/pglite": "^0.5.17",
         "@electric-sql/pglite-pg_ivm": "0.0.17",
         "@electric-sql/pglite-pg_uuidv7": "0.0.17",
@@ -186,7 +186,7 @@
         "d3": "^7.9.2",
         "d3-flextree": "^2.1.2",
         "dotenv": "^18.0.10",
-        "effect": "4.1.3",
+        "effect": "4.1.5",
         "graphile-migrate": "2.0.0-rc.6",
         "graphile-worker": "^0.18.0",
         "highlight.js": "^11.12.0",
@@ -224,7 +224,7 @@
         "@codingame/monaco-vscode-rollup-vsix-plugin": "39.0.4",
         "@effect/language-service": "^0.87.5",
         "@effect/tsgo": "0.67.7",
-        "@effect/vitest": "4.1.3",
+        "@effect/vitest": "4.1.5",
         "@oxlint/plugins": "1.93.0",
         "@playwright/test": "^1.65.1",
         "@solidjs/vite-plugin": "3.0.1",
@@ -817,27 +817,27 @@
 
     "@danielfgray/stompbox": ["@danielfgray/stompbox@github:DanielFGray/effect-stompbox#fbbc09e", { "peerDependencies": { "@effect/platform-bun": "^4.1.0", "@effect/sql-pg": "^4.1.0", "effect": "^4.1.0", "graphile-worker": "^0.18.0", "html-to-text": "^10.0.1", "kysely": "^0.29.4", "lodash.template": "^4.18.1", "mjml": "^5.4.1", "nodemailer": "^10.5.0" }, "optionalPeers": ["@effect/platform-bun", "@effect/sql-pg", "graphile-worker", "html-to-text", "kysely", "lodash.template", "mjml", "nodemailer"] }, "DanielFGray-effect-stompbox-fbbc09e", "sha512-Icu8nIxv5pHRzWSJ8fgX9r6cKNs8GjZGYwRoRVJQW6e6VFsS6xiP4NMzCKifoUG8aVyUKYOUMQSzf6JxkSVtWA=="],
 
-    "@effect/ai-anthropic": ["@effect/ai-anthropic@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3" } }, "sha512-1zKiI05BChOuMqfnLhmAwTuZcM32QWBYp2pjl5CE8gWpdDc524WREwfaYg9PdQsX8ZA3XAxVWyHlmlSl6KWloA=="],
+    "@effect/ai-anthropic": ["@effect/ai-anthropic@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5" } }, "sha512-rLqL6hm/8J/CXJDNYhbF9g+isyZjiRNtiekL7iUxwflaEGLclXTP31/RxQwEzb6ihGeMMYmJz3yt6+besNaUzg=="],
 
-    "@effect/ai-openai": ["@effect/ai-openai@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3" } }, "sha512-8xzE9mOXJ0Z2hvMvMYVZHHP1AYjTwgw6AW0IMUn1E/Gr0W80KdUL/8wRm0jkFf7zhI6iZSey17iZFiD1HfXiWQ=="],
+    "@effect/ai-openai": ["@effect/ai-openai@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5" } }, "sha512-JucWxv+12K5cV71oMaU0XT97HJLQC4xSbZwT1BEWsT6AX6y2t9jL3LuzNUhczffypifs4RUUtpx9sIzjiAhYbw=="],
 
-    "@effect/ai-openai-compat": ["@effect/ai-openai-compat@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3" } }, "sha512-DzSFjv0Ypest5LYV7gRurhE/HVVd9t5fnBuUJEkfaPUHU620agb8hfdzS40f0xI03+0xPaFUZ0MIpdp6rUPA/Q=="],
+    "@effect/ai-openai-compat": ["@effect/ai-openai-compat@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5" } }, "sha512-FxPZzJTF5e6OxozN7s2BLrUJVpp8hZFmPEjtxV9W/VNMkcqC+9ortfZlAU8PLeuaPQwC1+tAN0fH5eB8kl1oZw=="],
 
-    "@effect/ai-openrouter": ["@effect/ai-openrouter@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3" } }, "sha512-hwU90Flbo4Szk7yRvXU/dJxarR/nmJoK6J42F5b/+I9fyQiFtlmyyXs3LCfL8hKgkfp6zR2LjKYRnPceYoMi5Q=="],
+    "@effect/ai-openrouter": ["@effect/ai-openrouter@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5" } }, "sha512-4x1m+FVlZUugEJMHoUOF/6bEYaqIWXYCC2x3xF8s11543YXX+AqMHIjgUisuX8OLVX4BRW1OxmzlUHgP6P5lUw=="],
 
     "@effect/language-service": ["@effect/language-service@0.87.5", "", { "bin": { "effect-language-service": "cli.js" } }, "sha512-np/zJgk71/PyHxtoqyUKLYcpQhoRBI+L6+1Z0ILk35JSQ/lvXzwlwOwddYZLDkeC4bdF2ukKekqKlla/F88R5w=="],
 
-    "@effect/opentelemetry": ["@effect/opentelemetry@4.1.3", "", { "peerDependencies": { "@opentelemetry/api": ">=1.9.0 <2.0.0", "@opentelemetry/api-logs": ">=0.203.0 <0.300.0", "@opentelemetry/resources": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-logs": ">=0.203.0 <0.300.0", "@opentelemetry/sdk-metrics": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-trace-base": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-trace-node": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-trace-web": ">=2.0.0 <3.0.0", "@opentelemetry/semantic-conventions": ">=1.33.0 <2.0.0", "effect": "^4.1.3" }, "optionalPeers": ["@opentelemetry/api", "@opentelemetry/api-logs", "@opentelemetry/resources", "@opentelemetry/sdk-logs", "@opentelemetry/sdk-metrics", "@opentelemetry/sdk-trace-base", "@opentelemetry/sdk-trace-node", "@opentelemetry/sdk-trace-web"] }, "sha512-gGr3Qj5FL3rrUmxXcVfZV5vMVq9K4ARPHpFVKUYfDl8r47oSilKwtwDg5zJQvPRZeo1hgBwhEy8bZbSwseUoJQ=="],
+    "@effect/opentelemetry": ["@effect/opentelemetry@4.1.5", "", { "peerDependencies": { "@opentelemetry/api": ">=1.9.0 <2.0.0", "@opentelemetry/api-logs": ">=0.203.0 <0.300.0", "@opentelemetry/resources": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-logs": ">=0.203.0 <0.300.0", "@opentelemetry/sdk-metrics": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-trace-base": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-trace-node": ">=2.0.0 <3.0.0", "@opentelemetry/sdk-trace-web": ">=2.0.0 <3.0.0", "@opentelemetry/semantic-conventions": ">=1.33.0 <2.0.0", "effect": "^4.1.5" }, "optionalPeers": ["@opentelemetry/api", "@opentelemetry/api-logs", "@opentelemetry/resources", "@opentelemetry/sdk-logs", "@opentelemetry/sdk-metrics", "@opentelemetry/sdk-trace-base", "@opentelemetry/sdk-trace-node", "@opentelemetry/sdk-trace-web"] }, "sha512-npD5KIkqIh754Rofno3qdKvbAyaNVfl777fTZkdgtUlZE6VycwCng+49aWK+sGpo4B4wKDSQLsbjAoDf/13Wew=="],
 
-    "@effect/platform-browser": ["@effect/platform-browser@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3" } }, "sha512-y2ppxixD2ngd1cMW5bs8KMinz3TTBX6P6n4yTiF3Hap/QHBysIPwbWHBM35Cf+2CS8SyMnLtEyDqnXBgEJ5xCg=="],
+    "@effect/platform-browser": ["@effect/platform-browser@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5" } }, "sha512-48wRnowGMrUtcF8A0xlqPh6HY/01NTYoA9HNwqGRLNGUXbQHbN97zhr6+qvsxJ4seHipjLXazegSwMkUHarPdQ=="],
 
-    "@effect/platform-bun": ["@effect/platform-bun@4.1.3", "", { "dependencies": { "@effect/platform-node-shared": "4.1.3" }, "peerDependencies": { "effect": "^4.1.3" } }, "sha512-ypcQxupTHyJsaJ/LJyCiyknjh7rCq8e961MgD3A3kEzEhH65RLoSBsD6YzzKgV3sjJwAeG8z4jdS3Id+g/7WXA=="],
+    "@effect/platform-bun": ["@effect/platform-bun@4.1.5", "", { "dependencies": { "@effect/platform-node-shared": "4.1.5" }, "peerDependencies": { "effect": "^4.1.5" } }, "sha512-VzUugWhIKQSWp/xtFrYIrCISDcUXWrCFfxSkqg8ul0DZgo23WRqfz+38Y3mJ2NenUv5kUj14FnjLohm2t8ZGCw=="],
 
-    "@effect/platform-node": ["@effect/platform-node@4.1.3", "", { "dependencies": { "@effect/platform-node-shared": "4.1.3", "undici": "^8.12.4" }, "peerDependencies": { "effect": "^4.1.3", "redis": ">=5.1.0 <7.0.0" } }, "sha512-1hT2k2piMmqU3aHnJgVH4zhgmGVCgB1sUw63Pry8/U5QQvehr0ohp9DokSjWXM5MpafQbFv6n+4sEF4I44e+5A=="],
+    "@effect/platform-node": ["@effect/platform-node@4.1.5", "", { "dependencies": { "@effect/platform-node-shared": "4.1.5", "undici": "^8.12.4" }, "peerDependencies": { "effect": "^4.1.5", "redis": ">=5.1.0 <7.0.0" } }, "sha512-tFnRvxF9EKc3oU17sDHj1JeLP+TL/IkaOEl3IUk2EjgMS0x7AWs0ioUXjdNKLb3Z1LdjVfMf/DxsNh9PW5FFAg=="],
 
-    "@effect/platform-node-shared": ["@effect/platform-node-shared@4.1.3", "", { "dependencies": { "@types/ws": "^8.18.2", "ws": "^8.22.1" }, "peerDependencies": { "effect": "^4.1.3" } }, "sha512-zcFjbgWuT66NJHi6cCx8/BywQ/pR8I3wSd4GsNolMjwlvMRDELUodTxEPOhwt+sAVekueFPf1lyCS2I05Svnfw=="],
+    "@effect/platform-node-shared": ["@effect/platform-node-shared@4.1.5", "", { "dependencies": { "@types/ws": "^8.18.2", "ws": "^8.23.0" }, "peerDependencies": { "effect": "^4.1.5" } }, "sha512-JzlrYe4uKaBFTWihBRXo2pDjkUVB39kQpKdGfXdbp7Co5sKT8hbcjOmdB5pg/WOYESdGTddd3fxD4lwlZELbZQ=="],
 
-    "@effect/sql-pg": ["@effect/sql-pg@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3" } }, "sha512-vlpIMCxSSWaYHNCyjy3oPaniXI+aMtCRMF7c+eyCz20OWyLVsTjxO+WoufoATPvzDKDgMBu2pe+F6b/SWqWKpA=="],
+    "@effect/sql-pg": ["@effect/sql-pg@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5" } }, "sha512-Fs/5EmXykN4vKzWES54aRSLts0jBiQn65Y2jnGq//IX8Qj2McB7+WGYwaGNwxXUq4mXvagGWZPNMO0GefwDpQw=="],
 
     "@effect/tsgo": ["@effect/tsgo@0.67.7", "", { "optionalDependencies": { "@effect/tsgo-darwin-arm64": "0.67.7", "@effect/tsgo-darwin-x64": "0.67.7", "@effect/tsgo-linux-arm": "0.67.7", "@effect/tsgo-linux-arm64": "0.67.7", "@effect/tsgo-linux-x64": "0.67.7", "@effect/tsgo-win32-arm64": "0.67.7", "@effect/tsgo-win32-x64": "0.67.7" }, "bin": { "effect-tsgo": "dist/effect-tsgo.cjs" } }, "sha512-1OPkF+7L11BGGonHsgVgfplCqEq0AkoXWcr55hfs4KomhTdRhfSAzuHbRXWoloobVRNF3i7ZgABHm6xeJ5H9Tg=="],
 
@@ -855,7 +855,7 @@
 
     "@effect/tsgo-win32-x64": ["@effect/tsgo-win32-x64@0.67.7", "", { "os": "win32", "cpu": "x64" }, "sha512-42Z+8gL9JR6ntmeAoZXHaJ/5fb+F9i9HMJaa9yY8lBbtns1RHTT807qV//RISm7M5pUloM9qzAmNbGJB2FbIbA=="],
 
-    "@effect/vitest": ["@effect/vitest@4.1.3", "", { "peerDependencies": { "effect": "^4.1.3", "vitest": ">=5.0.0 <6.0.0" } }, "sha512-HgwaaL0BqPX1/tXWQxa1+AfWjcWdJs/+sgxkOTXVDOJuqYpgqDkvZfVdwh1CJ9iNAS7Xx370ranRcNC4X+3v+A=="],
+    "@effect/vitest": ["@effect/vitest@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5", "vitest": ">=5.0.0 <6.0.0" } }, "sha512-18u1013wkJtSelk1ZYLc/5aUnluTQyDfi2hAemkJW1GQ9qXw4mtPSiSf0AXZPhesmGCvG1Dk2C4JYD2sz+R72w=="],
 
     "@electric-sql/pglite": ["@electric-sql/pglite@0.5.17", "", {}, "sha512-8SvKjiUjaU+0O0dbxjOfN+jXz14TEqDWbwDkYOW1aQ11y/ph2JvFVI27ABBo5nfw+ZfSqy4hKCNlbnbB1TDE+g=="],
 
@@ -1777,7 +1777,7 @@
 
     "editorconfig": ["editorconfig@3.0.2", "", { "dependencies": { "@one-ini/wasm": "0.2.1", "commander": "^14.0.3", "minimatch": "~10.2.4", "semver": "^7.7.4" }, "bin": { "editorconfig": "bin/editorconfig" } }, "sha512-T0ix8GhtxyKVfUFEcvdNDt3YGqlwkFHbD4/5bgFUDgFmxhI/cSRAeJ87/Sz//Cq8Eam6JX/e23RkoFO71P7aAA=="],
 
-    "effect": ["effect@4.1.3", "", {}, "sha512-QWNEu35groH/78Ejq01lZGt8U0sF1P4nrhbcAZz5WffcS27bUUK9C/db+xWWUwNYUvFD5SrSLE0mFGtwyP0PCQ=="],
+    "effect": ["effect@4.1.5", "", {}, "sha512-xyR20KhQI0vg2gD8ILUSQRTTESEYJ0JKdP+QD8J37xbwPTqXRxFM/l0+vUVD9fuSvoYruoTqyt33C4FZv1s4TQ=="],
 
     "ejs": ["ejs@3.1.10", "", { "dependencies": { "jake": "^10.8.5" }, "bin": { "ejs": "bin/cli.js" } }, "sha512-UeJmFfOrAQS8OJWPZ4qtgHyWExa088/MtK5UEyoJGFH67cDEXkZSviOiKRCZ4Xij0zxI3JECgYs3oKx+AizQBA=="],
 
