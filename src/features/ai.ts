@@ -51,10 +51,11 @@ export const AiFeatureLive: Layer.Layer<
       provideLanguageModelChatInformation(options, _token) {
         if (options.configuration === undefined) return [];
         return Effect.runPromiseWith(runtime)(
-          decodeByokConfiguration(options.configuration).pipe(
-            Effect.flatMap((credential) =>
-              catalog.pipe(Effect.map((models) => toByokModels(provider, credential, models))),
-            ),
+          Effect.zipWith(
+            decodeByokConfiguration(options.configuration),
+            catalog,
+            (credential, models) => toByokModels(provider, credential, models),
+          ).pipe(
             // The workbench also asks with only the schema defaults filled in, so an
             // incomplete group lists no models rather than failing. The user can edit it in
             // Manage Models.
