@@ -292,7 +292,7 @@
     "@vitejs/plugin-vue": "^6.0.11",
     "esbuild": "0.28.2",
     "lefthook": "^2.2.2",
-    "oxfmt": "^0.78.0",
+    "oxfmt": "^0.80.0",
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2008",
     "sass-embedded": "^1.108.2",
