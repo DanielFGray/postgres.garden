@@ -363,3 +363,46 @@ export function notebookOutputFrame(page: Page) {
 export function notebookResultTable(page: Page) {
   return notebookOutputFrame(page).locator("table.sql-table");
 }
+
+// --- Feedback ---
+
+export function feedbackStatusItem(page: Page) {
+  return page.getByRole("button", { name: /feedback.*send feedback about/i }).first();
+}
+
+async function focusFeedbackTab(page: Page) {
+  const feedbackTab = page.getByRole("tab", { name: /^feedback$/i }).first();
+  if (await feedbackTab.count()) {
+    await feedbackTab.click({ force: true });
+  }
+}
+
+export async function feedbackPanelFrame(page: Page): Promise<Frame> {
+  const deadline = Date.now() + 15_000;
+
+  while (Date.now() < deadline) {
+    await focusFeedbackTab(page);
+
+    const candidateFrames = page
+      .frames()
+      .filter((frame) => {
+        const url = frame.url();
+        return url.includes("fake.html") || url.includes("index.html?id=");
+      })
+      .sort((a, b) => b.url().length - a.url().length);
+
+    for (const frame of candidateFrames) {
+      try {
+        if (await frame.locator('[data-pw="feedback-panel"]').count()) {
+          return frame;
+        }
+      } catch {
+        // Keep polling while the webview frame initializes.
+      }
+    }
+
+    await page.waitForTimeout(200);
+  }
+
+  throw new Error("Feedback panel frame not found");
+}

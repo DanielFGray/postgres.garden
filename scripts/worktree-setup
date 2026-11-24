@@ -4,3 +4,8 @@
 set -euo pipefail
 
 bun install --frozen-lockfile
+
+# The vitest suites read the server environment and a database, and a fresh
+# worktree has no .env. `ops dev db up` is idempotent: it provisions the app's
+# dev databases when they are missing and writes .env either way.
+ops dev db up

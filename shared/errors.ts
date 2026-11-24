@@ -96,6 +96,13 @@ export class TooManyRequests extends S.TaggedError<
   { readonly brand: unique symbol }
 >()("TooManyRequests", { message: S.String, retryAfterSeconds: S.Int }, { httpApiStatus: 429 }) {}
 
+/** The submission filled the honeypot, a field only a form-filling bot fills. */
+export class SpamRefused extends S.TaggedError<SpamRefused, { readonly brand: unique symbol }>()(
+  "SpamRefused",
+  { message: S.String },
+  { httpApiStatus: 400 },
+) {}
+
 /** Every refusal that a failed database call or a handler answers with. */
 export const refusals = [
   BadCredentials,
@@ -111,4 +118,5 @@ export const refusals = [
   MissingData,
   CannotDeleteLastEmail,
   EmailNotVerified,
+  SpamRefused,
 ] as const;

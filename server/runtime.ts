@@ -4,6 +4,7 @@ import { HttpRouter, HttpServerResponse } from "effect/http";
 import { HttpApiBuilder } from "effect/http-api";
 import { PgGardenApi } from "../shared/httpApi.js";
 import { AuthApiGroupLive } from "./api/auth.js";
+import { FeedbackApiGroupLive } from "./api/feedback.js";
 import { PlaygroundsApiGroupLive } from "./api/playgrounds.js";
 import { UsersApiGroupLive } from "./api/users.js";
 import { WebhooksApiGroupLive } from "./api/webhooks.js";
@@ -21,6 +22,7 @@ import { PageData } from "./services/pageData.js";
 import { Playgrounds } from "./services/playgrounds.js";
 import { SessionMiddlewareLive } from "./services/sessionMiddleware.js";
 import { Sessions } from "./services/sessions.js";
+import { Feedback } from "./services/feedback.js";
 import { Users } from "./services/users.js";
 import { Webhooks } from "./services/webhooks.js";
 import { TracingLayer } from "./tracing.js";
@@ -48,6 +50,7 @@ const HttpApiHandlers = HttpApiBuilder.layer(PgGardenApi).pipe(
   Layer.provide(UsersApiGroupLive),
   Layer.provide(PlaygroundsApiGroupLive),
   Layer.provide(WebhooksApiGroupLive),
+  Layer.provide(FeedbackApiGroupLive),
 );
 
 /**
@@ -67,6 +70,7 @@ export const AppLayer = Layer.mergeAll(
   Webhooks.layer,
   PageData.layer,
   Sessions.layer,
+  Feedback.layer,
   Mailer.layerConfig({ defaultFrom: packageJson.fromEmail }),
 ).pipe(Layer.provideMerge(DatabaseLive));
 
