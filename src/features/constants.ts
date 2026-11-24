@@ -45,6 +45,9 @@ export const WORKBENCH_ACTION_CLOSE_ALL_EDITORS = "workbench.action.closeAllEdit
 // Account Commands
 export const ACCOUNT_SETTINGS_OPEN = "account.openSettings";
 
+// Feedback
+export const FEEDBACK_OPEN = "feedback.open";
+
 // Chat
 /** Default chat participant in agent mode; request.tools decides which tools it may call. */
 export const AI_CHAT_PARTICIPANT = "postgres.garden.chat";

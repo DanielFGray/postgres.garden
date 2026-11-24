@@ -11,6 +11,7 @@
 import { HttpApi } from "effect/http-api";
 import { AuthGroup } from "./api/auth.js";
 import { FailureBoundary } from "./api/failureBoundary.js";
+import { FeedbackGroup } from "./api/feedback.js";
 import { PlaygroundsGroup } from "./api/playgrounds.js";
 import { UsersGroup } from "./api/users.js";
 import { WebhooksGroup } from "./api/webhooks.js";
@@ -46,7 +47,13 @@ const groupRoutes = <
  */
 export const webviewRelayRoutes = groupRoutes([AuthGroup, UsersGroup, PlaygroundsGroup]);
 
-const allRoutes = groupRoutes([AuthGroup, UsersGroup, PlaygroundsGroup, WebhooksGroup]);
+const allRoutes = groupRoutes([
+  AuthGroup,
+  UsersGroup,
+  PlaygroundsGroup,
+  WebhooksGroup,
+  FeedbackGroup,
+]);
 
 /**
  * Whether the server answers `pathname` from the API rather than from the page
@@ -71,5 +78,6 @@ export class PgGardenApi extends HttpApi.make("PgGardenApi")
   .add(UsersGroup)
   .add(PlaygroundsGroup)
   .add(WebhooksGroup)
+  .add(FeedbackGroup)
   // Added last, so it wraps every other middleware too.
   .middleware(FailureBoundary) {}

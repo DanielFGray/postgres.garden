@@ -34,6 +34,7 @@ import {
   SERVER_SYNC_VIEW_COMMIT,
   SERVER_SYNC_VIEW_FORK_SOURCE,
   WORKSPACE_DOWNLOAD,
+  FEEDBACK_OPEN,
 } from "../features/constants";
 import { Workbench } from "../workbench";
 
@@ -136,6 +137,7 @@ const manifest: Parameters<typeof registerExtension>[0] = {
         title: "Server Sync: Refresh Fork History",
         icon: "$(refresh)",
       },
+      { command: FEEDBACK_OPEN, title: "Send Feedback", icon: "$(feedback)" },
     ],
     menus: {
       commandPalette: [{ command: PGLITE_EXECUTE, when: "editorLangId == sql" }],

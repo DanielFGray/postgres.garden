@@ -5,6 +5,7 @@ import { render } from "@solidjs/web";
 import { Cause, Console, Effect, Fiber, Layer, Schema } from "effect";
 import { TelemetryLive } from "./telemetry";
 import { AuthFeatureLive } from "./features/auth";
+import { FeedbackFeatureLive } from "./features/feedback/feature";
 import { ApiCaller } from "./httpapi-client";
 import { AiFeatureLive } from "./features/ai";
 import { AgentChat } from "./features/ai/agentLoop";
@@ -87,6 +88,7 @@ const pluginLayers = Layer.mergeAll(
   AuthFeatureLive,
   PlaygroundExtensionLive,
   AiFeatureLive,
+  FeedbackFeatureLive,
 ).pipe(
   Layer.provide(ServerSync.layer),
   Layer.provide(PlaygroundSaver.layer),

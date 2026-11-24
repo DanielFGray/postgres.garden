@@ -47,6 +47,9 @@ export const rules = {
   // (it checks the emailed token), so one count covers a request, its
   // confirmation and a few retries.
   "users:deleteMe": { by: "user", limit: 5, window: "1 day", whenStoreDown: "deny" },
+  // Anonymous, so the count keys on the address. A denied store cannot tell
+  // spam from feedback, so the gate closes.
+  "feedback:submit": { by: "ip", limit: 10, window: "1 hour", whenStoreDown: "deny" },
 } as const satisfies Record<string, Rule>;
 
 const ruleByKey: ReadonlyMap<string, Rule> = new Map(Object.entries(rules));
