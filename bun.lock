@@ -5,151 +5,151 @@
     "": {
       "name": "postgres-garden",
       "dependencies": {
-        "@codingame/monaco-vscode-accessibility-service-override": "40.1.0",
-        "@codingame/monaco-vscode-ai-service-override": "40.1.0",
-        "@codingame/monaco-vscode-all-default-extensions": "40.1.0",
-        "@codingame/monaco-vscode-all-language-default-extensions": "40.1.0",
-        "@codingame/monaco-vscode-all-language-feature-default-extensions": "40.1.0",
-        "@codingame/monaco-vscode-api": "40.1.0",
-        "@codingame/monaco-vscode-assignment-service-override": "40.1.0",
-        "@codingame/monaco-vscode-authentication-service-override": "40.1.0",
-        "@codingame/monaco-vscode-base-service-override": "40.1.0",
-        "@codingame/monaco-vscode-bat-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-bulk-edit-service-override": "40.1.0",
-        "@codingame/monaco-vscode-chat-service-override": "40.1.0",
-        "@codingame/monaco-vscode-comments-service-override": "40.1.0",
-        "@codingame/monaco-vscode-configuration-editing-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-configuration-service-override": "40.1.0",
-        "@codingame/monaco-vscode-css-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-css-language-features-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-dart-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-debug-service-override": "40.1.0",
-        "@codingame/monaco-vscode-dialogs-service-override": "40.1.0",
-        "@codingame/monaco-vscode-diff-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-docker-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-edit-sessions-service-override": "40.1.0",
-        "@codingame/monaco-vscode-editor-service-override": "40.1.0",
-        "@codingame/monaco-vscode-emmet-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-emmet-service-override": "40.1.0",
-        "@codingame/monaco-vscode-environment-service-override": "40.1.0",
-        "@codingame/monaco-vscode-explorer-service-override": "40.1.0",
-        "@codingame/monaco-vscode-extension-editing-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-extension-gallery-service-override": "40.1.0",
-        "@codingame/monaco-vscode-extensions-service-override": "40.1.0",
-        "@codingame/monaco-vscode-files-service-override": "40.1.0",
-        "@codingame/monaco-vscode-git-base-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-github-authentication-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-host-service-override": "40.1.0",
-        "@codingame/monaco-vscode-html-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-html-language-features-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-image-resize-service-override": "40.1.0",
-        "@codingame/monaco-vscode-interactive-service-override": "40.1.0",
-        "@codingame/monaco-vscode-ipynb-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-issue-service-override": "40.1.0",
-        "@codingame/monaco-vscode-javascript-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-json-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-json-language-features-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-keybindings-service-override": "40.1.0",
-        "@codingame/monaco-vscode-language-detection-worker-service-override": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-cs": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-de": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-es": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-fr": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-it": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-ja": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-ko": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-pl": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-pt-br": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-qps-ploc": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-ru": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-tr": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-zh-hans": "40.1.0",
-        "@codingame/monaco-vscode-language-pack-zh-hant": "40.1.0",
-        "@codingame/monaco-vscode-languages-service-override": "40.1.0",
-        "@codingame/monaco-vscode-latex-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-layout-service-override": "40.1.0",
-        "@codingame/monaco-vscode-lifecycle-service-override": "40.1.0",
-        "@codingame/monaco-vscode-localization-service-override": "40.1.0",
-        "@codingame/monaco-vscode-log-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-log-service-override": "40.1.0",
-        "@codingame/monaco-vscode-markdown-basics-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-markdown-language-features-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-markdown-math-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-markers-service-override": "40.1.0",
-        "@codingame/monaco-vscode-mcp-service-override": "40.1.0",
-        "@codingame/monaco-vscode-merge-conflict-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-mermaid-markdown-features-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-model-service-override": "40.1.0",
-        "@codingame/monaco-vscode-monarch-service-override": "40.1.0",
-        "@codingame/monaco-vscode-multi-diff-editor-service-override": "40.1.0",
-        "@codingame/monaco-vscode-notebook-renderers-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-notebook-service-override": "40.1.0",
-        "@codingame/monaco-vscode-notifications-service-override": "40.1.0",
-        "@codingame/monaco-vscode-npm-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-objective-c-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-outline-service-override": "40.1.0",
-        "@codingame/monaco-vscode-output-service-override": "40.1.0",
-        "@codingame/monaco-vscode-performance-service-override": "40.1.0",
-        "@codingame/monaco-vscode-preferences-service-override": "40.1.0",
-        "@codingame/monaco-vscode-process-explorer-service-override": "40.1.0",
-        "@codingame/monaco-vscode-prompt-basics-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-quickaccess-service-override": "40.1.0",
-        "@codingame/monaco-vscode-references-view-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-relauncher-service-override": "40.1.0",
-        "@codingame/monaco-vscode-remote-agent-service-override": "40.1.0",
-        "@codingame/monaco-vscode-scm-service-override": "40.1.0",
-        "@codingame/monaco-vscode-search-result-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-search-service-override": "40.1.0",
-        "@codingame/monaco-vscode-secret-storage-service-override": "40.1.0",
-        "@codingame/monaco-vscode-share-service-override": "40.1.0",
-        "@codingame/monaco-vscode-shellscript-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-simple-browser-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-snippets-service-override": "40.1.0",
-        "@codingame/monaco-vscode-speech-service-override": "40.1.0",
-        "@codingame/monaco-vscode-sql-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-standalone-css-language-features": "40.1.0",
-        "@codingame/monaco-vscode-standalone-html-language-features": "40.1.0",
-        "@codingame/monaco-vscode-standalone-json-language-features": "40.1.0",
-        "@codingame/monaco-vscode-standalone-languages": "40.1.0",
-        "@codingame/monaco-vscode-standalone-typescript-language-features": "40.1.0",
-        "@codingame/monaco-vscode-storage-service-override": "40.1.0",
-        "@codingame/monaco-vscode-survey-service-override": "40.1.0",
-        "@codingame/monaco-vscode-task-service-override": "40.1.0",
-        "@codingame/monaco-vscode-telemetry-service-override": "40.1.0",
-        "@codingame/monaco-vscode-terminal-service-override": "40.1.0",
-        "@codingame/monaco-vscode-testing-service-override": "40.1.0",
-        "@codingame/monaco-vscode-textmate-service-override": "40.1.0",
-        "@codingame/monaco-vscode-theme-abyss-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-defaults-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-kimbie-dark-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-monokai-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-monokai-dimmed-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-quietlight-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-red-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-service-override": "40.1.0",
-        "@codingame/monaco-vscode-theme-seti-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-solarized-dark-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-solarized-light-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-timeline-service-override": "40.1.0",
-        "@codingame/monaco-vscode-treesitter-service-override": "40.1.0",
-        "@codingame/monaco-vscode-typescript-basics-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-typescript-language-features-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-update-service-override": "40.1.0",
-        "@codingame/monaco-vscode-user-data-profile-service-override": "40.1.0",
-        "@codingame/monaco-vscode-user-data-sync-service-override": "40.1.0",
-        "@codingame/monaco-vscode-view-banner-service-override": "40.1.0",
-        "@codingame/monaco-vscode-view-common-service-override": "40.1.0",
-        "@codingame/monaco-vscode-view-status-bar-service-override": "40.1.0",
-        "@codingame/monaco-vscode-view-title-bar-service-override": "40.1.0",
-        "@codingame/monaco-vscode-views-service-override": "40.1.0",
-        "@codingame/monaco-vscode-walkthrough-service-override": "40.1.0",
-        "@codingame/monaco-vscode-welcome-service-override": "40.1.0",
-        "@codingame/monaco-vscode-workbench-service-override": "40.1.0",
-        "@codingame/monaco-vscode-working-copy-service-override": "40.1.0",
-        "@codingame/monaco-vscode-workspace-trust-service-override": "40.1.0",
-        "@codingame/monaco-vscode-xml-default-extension": "40.1.0",
-        "@codingame/monaco-vscode-yaml-default-extension": "40.1.0",
+        "@codingame/monaco-vscode-accessibility-service-override": "39.0.5",
+        "@codingame/monaco-vscode-ai-service-override": "39.0.5",
+        "@codingame/monaco-vscode-all-default-extensions": "39.0.5",
+        "@codingame/monaco-vscode-all-language-default-extensions": "39.0.5",
+        "@codingame/monaco-vscode-all-language-feature-default-extensions": "39.0.5",
+        "@codingame/monaco-vscode-api": "39.0.5",
+        "@codingame/monaco-vscode-assignment-service-override": "39.0.5",
+        "@codingame/monaco-vscode-authentication-service-override": "39.0.5",
+        "@codingame/monaco-vscode-base-service-override": "39.0.5",
+        "@codingame/monaco-vscode-bat-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-bulk-edit-service-override": "39.0.5",
+        "@codingame/monaco-vscode-chat-service-override": "39.0.5",
+        "@codingame/monaco-vscode-comments-service-override": "39.0.5",
+        "@codingame/monaco-vscode-configuration-editing-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-configuration-service-override": "39.0.5",
+        "@codingame/monaco-vscode-css-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-css-language-features-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-dart-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-debug-service-override": "39.0.5",
+        "@codingame/monaco-vscode-dialogs-service-override": "39.0.5",
+        "@codingame/monaco-vscode-diff-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-docker-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-edit-sessions-service-override": "39.0.5",
+        "@codingame/monaco-vscode-editor-service-override": "39.0.5",
+        "@codingame/monaco-vscode-emmet-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-emmet-service-override": "39.0.5",
+        "@codingame/monaco-vscode-environment-service-override": "39.0.5",
+        "@codingame/monaco-vscode-explorer-service-override": "39.0.5",
+        "@codingame/monaco-vscode-extension-editing-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-extension-gallery-service-override": "39.0.5",
+        "@codingame/monaco-vscode-extensions-service-override": "39.0.5",
+        "@codingame/monaco-vscode-files-service-override": "39.0.5",
+        "@codingame/monaco-vscode-git-base-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-github-authentication-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-host-service-override": "39.0.5",
+        "@codingame/monaco-vscode-html-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-html-language-features-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-image-resize-service-override": "39.0.5",
+        "@codingame/monaco-vscode-interactive-service-override": "39.0.5",
+        "@codingame/monaco-vscode-ipynb-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-issue-service-override": "39.0.5",
+        "@codingame/monaco-vscode-javascript-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-json-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-json-language-features-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-keybindings-service-override": "39.0.5",
+        "@codingame/monaco-vscode-language-detection-worker-service-override": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-cs": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-de": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-es": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-fr": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-it": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-ja": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-ko": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-pl": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-pt-br": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-qps-ploc": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-ru": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-tr": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-zh-hans": "39.0.5",
+        "@codingame/monaco-vscode-language-pack-zh-hant": "39.0.5",
+        "@codingame/monaco-vscode-languages-service-override": "39.0.5",
+        "@codingame/monaco-vscode-latex-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-layout-service-override": "39.0.5",
+        "@codingame/monaco-vscode-lifecycle-service-override": "39.0.5",
+        "@codingame/monaco-vscode-localization-service-override": "39.0.5",
+        "@codingame/monaco-vscode-log-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-log-service-override": "39.0.5",
+        "@codingame/monaco-vscode-markdown-basics-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-markdown-language-features-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-markdown-math-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-markers-service-override": "39.0.5",
+        "@codingame/monaco-vscode-mcp-service-override": "39.0.5",
+        "@codingame/monaco-vscode-merge-conflict-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-mermaid-markdown-features-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-model-service-override": "39.0.5",
+        "@codingame/monaco-vscode-monarch-service-override": "39.0.5",
+        "@codingame/monaco-vscode-multi-diff-editor-service-override": "39.0.5",
+        "@codingame/monaco-vscode-notebook-renderers-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-notebook-service-override": "39.0.5",
+        "@codingame/monaco-vscode-notifications-service-override": "39.0.5",
+        "@codingame/monaco-vscode-npm-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-objective-c-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-outline-service-override": "39.0.5",
+        "@codingame/monaco-vscode-output-service-override": "39.0.5",
+        "@codingame/monaco-vscode-performance-service-override": "39.0.5",
+        "@codingame/monaco-vscode-preferences-service-override": "39.0.5",
+        "@codingame/monaco-vscode-process-explorer-service-override": "39.0.5",
+        "@codingame/monaco-vscode-prompt-basics-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-quickaccess-service-override": "39.0.5",
+        "@codingame/monaco-vscode-references-view-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-relauncher-service-override": "39.0.5",
+        "@codingame/monaco-vscode-remote-agent-service-override": "39.0.5",
+        "@codingame/monaco-vscode-scm-service-override": "39.0.5",
+        "@codingame/monaco-vscode-search-result-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-search-service-override": "39.0.5",
+        "@codingame/monaco-vscode-secret-storage-service-override": "39.0.5",
+        "@codingame/monaco-vscode-share-service-override": "39.0.5",
+        "@codingame/monaco-vscode-shellscript-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-simple-browser-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-snippets-service-override": "39.0.5",
+        "@codingame/monaco-vscode-speech-service-override": "39.0.5",
+        "@codingame/monaco-vscode-sql-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-standalone-css-language-features": "39.0.5",
+        "@codingame/monaco-vscode-standalone-html-language-features": "39.0.5",
+        "@codingame/monaco-vscode-standalone-json-language-features": "39.0.5",
+        "@codingame/monaco-vscode-standalone-languages": "39.0.5",
+        "@codingame/monaco-vscode-standalone-typescript-language-features": "39.0.5",
+        "@codingame/monaco-vscode-storage-service-override": "39.0.5",
+        "@codingame/monaco-vscode-survey-service-override": "39.0.5",
+        "@codingame/monaco-vscode-task-service-override": "39.0.5",
+        "@codingame/monaco-vscode-telemetry-service-override": "39.0.5",
+        "@codingame/monaco-vscode-terminal-service-override": "39.0.5",
+        "@codingame/monaco-vscode-testing-service-override": "39.0.5",
+        "@codingame/monaco-vscode-textmate-service-override": "39.0.5",
+        "@codingame/monaco-vscode-theme-abyss-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-defaults-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-kimbie-dark-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-monokai-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-monokai-dimmed-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-quietlight-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-red-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-service-override": "39.0.5",
+        "@codingame/monaco-vscode-theme-seti-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-solarized-dark-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-solarized-light-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-timeline-service-override": "39.0.5",
+        "@codingame/monaco-vscode-treesitter-service-override": "39.0.5",
+        "@codingame/monaco-vscode-typescript-basics-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-typescript-language-features-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-update-service-override": "39.0.5",
+        "@codingame/monaco-vscode-user-data-profile-service-override": "39.0.5",
+        "@codingame/monaco-vscode-user-data-sync-service-override": "39.0.5",
+        "@codingame/monaco-vscode-view-banner-service-override": "39.0.5",
+        "@codingame/monaco-vscode-view-common-service-override": "39.0.5",
+        "@codingame/monaco-vscode-view-status-bar-service-override": "39.0.5",
+        "@codingame/monaco-vscode-view-title-bar-service-override": "39.0.5",
+        "@codingame/monaco-vscode-views-service-override": "39.0.5",
+        "@codingame/monaco-vscode-walkthrough-service-override": "39.0.5",
+        "@codingame/monaco-vscode-welcome-service-override": "39.0.5",
+        "@codingame/monaco-vscode-workbench-service-override": "39.0.5",
+        "@codingame/monaco-vscode-working-copy-service-override": "39.0.5",
+        "@codingame/monaco-vscode-workspace-trust-service-override": "39.0.5",
+        "@codingame/monaco-vscode-xml-default-extension": "39.0.5",
+        "@codingame/monaco-vscode-yaml-default-extension": "39.0.5",
         "@danielfgray/stompbox": "github:DanielFGray/effect-stompbox#v0.2.0",
         "@effect/ai-anthropic": "4.1.5",
         "@effect/ai-openai": "4.1.5",
@@ -197,7 +197,7 @@
         "lodash.template": "^4.18.1",
         "mermaid": "^12.3.0",
         "mjml": "^5.4.1",
-        "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@40.1.0",
+        "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@39.0.5",
         "motion": "^14.14.0",
         "mprocs": "^0.9.6",
         "nodemailer": "^10.6.1",
@@ -212,7 +212,7 @@
         "urlpattern-polyfill": "^10.1.0",
         "vite-plugin-pwa": "^2.0.0",
         "vite-plugin-wasm": "^3.6.0",
-        "vscode": "npm:@codingame/monaco-vscode-extension-api@40.1.0",
+        "vscode": "npm:@codingame/monaco-vscode-extension-api@39.0.5",
         "vscode-languageclient": "^11.0.1",
         "vscode-notebook-error-overlay": "^1.1.0",
         "vue": "^3.5.46",
@@ -220,8 +220,8 @@
         "vue-tippy": "^6.8.0",
       },
       "devDependencies": {
-        "@codingame/monaco-vscode-rollup-extension-directory-plugin": "40.1.0",
-        "@codingame/monaco-vscode-rollup-vsix-plugin": "40.1.0",
+        "@codingame/monaco-vscode-rollup-extension-directory-plugin": "39.0.5",
+        "@codingame/monaco-vscode-rollup-vsix-plugin": "39.0.5",
         "@effect/language-service": "^0.87.5",
         "@effect/tsgo": "0.73.4",
         "@effect/vitest": "4.1.5",
@@ -451,367 +451,367 @@
 
     "@chevrotain/utils": ["@chevrotain/utils@13.2.0", "", {}, "sha512-SzKYY68rseOrb9KILVzPsl6SjkQtdWw01SRGB5aCVI5kFcHltQsOYV3JB0Ffst72DgkvHCyDQ0NLwxtmCCf97Q=="],
 
-    "@codingame/monaco-vscode-accessibility-service-override": ["@codingame/monaco-vscode-accessibility-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "marked": "14.0.0" } }, "sha512-9kcFeBQXOoEo6WvRrR0yEAqQl8MfbNI8sKULqWDhqaZv16pUyuP5D/JnbWqZ+d58IuAIsrMQjzfOU7s/c7dvaw=="],
+    "@codingame/monaco-vscode-accessibility-service-override": ["@codingame/monaco-vscode-accessibility-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "marked": "14.0.0" } }, "sha512-jKLcZvg+mm7pxPGBxZPQ5eZZaqUB1knImuZzshqqsg9Qm6tijetBuIMZ1acZOlIIEWLGgnTKR9rS71RUUEHsVA=="],
 
-    "@codingame/monaco-vscode-ai-service-override": ["@codingame/monaco-vscode-ai-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-5ZgSoyrXY5Yb+Uo5UearG3VqMJcKKQzDnMNPX6zFQnVYH/ZsvuC0+CHTLzdqLBRyPk+XBTsr+gcgmGcLaWgsPw=="],
+    "@codingame/monaco-vscode-ai-service-override": ["@codingame/monaco-vscode-ai-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-0UQjUnE7DkwB/TCjtnZhOpJfvQAmcB8G2w6bVxe4LAurnRXvuGlunq33RRamujziK88wJIB9cxbn0lvXZzWu8A=="],
 
-    "@codingame/monaco-vscode-all-default-extensions": ["@codingame/monaco-vscode-all-default-extensions@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-bat-default-extension": "40.1.0", "@codingame/monaco-vscode-clojure-default-extension": "40.1.0", "@codingame/monaco-vscode-coffeescript-default-extension": "40.1.0", "@codingame/monaco-vscode-configuration-editing-default-extension": "40.1.0", "@codingame/monaco-vscode-cpp-default-extension": "40.1.0", "@codingame/monaco-vscode-csharp-default-extension": "40.1.0", "@codingame/monaco-vscode-css-default-extension": "40.1.0", "@codingame/monaco-vscode-css-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-dart-default-extension": "40.1.0", "@codingame/monaco-vscode-diff-default-extension": "40.1.0", "@codingame/monaco-vscode-docker-default-extension": "40.1.0", "@codingame/monaco-vscode-dotenv-default-extension": "40.1.0", "@codingame/monaco-vscode-emmet-default-extension": "40.1.0", "@codingame/monaco-vscode-extension-editing-default-extension": "40.1.0", "@codingame/monaco-vscode-fsharp-default-extension": "40.1.0", "@codingame/monaco-vscode-git-base-default-extension": "40.1.0", "@codingame/monaco-vscode-github-authentication-default-extension": "40.1.0", "@codingame/monaco-vscode-go-default-extension": "40.1.0", "@codingame/monaco-vscode-groovy-default-extension": "40.1.0", "@codingame/monaco-vscode-handlebars-default-extension": "40.1.0", "@codingame/monaco-vscode-hlsl-default-extension": "40.1.0", "@codingame/monaco-vscode-html-default-extension": "40.1.0", "@codingame/monaco-vscode-html-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-ini-default-extension": "40.1.0", "@codingame/monaco-vscode-ipynb-default-extension": "40.1.0", "@codingame/monaco-vscode-java-default-extension": "40.1.0", "@codingame/monaco-vscode-javascript-default-extension": "40.1.0", "@codingame/monaco-vscode-json-default-extension": "40.1.0", "@codingame/monaco-vscode-json-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-julia-default-extension": "40.1.0", "@codingame/monaco-vscode-latex-default-extension": "40.1.0", "@codingame/monaco-vscode-less-default-extension": "40.1.0", "@codingame/monaco-vscode-log-default-extension": "40.1.0", "@codingame/monaco-vscode-lua-default-extension": "40.1.0", "@codingame/monaco-vscode-make-default-extension": "40.1.0", "@codingame/monaco-vscode-markdown-basics-default-extension": "40.1.0", "@codingame/monaco-vscode-markdown-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-markdown-math-default-extension": "40.1.0", "@codingame/monaco-vscode-merge-conflict-default-extension": "40.1.0", "@codingame/monaco-vscode-mermaid-markdown-features-default-extension": "40.1.0", "@codingame/monaco-vscode-notebook-renderers-default-extension": "40.1.0", "@codingame/monaco-vscode-npm-default-extension": "40.1.0", "@codingame/monaco-vscode-objective-c-default-extension": "40.1.0", "@codingame/monaco-vscode-perl-default-extension": "40.1.0", "@codingame/monaco-vscode-php-default-extension": "40.1.0", "@codingame/monaco-vscode-powershell-default-extension": "40.1.0", "@codingame/monaco-vscode-prompt-basics-default-extension": "40.1.0", "@codingame/monaco-vscode-pug-default-extension": "40.1.0", "@codingame/monaco-vscode-python-default-extension": "40.1.0", "@codingame/monaco-vscode-r-default-extension": "40.1.0", "@codingame/monaco-vscode-razor-default-extension": "40.1.0", "@codingame/monaco-vscode-references-view-default-extension": "40.1.0", "@codingame/monaco-vscode-restructuredtext-default-extension": "40.1.0", "@codingame/monaco-vscode-ruby-default-extension": "40.1.0", "@codingame/monaco-vscode-rust-default-extension": "40.1.0", "@codingame/monaco-vscode-scss-default-extension": "40.1.0", "@codingame/monaco-vscode-search-result-default-extension": "40.1.0", "@codingame/monaco-vscode-shaderlab-default-extension": "40.1.0", "@codingame/monaco-vscode-shellscript-default-extension": "40.1.0", "@codingame/monaco-vscode-simple-browser-default-extension": "40.1.0", "@codingame/monaco-vscode-sql-default-extension": "40.1.0", "@codingame/monaco-vscode-swift-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-abyss-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-defaults-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-kimbie-dark-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-modern-icons-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-monokai-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-monokai-dimmed-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-quietlight-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-red-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-seti-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-solarized-dark-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-solarized-light-default-extension": "40.1.0", "@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension": "40.1.0", "@codingame/monaco-vscode-typescript-basics-default-extension": "40.1.0", "@codingame/monaco-vscode-typescript-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-vb-default-extension": "40.1.0", "@codingame/monaco-vscode-xml-default-extension": "40.1.0", "@codingame/monaco-vscode-yaml-default-extension": "40.1.0" } }, "sha512-Cp3BDM9r5slQ9kH3WNDnywfSf9y8MeN4es6Ds1jSn4ALDqUbSxgGQljW1EhINUBE81bZ1aGqFG5n/ggpPu8w/g=="],
+    "@codingame/monaco-vscode-all-default-extensions": ["@codingame/monaco-vscode-all-default-extensions@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-bat-default-extension": "39.0.5", "@codingame/monaco-vscode-clojure-default-extension": "39.0.5", "@codingame/monaco-vscode-coffeescript-default-extension": "39.0.5", "@codingame/monaco-vscode-configuration-editing-default-extension": "39.0.5", "@codingame/monaco-vscode-cpp-default-extension": "39.0.5", "@codingame/monaco-vscode-csharp-default-extension": "39.0.5", "@codingame/monaco-vscode-css-default-extension": "39.0.5", "@codingame/monaco-vscode-css-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-dart-default-extension": "39.0.5", "@codingame/monaco-vscode-diff-default-extension": "39.0.5", "@codingame/monaco-vscode-docker-default-extension": "39.0.5", "@codingame/monaco-vscode-dotenv-default-extension": "39.0.5", "@codingame/monaco-vscode-emmet-default-extension": "39.0.5", "@codingame/monaco-vscode-extension-editing-default-extension": "39.0.5", "@codingame/monaco-vscode-fsharp-default-extension": "39.0.5", "@codingame/monaco-vscode-git-base-default-extension": "39.0.5", "@codingame/monaco-vscode-github-authentication-default-extension": "39.0.5", "@codingame/monaco-vscode-go-default-extension": "39.0.5", "@codingame/monaco-vscode-groovy-default-extension": "39.0.5", "@codingame/monaco-vscode-handlebars-default-extension": "39.0.5", "@codingame/monaco-vscode-hlsl-default-extension": "39.0.5", "@codingame/monaco-vscode-html-default-extension": "39.0.5", "@codingame/monaco-vscode-html-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-ini-default-extension": "39.0.5", "@codingame/monaco-vscode-ipynb-default-extension": "39.0.5", "@codingame/monaco-vscode-java-default-extension": "39.0.5", "@codingame/monaco-vscode-javascript-default-extension": "39.0.5", "@codingame/monaco-vscode-json-default-extension": "39.0.5", "@codingame/monaco-vscode-json-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-julia-default-extension": "39.0.5", "@codingame/monaco-vscode-latex-default-extension": "39.0.5", "@codingame/monaco-vscode-less-default-extension": "39.0.5", "@codingame/monaco-vscode-log-default-extension": "39.0.5", "@codingame/monaco-vscode-lua-default-extension": "39.0.5", "@codingame/monaco-vscode-make-default-extension": "39.0.5", "@codingame/monaco-vscode-markdown-basics-default-extension": "39.0.5", "@codingame/monaco-vscode-markdown-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-markdown-math-default-extension": "39.0.5", "@codingame/monaco-vscode-merge-conflict-default-extension": "39.0.5", "@codingame/monaco-vscode-mermaid-markdown-features-default-extension": "39.0.5", "@codingame/monaco-vscode-notebook-renderers-default-extension": "39.0.5", "@codingame/monaco-vscode-npm-default-extension": "39.0.5", "@codingame/monaco-vscode-objective-c-default-extension": "39.0.5", "@codingame/monaco-vscode-perl-default-extension": "39.0.5", "@codingame/monaco-vscode-php-default-extension": "39.0.5", "@codingame/monaco-vscode-powershell-default-extension": "39.0.5", "@codingame/monaco-vscode-prompt-basics-default-extension": "39.0.5", "@codingame/monaco-vscode-pug-default-extension": "39.0.5", "@codingame/monaco-vscode-python-default-extension": "39.0.5", "@codingame/monaco-vscode-r-default-extension": "39.0.5", "@codingame/monaco-vscode-razor-default-extension": "39.0.5", "@codingame/monaco-vscode-references-view-default-extension": "39.0.5", "@codingame/monaco-vscode-restructuredtext-default-extension": "39.0.5", "@codingame/monaco-vscode-ruby-default-extension": "39.0.5", "@codingame/monaco-vscode-rust-default-extension": "39.0.5", "@codingame/monaco-vscode-scss-default-extension": "39.0.5", "@codingame/monaco-vscode-search-result-default-extension": "39.0.5", "@codingame/monaco-vscode-shaderlab-default-extension": "39.0.5", "@codingame/monaco-vscode-shellscript-default-extension": "39.0.5", "@codingame/monaco-vscode-simple-browser-default-extension": "39.0.5", "@codingame/monaco-vscode-sql-default-extension": "39.0.5", "@codingame/monaco-vscode-swift-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-abyss-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-defaults-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-kimbie-dark-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-modern-icons-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-monokai-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-monokai-dimmed-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-quietlight-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-red-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-seti-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-solarized-dark-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-solarized-light-default-extension": "39.0.5", "@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension": "39.0.5", "@codingame/monaco-vscode-typescript-basics-default-extension": "39.0.5", "@codingame/monaco-vscode-typescript-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-vb-default-extension": "39.0.5", "@codingame/monaco-vscode-xml-default-extension": "39.0.5", "@codingame/monaco-vscode-yaml-default-extension": "39.0.5" } }, "sha512-kZhbWiymCQwEu22xZds8Oq8PJes7JvSBTkXCIFx2n22hQt7u8Tr32MD3nM9xTIBHCI1bNTX0f6uCrowwo59LkQ=="],
 
-    "@codingame/monaco-vscode-all-language-default-extensions": ["@codingame/monaco-vscode-all-language-default-extensions@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-bat-default-extension": "40.1.0", "@codingame/monaco-vscode-clojure-default-extension": "40.1.0", "@codingame/monaco-vscode-coffeescript-default-extension": "40.1.0", "@codingame/monaco-vscode-configuration-editing-default-extension": "40.1.0", "@codingame/monaco-vscode-cpp-default-extension": "40.1.0", "@codingame/monaco-vscode-csharp-default-extension": "40.1.0", "@codingame/monaco-vscode-css-default-extension": "40.1.0", "@codingame/monaco-vscode-dart-default-extension": "40.1.0", "@codingame/monaco-vscode-diff-default-extension": "40.1.0", "@codingame/monaco-vscode-docker-default-extension": "40.1.0", "@codingame/monaco-vscode-dotenv-default-extension": "40.1.0", "@codingame/monaco-vscode-extension-editing-default-extension": "40.1.0", "@codingame/monaco-vscode-fsharp-default-extension": "40.1.0", "@codingame/monaco-vscode-git-base-default-extension": "40.1.0", "@codingame/monaco-vscode-go-default-extension": "40.1.0", "@codingame/monaco-vscode-groovy-default-extension": "40.1.0", "@codingame/monaco-vscode-handlebars-default-extension": "40.1.0", "@codingame/monaco-vscode-hlsl-default-extension": "40.1.0", "@codingame/monaco-vscode-html-default-extension": "40.1.0", "@codingame/monaco-vscode-ini-default-extension": "40.1.0", "@codingame/monaco-vscode-java-default-extension": "40.1.0", "@codingame/monaco-vscode-javascript-default-extension": "40.1.0", "@codingame/monaco-vscode-json-default-extension": "40.1.0", "@codingame/monaco-vscode-julia-default-extension": "40.1.0", "@codingame/monaco-vscode-latex-default-extension": "40.1.0", "@codingame/monaco-vscode-less-default-extension": "40.1.0", "@codingame/monaco-vscode-log-default-extension": "40.1.0", "@codingame/monaco-vscode-lua-default-extension": "40.1.0", "@codingame/monaco-vscode-make-default-extension": "40.1.0", "@codingame/monaco-vscode-markdown-basics-default-extension": "40.1.0", "@codingame/monaco-vscode-markdown-math-default-extension": "40.1.0", "@codingame/monaco-vscode-npm-default-extension": "40.1.0", "@codingame/monaco-vscode-objective-c-default-extension": "40.1.0", "@codingame/monaco-vscode-perl-default-extension": "40.1.0", "@codingame/monaco-vscode-php-default-extension": "40.1.0", "@codingame/monaco-vscode-powershell-default-extension": "40.1.0", "@codingame/monaco-vscode-prompt-basics-default-extension": "40.1.0", "@codingame/monaco-vscode-pug-default-extension": "40.1.0", "@codingame/monaco-vscode-python-default-extension": "40.1.0", "@codingame/monaco-vscode-r-default-extension": "40.1.0", "@codingame/monaco-vscode-razor-default-extension": "40.1.0", "@codingame/monaco-vscode-restructuredtext-default-extension": "40.1.0", "@codingame/monaco-vscode-ruby-default-extension": "40.1.0", "@codingame/monaco-vscode-rust-default-extension": "40.1.0", "@codingame/monaco-vscode-scss-default-extension": "40.1.0", "@codingame/monaco-vscode-search-result-default-extension": "40.1.0", "@codingame/monaco-vscode-shaderlab-default-extension": "40.1.0", "@codingame/monaco-vscode-shellscript-default-extension": "40.1.0", "@codingame/monaco-vscode-sql-default-extension": "40.1.0", "@codingame/monaco-vscode-swift-default-extension": "40.1.0", "@codingame/monaco-vscode-typescript-basics-default-extension": "40.1.0", "@codingame/monaco-vscode-vb-default-extension": "40.1.0", "@codingame/monaco-vscode-xml-default-extension": "40.1.0", "@codingame/monaco-vscode-yaml-default-extension": "40.1.0" } }, "sha512-pG8ro+gGWDZ3jmb9LU+EnxKWkazkp1eZhSD2SHxT3+F5HzyoB9cg2psR3rb7bJWDvagPu8eIlSFuNjHmGHZCMg=="],
+    "@codingame/monaco-vscode-all-language-default-extensions": ["@codingame/monaco-vscode-all-language-default-extensions@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-bat-default-extension": "39.0.5", "@codingame/monaco-vscode-clojure-default-extension": "39.0.5", "@codingame/monaco-vscode-coffeescript-default-extension": "39.0.5", "@codingame/monaco-vscode-configuration-editing-default-extension": "39.0.5", "@codingame/monaco-vscode-cpp-default-extension": "39.0.5", "@codingame/monaco-vscode-csharp-default-extension": "39.0.5", "@codingame/monaco-vscode-css-default-extension": "39.0.5", "@codingame/monaco-vscode-dart-default-extension": "39.0.5", "@codingame/monaco-vscode-diff-default-extension": "39.0.5", "@codingame/monaco-vscode-docker-default-extension": "39.0.5", "@codingame/monaco-vscode-dotenv-default-extension": "39.0.5", "@codingame/monaco-vscode-extension-editing-default-extension": "39.0.5", "@codingame/monaco-vscode-fsharp-default-extension": "39.0.5", "@codingame/monaco-vscode-git-base-default-extension": "39.0.5", "@codingame/monaco-vscode-go-default-extension": "39.0.5", "@codingame/monaco-vscode-groovy-default-extension": "39.0.5", "@codingame/monaco-vscode-handlebars-default-extension": "39.0.5", "@codingame/monaco-vscode-hlsl-default-extension": "39.0.5", "@codingame/monaco-vscode-html-default-extension": "39.0.5", "@codingame/monaco-vscode-ini-default-extension": "39.0.5", "@codingame/monaco-vscode-java-default-extension": "39.0.5", "@codingame/monaco-vscode-javascript-default-extension": "39.0.5", "@codingame/monaco-vscode-json-default-extension": "39.0.5", "@codingame/monaco-vscode-julia-default-extension": "39.0.5", "@codingame/monaco-vscode-latex-default-extension": "39.0.5", "@codingame/monaco-vscode-less-default-extension": "39.0.5", "@codingame/monaco-vscode-log-default-extension": "39.0.5", "@codingame/monaco-vscode-lua-default-extension": "39.0.5", "@codingame/monaco-vscode-make-default-extension": "39.0.5", "@codingame/monaco-vscode-markdown-basics-default-extension": "39.0.5", "@codingame/monaco-vscode-markdown-math-default-extension": "39.0.5", "@codingame/monaco-vscode-npm-default-extension": "39.0.5", "@codingame/monaco-vscode-objective-c-default-extension": "39.0.5", "@codingame/monaco-vscode-perl-default-extension": "39.0.5", "@codingame/monaco-vscode-php-default-extension": "39.0.5", "@codingame/monaco-vscode-powershell-default-extension": "39.0.5", "@codingame/monaco-vscode-prompt-basics-default-extension": "39.0.5", "@codingame/monaco-vscode-pug-default-extension": "39.0.5", "@codingame/monaco-vscode-python-default-extension": "39.0.5", "@codingame/monaco-vscode-r-default-extension": "39.0.5", "@codingame/monaco-vscode-razor-default-extension": "39.0.5", "@codingame/monaco-vscode-restructuredtext-default-extension": "39.0.5", "@codingame/monaco-vscode-ruby-default-extension": "39.0.5", "@codingame/monaco-vscode-rust-default-extension": "39.0.5", "@codingame/monaco-vscode-scss-default-extension": "39.0.5", "@codingame/monaco-vscode-search-result-default-extension": "39.0.5", "@codingame/monaco-vscode-shaderlab-default-extension": "39.0.5", "@codingame/monaco-vscode-shellscript-default-extension": "39.0.5", "@codingame/monaco-vscode-sql-default-extension": "39.0.5", "@codingame/monaco-vscode-swift-default-extension": "39.0.5", "@codingame/monaco-vscode-typescript-basics-default-extension": "39.0.5", "@codingame/monaco-vscode-vb-default-extension": "39.0.5", "@codingame/monaco-vscode-xml-default-extension": "39.0.5", "@codingame/monaco-vscode-yaml-default-extension": "39.0.5" } }, "sha512-tgFgFZeIKh354GyqkazCb46zsX+f6lGyEdQ9Y47K26joWTWEm1pd/jNNi8X/O6Bw8Giic5agCHqvEJgk3XMwZA=="],
 
-    "@codingame/monaco-vscode-all-language-feature-default-extensions": ["@codingame/monaco-vscode-all-language-feature-default-extensions@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-css-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-html-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-json-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-markdown-language-features-default-extension": "40.1.0", "@codingame/monaco-vscode-typescript-language-features-default-extension": "40.1.0" } }, "sha512-+Ofum+LuAa92fLryIocy3i/Iem2cPmjFymJd0j4UI+8fv5kNm9NWD/jsKxFFY4IzSQcAStnkd0MKtMHPamUp6Q=="],
+    "@codingame/monaco-vscode-all-language-feature-default-extensions": ["@codingame/monaco-vscode-all-language-feature-default-extensions@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-css-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-html-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-json-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-markdown-language-features-default-extension": "39.0.5", "@codingame/monaco-vscode-typescript-language-features-default-extension": "39.0.5" } }, "sha512-gBNhgnrGTw/mz9oNRqx8gRT0mLenq8fEBGn13r42CpDBIjB8fIE1t9TO1f7HESWCN9Lr6qBUzEYW9mcFJ7Lh8Q=="],
 
-    "@codingame/monaco-vscode-api": ["@codingame/monaco-vscode-api@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-base-service-override": "40.1.0", "@codingame/monaco-vscode-environment-service-override": "40.1.0", "@codingame/monaco-vscode-extensions-service-override": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0", "@codingame/monaco-vscode-host-service-override": "40.1.0", "@codingame/monaco-vscode-layout-service-override": "40.1.0", "@codingame/monaco-vscode-quickaccess-service-override": "40.1.0", "@vscode/diff": "0.0.2-7", "@vscode/iconv-lite-umd": "0.7.1", "dompurify": "3.4.17", "jschardet": "3.1.4", "marked": "14.0.0" } }, "sha512-pIJVdA2ZjaW9RaEV9CjhW5QflMVO7qcNV7M12wi2cWWezlW2KO97OYs7hDH3IISDJVvmSY5hxIIm6wiLlhInFw=="],
+    "@codingame/monaco-vscode-api": ["@codingame/monaco-vscode-api@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-base-service-override": "39.0.5", "@codingame/monaco-vscode-environment-service-override": "39.0.5", "@codingame/monaco-vscode-extensions-service-override": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5", "@codingame/monaco-vscode-host-service-override": "39.0.5", "@codingame/monaco-vscode-layout-service-override": "39.0.5", "@codingame/monaco-vscode-quickaccess-service-override": "39.0.5", "@vscode/diff": "0.0.2-7", "@vscode/iconv-lite-umd": "0.7.1", "dompurify": "3.4.17", "jschardet": "3.1.4", "marked": "14.0.0" } }, "sha512-r6sEHd1DJ19YdtDfhLIkEGLoFFUNuVLwyj4UV6IDMnRi7Q1YpcfE0oqM3kGLju2a90N7pNBiSYjl3eHEmGk1Bw=="],
 
-    "@codingame/monaco-vscode-assignment-service-override": ["@codingame/monaco-vscode-assignment-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Bp9zyp9MxfZXLM45RmfAA62gEhOraK4pfWMzDNK84qZ5xUOv58lxTgcAgwcgN6uTUZ4HwU/1/S1+eEocYyd1hg=="],
+    "@codingame/monaco-vscode-assignment-service-override": ["@codingame/monaco-vscode-assignment-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-52e/GDnrdXrXM8z7aLgbHF4tBmb9Yow/IywlWDT/ElcMGq+dkfgqPwdyJ21PJAlUs/zAzI3I1IBwcsS/X8jMTA=="],
 
-    "@codingame/monaco-vscode-authentication-service-override": ["@codingame/monaco-vscode-authentication-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-znaX3lgJ0BH49Gz8CCWTa2I6HFf4R/Kl5hjDGNHuPn2konRzvdB0s+5r/OvaL+PoF/XdwouuOo9y/aBHhMV/zw=="],
+    "@codingame/monaco-vscode-authentication-service-override": ["@codingame/monaco-vscode-authentication-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-pB8xBKo4G7P73auFk9ZCUnv/L33uPrV4TsactAoGivi3xrF4Ccrbb88git47DOiY7Xw5uGCZM0DsOO23Xm21Wg=="],
 
-    "@codingame/monaco-vscode-base-service-override": ["@codingame/monaco-vscode-base-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-TcxbXM8fDk4rvlMRjiEGOtniFdlm1VcOTCV4qYDJUSSFz86Mr5BgGHjJbGzPN2+QtxpCEzHRYgB7vcTSjU9dhg=="],
+    "@codingame/monaco-vscode-base-service-override": ["@codingame/monaco-vscode-base-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-X2oNd6Xmqyh/YvYMvxQybH+XipcDZKJRDnnCis1Y6QjaFVEIYz+PEmFs7KDlfEA9YvqHYv2KnRu+ZMPLcr1C1w=="],
 
-    "@codingame/monaco-vscode-bat-default-extension": ["@codingame/monaco-vscode-bat-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-YWjthNoHrVRKr1O7kGosQskBvZ71gjCy6qMQp/ik5wM5M5JchYCdvrqDHAO9vhch21CBpPR4FFG/vGlFvAXmGg=="],
+    "@codingame/monaco-vscode-bat-default-extension": ["@codingame/monaco-vscode-bat-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-WwX0BwNhxEahv3rjCfo+P+RdJldM4ukdHIHTk8E+YsgYpNKQue5Gk0r+ecc0Bv3OHS5nkAlM0k2ESF/QuGlg3w=="],
 
-    "@codingame/monaco-vscode-bulk-edit-service-override": ["@codingame/monaco-vscode-bulk-edit-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-2KlfwON8+MZSySzxf+xzw3t4L13uHxc2GvRVVc/F4nKRudkszOuKunAhfshW3sitiyYzXj/G5ehMWuZTk6mCHA=="],
+    "@codingame/monaco-vscode-bulk-edit-service-override": ["@codingame/monaco-vscode-bulk-edit-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-pdl9+bFvw0HDx7zBEDyDAhDTksiOsgdXiadWlOmVZj0Yvp6TARp271Mm3MMsfOWIc3T47o0gRqBs0v1d2Q+1pw=="],
 
-    "@codingame/monaco-vscode-chat-service-override": ["@codingame/monaco-vscode-chat-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0", "@codingame/monaco-vscode-katex-common": "40.1.0", "@codingame/monaco-vscode-xterm-common": "40.1.0", "marked": "14.0.0" } }, "sha512-3ZW4F4GPsCePioSMj8K9FLRVnMxE/bWK+uddvrxEgy66kBA8MEWEc4k+J+E2kOpc7odhhXto7F4lbnFAzD/CeA=="],
+    "@codingame/monaco-vscode-chat-service-override": ["@codingame/monaco-vscode-chat-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5", "@codingame/monaco-vscode-katex-common": "39.0.5", "@codingame/monaco-vscode-xterm-common": "39.0.5", "marked": "14.0.0" } }, "sha512-q6MW3LwHgK9/cT3mXh+RA0HWy8iW7kR/VyVshvPHa70ImBL5lJSCyvJl6yZPrrcfA++wK5eoNnFC/BBJgcgzGg=="],
 
-    "@codingame/monaco-vscode-clojure-default-extension": ["@codingame/monaco-vscode-clojure-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-sLc0MKlNWFLs2twyenVROaFoUqyzq7wcO5zG5E40j9pRGDxSiO6dpNnkcIwtJXH9ZXWqF78X6bjkWc8FhGBttQ=="],
+    "@codingame/monaco-vscode-clojure-default-extension": ["@codingame/monaco-vscode-clojure-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-aqXXfJMVp1oF6qVknfGQUsldoWvu7MM69bl7VQ8Cm491aU5ofBEH463LtcskNcoR7r2yXWQDd37p9dLgNILusw=="],
 
-    "@codingame/monaco-vscode-coffeescript-default-extension": ["@codingame/monaco-vscode-coffeescript-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-EpxsGnlD3OoQwKd5u86rutYjuFY0MsX0MVl+zJyqrlkePzlC3oc2Sbjyi6mEPeOarJWkGoWpCEHO5T9TfDQT0Q=="],
+    "@codingame/monaco-vscode-coffeescript-default-extension": ["@codingame/monaco-vscode-coffeescript-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-LXRl+69hrCFak3OW2d1QMESyutXrpVKDmGorodqOpKKgGfV7e9ZLmMi/ukOb3gbKlMWmWxcz1MftMibL5+XZ2w=="],
 
-    "@codingame/monaco-vscode-comments-service-override": ["@codingame/monaco-vscode-comments-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-1LWvHd8AmLanuNjGgJV3nF8mRj+5bPZw7G7mE4PML3Bldok7NYlqduouUmiG6LUr+CBIsKon6sICqEnt0Wpnlg=="],
+    "@codingame/monaco-vscode-comments-service-override": ["@codingame/monaco-vscode-comments-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-zWL1AD5wOfZNqMIXrWxB01fZj33KwIFGSiNXZvrXI7VWWLMwt9HqvZ7w6qPzPt10DMkGwHiPmjGCBpkwrNkH3Q=="],
 
-    "@codingame/monaco-vscode-configuration-editing-default-extension": ["@codingame/monaco-vscode-configuration-editing-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-cQKSoctABuzhKuUBn+JRr9SkmcWW/5jsB3z/YwZCcSu7eXydykhyXeylV8vPm/0PbGsQIuorj1Y0TfQCgWC1og=="],
+    "@codingame/monaco-vscode-configuration-editing-default-extension": ["@codingame/monaco-vscode-configuration-editing-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-nFrGQ8IGydKvp4+9b61cE0V6eTEvXm4276RPfMHEAw3tVFYZmFvDM/iW72Nbq0RfhtqLIlHN8zniLg4fIzgN1Q=="],
 
-    "@codingame/monaco-vscode-configuration-service-override": ["@codingame/monaco-vscode-configuration-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-+oxCUcfoNp4JiUk1+Jc6KmHXG6zD8CIUIizg4ofiqoZrWDN5vOnBg+T+MnLlUEcOHlug9+ZjHccTLavgnca6aA=="],
+    "@codingame/monaco-vscode-configuration-service-override": ["@codingame/monaco-vscode-configuration-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-/AYjh8pl1UHOqQbtfh29lUOcOjyXiFzPveCMCYvBekq7Us/YrzyaWS4e1yTkkZz6iwSThBSWsNUfM5XbkuZZ5A=="],
 
-    "@codingame/monaco-vscode-cpp-default-extension": ["@codingame/monaco-vscode-cpp-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-8BK3FM2zHJMsbd/OBuYnXur01+kJq+fsFXO+lPjFxt9JwCNH5khl1OXHFioCSY03/NErk+LerbQIqGiKRAEJpA=="],
+    "@codingame/monaco-vscode-cpp-default-extension": ["@codingame/monaco-vscode-cpp-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-UXILM95ldCgwLtFaqcPLL8yyZWDwuHe8v32WlUHH30rpsdH73VkMjCwrkKJfeLtcL4LI4Tusj6Nl7B/KSi4UjQ=="],
 
-    "@codingame/monaco-vscode-csharp-default-extension": ["@codingame/monaco-vscode-csharp-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-90POD0dB+YCAQkQwMuml4VVbXDMxgBKDz+kAjWKSci5joCHbO4ZNo08N+Cw24x3kttiNm61S8rtFXSF5Y6gW0g=="],
+    "@codingame/monaco-vscode-csharp-default-extension": ["@codingame/monaco-vscode-csharp-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-jXJCWGsnlZ3tMQEaAPAPkXlVLV3lMpIJnQsHZvOcSfm6fyeO8aBz5d+F4ffzTNOte93eSE1SNrAnS2IH1JGjbw=="],
 
-    "@codingame/monaco-vscode-css-default-extension": ["@codingame/monaco-vscode-css-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-tEdyI873+0834JTfpORM/Y/kcF9yS4Nn8F5Xyy9JEvgkOQSYnrG/A7cXZ30w0c945vEMoq3440cY5TjGy0b1LA=="],
+    "@codingame/monaco-vscode-css-default-extension": ["@codingame/monaco-vscode-css-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-LO6n0Dx0Th6+FtT4ppttedu76tCFWdUpwyJ8H4j8qwNZGsHUYOn8vDrAFd3yI4hloULA9OXQ0gjy07UkB2ty7g=="],
 
-    "@codingame/monaco-vscode-css-language-features-default-extension": ["@codingame/monaco-vscode-css-language-features-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-pXujWmY+KrzYQJQvbeZlB8WOQIa/VaqcyjGrluIgAPSNgC/fPy4zKSsFK2zbrArOrL01jXTE66x9MiT3fiKSAw=="],
+    "@codingame/monaco-vscode-css-language-features-default-extension": ["@codingame/monaco-vscode-css-language-features-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Y5D3IO81xe5oFUGKODO2o/PeHZNRS23UB8zQVmEJzdmYjPOnpWxMXAn7ue+/hl+0VG/8546ppWgms790T93w+g=="],
 
-    "@codingame/monaco-vscode-dart-default-extension": ["@codingame/monaco-vscode-dart-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-lE6c02+PSbuRBA2e2znIyklQl/tVDjAT7mT3j2VnHXv3pDOSNSY2JvQCfMNnDDWNDrPrSTsmEGBhPi1c+gZkvw=="],
+    "@codingame/monaco-vscode-dart-default-extension": ["@codingame/monaco-vscode-dart-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-zQdU7esfVcrQWIWVengV00PE6LnbpHlqeS81QOiZMFHJZmRg+YCIW+hLFiLSW6zmCwfGmK4ci7ZdcIztDI7J9w=="],
 
-    "@codingame/monaco-vscode-debug-service-override": ["@codingame/monaco-vscode-debug-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-z8/LIZC1C378yvYalwcVWVyt3UCyfIqeMKc4Mr3Y1iax0tVI104jXDB0Z9m/zE4LvWBfpOGJ62EzfA9DcItFUQ=="],
+    "@codingame/monaco-vscode-debug-service-override": ["@codingame/monaco-vscode-debug-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-yfC1x1R5Mqky2rVoRi80dBmlsc+jHm2hUQY+95Yf24Q8i3qlh9n2yy6F465zES8SwNlHs96iaDaq6NB7zM1clw=="],
 
-    "@codingame/monaco-vscode-dialogs-service-override": ["@codingame/monaco-vscode-dialogs-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Px5svR08ZaVvhHMi/zlKwavtCck7LES4Pmua1GRpFfubzSCJM1Bvo8tC0R6SvgwGuJL3tHwHChhb7xCA3GeDFA=="],
+    "@codingame/monaco-vscode-dialogs-service-override": ["@codingame/monaco-vscode-dialogs-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-4GVJxXuPPgzIGIpRb3CUcDAEp3LwGpm9UEu+Wi/bMHgjPF6gGPtsuo3uEEtJW5HSd2Y8WJyfZbTTX9pVXfAINA=="],
 
-    "@codingame/monaco-vscode-diff-default-extension": ["@codingame/monaco-vscode-diff-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-TRzwSzaX5Z7POZen/tyvFKYNPDJzFtZgI/Y+THpsrkXQGaHHkDysKVLG6SNkAi8W0iHQIMrj5ZHC6ZTsgRfrig=="],
+    "@codingame/monaco-vscode-diff-default-extension": ["@codingame/monaco-vscode-diff-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ASfQDOtHZ4/vXvpL+Qr7whNiaJ3YpHItvdb7PFPjcO7HRDzzDOWbNYgJ66W35E+1QVaTVeGT5JB2a/7QtL0D+g=="],
 
-    "@codingame/monaco-vscode-docker-default-extension": ["@codingame/monaco-vscode-docker-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ABvSU1te6KPQNPnhythC42zu9fcKzyG13ai1nTzvp7McDMqVzlId7af5otNAjg8AEjCIFNXPM7/f0oLqg1aB8g=="],
+    "@codingame/monaco-vscode-docker-default-extension": ["@codingame/monaco-vscode-docker-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-2cJaApPRcVenmT8ipQFPAF/VL4zXFt7RLlCcG/nDeDBdd506bsmU5SRvKPrG8Z8klsX5vhPe8jgGoDzSth7nDQ=="],
 
-    "@codingame/monaco-vscode-dotenv-default-extension": ["@codingame/monaco-vscode-dotenv-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-PYxl/enWKFp+fDaiPdAEIfHq5ybMDtDiZNTsoXlRpZK7+JDkdSvQ8JzhuIhE9NmY19i++F5ePEp2lhiYdiK/5g=="],
+    "@codingame/monaco-vscode-dotenv-default-extension": ["@codingame/monaco-vscode-dotenv-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-6I3+JbZnyGKE1XMYDKmZRVUpj6NlfCKgdfKBJTpRL84/9Czv39tMdkv2t2t99DD6OBM81qsv22xeKLUB3lY0YA=="],
 
-    "@codingame/monaco-vscode-edit-sessions-service-override": ["@codingame/monaco-vscode-edit-sessions-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-4rLBzzzHUpuGOBVRNpAf4CU5VXBTdb0LzrLbCJrXTiJrkI08X+X5tvVLgt9sw3uzctXvJnCMlu4XEunPOQWE7w=="],
+    "@codingame/monaco-vscode-edit-sessions-service-override": ["@codingame/monaco-vscode-edit-sessions-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ue7zSxAt3EbMJ8TK/AKcJUXYEwMLeLYuaiZ7kHmaDNFZrVtuf4zwZxgCXR6JYigK+gxei6M/zP4HmBoL1S0Pkg=="],
 
-    "@codingame/monaco-vscode-editor-service-override": ["@codingame/monaco-vscode-editor-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-hSuYl6GBEEGx0MK+jGgDgdk/hh8MrNHxX94egF3OQO9nnDW3zf2GCuF2nBIF3qN2u7wF3fmkFQ2NnQ04UqvzBw=="],
+    "@codingame/monaco-vscode-editor-service-override": ["@codingame/monaco-vscode-editor-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ifnGMqlSwSGpfYV1024LZqAW5dCSTivUH89Js1YXpVA/RCCPYAMCw9pMhVkUpod3VTLBI89RdAmT2FGk4tVxfg=="],
 
-    "@codingame/monaco-vscode-emmet-default-extension": ["@codingame/monaco-vscode-emmet-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-rf+Cu3dISThgp6qAdt9BIk5XboUYvGaOpvVMWPHFxTVTKDpSqhM463DQqjfaAM8svwoCqyKOkPpwZ+JFu+gAOw=="],
+    "@codingame/monaco-vscode-emmet-default-extension": ["@codingame/monaco-vscode-emmet-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-GuEKT7c5O0iN/Knn23N2QKLqvKHciMGpdC4m0u6wkt6wXejt/6Kbo2aA/gMbSEVIvb2hYTtio/0wJMyKH5jdYw=="],
 
-    "@codingame/monaco-vscode-emmet-service-override": ["@codingame/monaco-vscode-emmet-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-wg5m/aA1wB5PTkzlA1tkZx71cOrhYnCzMwZaGOSLpvQbGo5+YQ3YQ3MEitp7PGCuO3rl6O3pzlfdfQQAO1G+QA=="],
+    "@codingame/monaco-vscode-emmet-service-override": ["@codingame/monaco-vscode-emmet-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-4FUU3+/OQY2G1Yn7aulw4r3TfdyR35yNdI0nXvk7I2utF4pOMgU4zF/PYCvE3jSSZoyk7lhZjv2OyXeI43agKA=="],
 
-    "@codingame/monaco-vscode-environment-service-override": ["@codingame/monaco-vscode-environment-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-QPvWlLqWrjdFoGg47h2LGrVrlOF9irpIt5BC3uiYyllSpjir2Vr92vk78pjDtHht0m9CJD8PXKxuUz68nDr62A=="],
+    "@codingame/monaco-vscode-environment-service-override": ["@codingame/monaco-vscode-environment-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-mZO4AbItiBa4hvKST2ixGqI6HQBAKGAXkkX76BvIuCHGTv51mJE8tEGr+QhRmD4tXC5HjdoxLOxQEPZjUKP/5g=="],
 
-    "@codingame/monaco-vscode-explorer-service-override": ["@codingame/monaco-vscode-explorer-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-WtC1eVLS5sNpumpB553ZDXS6H5gU+DQJet8Z7KJCIriC4ePqp6nqLJx23LkVIGGvl4C6+CQt8eyui25nHoK4Aw=="],
+    "@codingame/monaco-vscode-explorer-service-override": ["@codingame/monaco-vscode-explorer-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-6EPdtlUkpxYwQarao0Ctnqe8Dm0FUTH76BH8AvkaTel3GYsmwhD9kSSZz+UQa5rjCnUOpmRj+dZsCBzbmG4zng=="],
 
-    "@codingame/monaco-vscode-extension-editing-default-extension": ["@codingame/monaco-vscode-extension-editing-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-sy7u6Zh2siW3g1+DTcTgmWZWeMipYEjnP2loAZiPS+leNwoUJ+wiaBdtvDwN2+vRK1DM1/Os+ctMAImbZp270Q=="],
+    "@codingame/monaco-vscode-extension-editing-default-extension": ["@codingame/monaco-vscode-extension-editing-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-8cgt1GiNjylxH1sVyoP1+IRWtJ2dMvaxsneCXIw1Qd12HVpCPLslqh8UHIsxCdqRih3aTMm0deLh9F4h4EaiVA=="],
 
-    "@codingame/monaco-vscode-extension-gallery-service-override": ["@codingame/monaco-vscode-extension-gallery-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Ul/grq8ceYt0mGNXwI+PSD2sxggCKjdr87SF3QxjWg/H7jgHTMIJ9ky8916rzeDEotYOzHzkumsFN7HYThrm7Q=="],
+    "@codingame/monaco-vscode-extension-gallery-service-override": ["@codingame/monaco-vscode-extension-gallery-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Qe1iNeoSEyzdJ7T/ZbLnQ/3665Tt1yo7LYEMF0R/5XXismpABc16gQhNRs+bZfMR38oq4G2wAugqzDMSdTtSmQ=="],
 
-    "@codingame/monaco-vscode-extensions-service-override": ["@codingame/monaco-vscode-extensions-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-h6EeZjlqPzQ/d0VvfTitV40jQcrjjNQSRrlm6TXNm3ETnEUGRSWeP/7cLOk25iH5/UcmUwXVbXXXT6PjdDdYZQ=="],
+    "@codingame/monaco-vscode-extensions-service-override": ["@codingame/monaco-vscode-extensions-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-90ZskoCgZRIoA9J2TOglZyxIuTInVypU1hzZif2fnRW9pCfQ3IS1mpjwXSVy1FYb1x4gN7JD0UwNZ5xfg5AhsA=="],
 
-    "@codingame/monaco-vscode-files-service-override": ["@codingame/monaco-vscode-files-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-2aariGYfB9eHLz7Wmbg+IHDPF0OPi6SIS0lLh5vUlTEh0ZNLLg2u0auO7Nx6+zTy3krTKGSIlpFaLSWP4ILTOw=="],
+    "@codingame/monaco-vscode-files-service-override": ["@codingame/monaco-vscode-files-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-uGawnCMPzejZlKXLRo8d/ti2DnWCFZLihnO3dAFMgEeBRv5jAhtjz/K1e+vQdI4uZiYzQ0tjsgoQJxNvaAlkkw=="],
 
-    "@codingame/monaco-vscode-fsharp-default-extension": ["@codingame/monaco-vscode-fsharp-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-zYeywQdMgYfVh8nihfIgx67ji0pSWC+UpmITsmk2CcQ2qXscqOw0aY+JhvawgoBFCjBUwBJEI1VAKi8Bu1SSew=="],
+    "@codingame/monaco-vscode-fsharp-default-extension": ["@codingame/monaco-vscode-fsharp-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-C8oGuNxCgyVYlxwE3BKOkEtgGw/oB4T9ihwBpLlYuMFh292Wj1+qE35v1OGflxJFnYnQutozDRkQIE1ZXNXU2Q=="],
 
-    "@codingame/monaco-vscode-git-base-default-extension": ["@codingame/monaco-vscode-git-base-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-fyofDNLVyFxhYbvy9AOEOfmPoeNiV45ZZNq7zTWJRNr0Lbp9zpCBX2GNQGyX35whlr97LbmF/oE8eMvz5F6gew=="],
+    "@codingame/monaco-vscode-git-base-default-extension": ["@codingame/monaco-vscode-git-base-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-u5gSNREHggx3pPs1e33jUmGplvysL3ZXpb7H/Af5gbtxEEb5x3UjBWewsNrsIfFAbh65cDe/F1VBt79NvOi6ZA=="],
 
-    "@codingame/monaco-vscode-github-authentication-default-extension": ["@codingame/monaco-vscode-github-authentication-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-1JdQeoBuFt6wtLAacxO/026SXNUkxkA8BEF2VHu3+D6VFwp2nVFv3hP2+so/hTu/OPTs4/kCZ3vcTD1KqNqjfg=="],
+    "@codingame/monaco-vscode-github-authentication-default-extension": ["@codingame/monaco-vscode-github-authentication-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-MCnycVjEpMWDCRLLOZbJUMpRdS+WcemJQvkcw2ko9ONqOcHiSMO5igyiCSlZoNChUY4QTYqo/10UZh3XPCawTQ=="],
 
-    "@codingame/monaco-vscode-go-default-extension": ["@codingame/monaco-vscode-go-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-gMOdSrRnGFBh1rcYcECO6jEtfS2Wu8zM2ynY8CyLIySnOV0kNuMgniogIdqpmfuOtq3TXMZ/ZwJZ3r/OBCP1dQ=="],
+    "@codingame/monaco-vscode-go-default-extension": ["@codingame/monaco-vscode-go-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-KMomt84U6f4cHlbzLYAxCrCaW022hINlOhe2a7lAGQ2wxN/Xo6Rt2DcG9VI5fd+1UBjvP5RS0LU0W7toJ5xZdw=="],
 
-    "@codingame/monaco-vscode-groovy-default-extension": ["@codingame/monaco-vscode-groovy-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-D7RTgP0wLCbpBT249SjUWvCGOjFi3OPcKWoHFyNzwqAKL7dLZQ6s25LIYaaX8SkOG4i0c0BOe5lhPEmSo1Fxmw=="],
+    "@codingame/monaco-vscode-groovy-default-extension": ["@codingame/monaco-vscode-groovy-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-hEGBCBkX76fk+mgXBkQopl8tjs1jxSa+0iuLRJMvQISCqeoVoDr/KCzVJDZnBPtbnSBn6iEufNyl/jPMe9XFpw=="],
 
-    "@codingame/monaco-vscode-handlebars-default-extension": ["@codingame/monaco-vscode-handlebars-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-E4UEfqu900KATZyvMDOqkMylGwz8j2KbaizEXjsH6U5B3k8p6zYor0PL61e5TTmWHArtS1kN8lyMXpqcrUj4aA=="],
+    "@codingame/monaco-vscode-handlebars-default-extension": ["@codingame/monaco-vscode-handlebars-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-BONNBRyUnX8pUbC85ethHjwAAXV61phSqyTvQ4MbanRIA1/gG+jjxDl/HxedsCV8LUdPrWeSV++CagopWcn0Vg=="],
 
-    "@codingame/monaco-vscode-hlsl-default-extension": ["@codingame/monaco-vscode-hlsl-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-nRyMM5PhzdL7adWVdMfeopvqqiyN9R+yHVVzE9N+Ls+20pe/3XaD97ZeiKj7HOX91NayERZ9u3ev9CMf5m6n4g=="],
+    "@codingame/monaco-vscode-hlsl-default-extension": ["@codingame/monaco-vscode-hlsl-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-w+pfYSnynfld4EllxSzNcizjYqBboSdj5ct0ghvtwESolrVDUoNETeAQ81cMKVGJIlftYUn/m4zh5bR99wunag=="],
 
-    "@codingame/monaco-vscode-host-service-override": ["@codingame/monaco-vscode-host-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-dhYKSAm4/QAzdfFBQys6fWs3b07b9lhUqI+w3U2qfsX1VOO9OS+prXYyyeYQ74QFQ1Ad6uDGRdVsT99KmOsA9Q=="],
+    "@codingame/monaco-vscode-host-service-override": ["@codingame/monaco-vscode-host-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-2Tf9omWyx99Wptah70bIDPI5UnCWcsEFZQqvd4dwzNCh0dMEP1LSkFM6OUqYsvH4Q/4Lq7fzU4xDYqgoLO1AUQ=="],
 
-    "@codingame/monaco-vscode-html-default-extension": ["@codingame/monaco-vscode-html-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-6F9xRkbz3+cMiwiEJ1NlOapDQUbtEheKrOydrZVXjCaxW61FHgtFzSOD8tS/t8+gzZWAErvyve/VRFxENe6dxA=="],
+    "@codingame/monaco-vscode-html-default-extension": ["@codingame/monaco-vscode-html-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ywfY2GZhg4Yod8Wx4BJYvKfPNXItn0A3zJr/Iye79ta4CgQIGCsJprMQelSmvDsh6LKKVEOyILCurt5AI5Zz4w=="],
 
-    "@codingame/monaco-vscode-html-language-features-default-extension": ["@codingame/monaco-vscode-html-language-features-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-oe14h8mXDekER0VAoYVqQHAbO65bzx8kAvIZ85C1Wd8atFMv+NAt7BjErwquFO8gQf/4umVrXHmu8ox4xtpGJw=="],
+    "@codingame/monaco-vscode-html-language-features-default-extension": ["@codingame/monaco-vscode-html-language-features-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-o3G2KjSabqR/M7YU9N7SmehdBdE+zQ9mCMgcvTFhvVwZ+XMEJJr9r3D6kQ5xeWzZX19/2VjtO622arkeJpnW/g=="],
 
-    "@codingame/monaco-vscode-image-resize-service-override": ["@codingame/monaco-vscode-image-resize-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Nf/kQTe8R13ziICgChDJN1vQe/qynDe7QTguJiJvn1U+2kkPm3CzPsIAFKbQ1KqDmWeiqeiRBWCe0v31GQrdKQ=="],
+    "@codingame/monaco-vscode-image-resize-service-override": ["@codingame/monaco-vscode-image-resize-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-oEJoNHUSeo21bHYuGm9+FQb43sNBGXRovEnWakYNRiqOhFMlAfg3CjIvRVYgNFq+433CyDW57nCuwHvOnCKT+Q=="],
 
-    "@codingame/monaco-vscode-ini-default-extension": ["@codingame/monaco-vscode-ini-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-R8m5M7ktrWp2XmHX/c3fV2Ke6LCsXSb/L1I+SfPKPofsN8XEm/HNhvSa3EjgtyztgUCs2Z9DIojyy39ZuCIf/Q=="],
+    "@codingame/monaco-vscode-ini-default-extension": ["@codingame/monaco-vscode-ini-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-SBEsxMg6C6xFxxlgru8mgYIrcUiC3HK2q+89sd+f1UxuTNOTsP2jY7CBv9OXsJ6gw8rcGi4+IGX9kRDsVoJYYQ=="],
 
-    "@codingame/monaco-vscode-interactive-service-override": ["@codingame/monaco-vscode-interactive-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-katex-common": "40.1.0" } }, "sha512-3fnEpdjIw8zpeBHNS34NtU01hrdBH9VcolKxNJvJBnZzmpNJb6baDwTqDJgY+t/bSWRnYxb5/iY2Fi351pcQrQ=="],
+    "@codingame/monaco-vscode-interactive-service-override": ["@codingame/monaco-vscode-interactive-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-katex-common": "39.0.5" } }, "sha512-RhhSdUBxscR/miGHFeQ3eN5wVTN/eYKCwbURvX3vHaNmzu0d42kBTd1/dSJg+4ovmNZbETSgYBFg6gFDd3rBSw=="],
 
-    "@codingame/monaco-vscode-ipynb-default-extension": ["@codingame/monaco-vscode-ipynb-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-fD0Ru4YotLvQck3nAzENjvYgQ2cKue8INUCS7OmSK4LO3zedhTUfl2G2bPasnbQ2Pr4gSY/D1KrV2KE+RcnhvA=="],
+    "@codingame/monaco-vscode-ipynb-default-extension": ["@codingame/monaco-vscode-ipynb-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-+eTLRngXab37j9dYxHzK7z9cMhgAD4LybXHI0PQ9hWTYhhOrPSykGZor0KMFO36Yq3Ra1fCDvyMBqxTPA1q7mQ=="],
 
-    "@codingame/monaco-vscode-issue-service-override": ["@codingame/monaco-vscode-issue-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-+pZwLBfLw+M48i7SyvbBt6OkrZ4XmUkezxLvvX+OzRDjsXbJFwRDELPsIfEYKewqHWCtA0KrrcFGmhR4B3ciCg=="],
+    "@codingame/monaco-vscode-issue-service-override": ["@codingame/monaco-vscode-issue-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-UxfRqZMNuxbTZAv9zofsMLdReMC46GMG1F6nYLkjMm2E+5AxOKzwlHnUGep298mXaOdwEiPin/34k92VgwWnng=="],
 
-    "@codingame/monaco-vscode-java-default-extension": ["@codingame/monaco-vscode-java-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-7q75FUJHxPlvR4jAw6v9bbHccgDzU5/24zQpc94NE3rEAY1u0ayHYWPBuDvKyazm5rAsDOzDKtQjTFfPiyR7GA=="],
+    "@codingame/monaco-vscode-java-default-extension": ["@codingame/monaco-vscode-java-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Ttxw2DQ5C2MUz4diAEkc7DVtDTy3hE66N02xLzKsMWMEwa0OEQQ0ulVdLlLGevgNQi7iZyyym/Zy0ueWaGKdNA=="],
 
-    "@codingame/monaco-vscode-javascript-default-extension": ["@codingame/monaco-vscode-javascript-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-9A22qWBmjVMd/z4hYMNeZaSnmxnt1TmaVYBWsgpSIPLzhY5ql9u/IAhJErvlVKEthSoJ96XmCGridkQ1BLlBiw=="],
+    "@codingame/monaco-vscode-javascript-default-extension": ["@codingame/monaco-vscode-javascript-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-IXl2ihYPlCHr815GJCJ40urm4EQgFvA3Ikl8asQcCQliwi7qtGp7CB+uwzLPC2K3mtSNXeTXFO88HJLtUHRUxg=="],
 
-    "@codingame/monaco-vscode-json-default-extension": ["@codingame/monaco-vscode-json-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-GOrOP8CByJph8PUYq1/ygBdm7PXiAWEOCxyNNzPInusE5FBSQbAkiduU0Nk+rB2zj+ntYxbPfQzvN3sNR+9XSA=="],
+    "@codingame/monaco-vscode-json-default-extension": ["@codingame/monaco-vscode-json-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-SsV1UOpb6NYOHtbafGSzFzUaqeUhM+KxjkJhBI8ll/8O+7fU3GUDl1M6pnyeMBoMRI/C3YTcY6QgUjn2BJHnwQ=="],
 
-    "@codingame/monaco-vscode-json-language-features-default-extension": ["@codingame/monaco-vscode-json-language-features-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-a097+jUvWDV792bWQPR3pbmERwiAPPmpGKqbEec4z+B2XIJkXjcfAxav6Ua2khXV+8ECA4rBQiIQ2vMRNmpsoQ=="],
+    "@codingame/monaco-vscode-json-language-features-default-extension": ["@codingame/monaco-vscode-json-language-features-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-hiF3Vr4WFc20+T4FkqjEJMBBO1YhTYHQRwTJa42quj2yt6eU1N8di++yFgqwE9EufPrCtjkUaXGDVOkZhs+4Uw=="],
 
-    "@codingame/monaco-vscode-julia-default-extension": ["@codingame/monaco-vscode-julia-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-jT+72q5JNdJ7lasRD2MVMjIGKlS+nXSGdlDdxghb9b/SkYaeJmpVwd0ie1qfh/VEsUbLEpcbbQ9BQdjyNOawLQ=="],
+    "@codingame/monaco-vscode-julia-default-extension": ["@codingame/monaco-vscode-julia-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-p6MBgfChlPhPxSzOachY9HH6fA2UAM2IL6Q045G++BCi74Cu5X5Wf9C1UP4hKWlyV8VsIIXDPFMHKOFlW1F+KQ=="],
 
-    "@codingame/monaco-vscode-katex-common": ["@codingame/monaco-vscode-katex-common@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "katex": "0.16.47" } }, "sha512-BSWexfWjpsd96sp8CqT5KsufMeu+ZK+xAoQUmIbq1bVNnElXwaCxqKshpGTgzsLUK2Wsbo+BiZy2rMk882cGww=="],
+    "@codingame/monaco-vscode-katex-common": ["@codingame/monaco-vscode-katex-common@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "katex": "0.16.47" } }, "sha512-3XKo+jVy/HDylsTrnz6cXSG4ou2W+5QDktGrE5MeaIHmCeHb1olXq9Zdnz8esWECKGl/Bc1kVjTHx+ho1M+IsA=="],
 
-    "@codingame/monaco-vscode-keybindings-service-override": ["@codingame/monaco-vscode-keybindings-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-xPtLUoB647iBHO8H2IUd40Pl5+9vD0S31u+J/FfRQ5dkOo0O9rd/GvFZ97UVi5e1W/Lz1wLH2XNwBetnY+kA6w=="],
+    "@codingame/monaco-vscode-keybindings-service-override": ["@codingame/monaco-vscode-keybindings-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-GCjBunKna48YBcYErVOLb+y/cUnH1DD/sr7uFg35mP0xsUGDJjz00pzWPTJepDASVzgDmfKas4ZB4O3gngDyHw=="],
 
-    "@codingame/monaco-vscode-language-detection-worker-service-override": ["@codingame/monaco-vscode-language-detection-worker-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@vscode/vscode-languagedetection": "npm:@codingame/vscode-languagedetection@1.0.23" } }, "sha512-wdt7sZL4iN0StkC8cgJlqSA4GeuMnQW+nOWUns2KtQVjAs0sFCG8+g8w+acdHXPAjoXFTL7ZYK/iBIhu/Lsmtw=="],
+    "@codingame/monaco-vscode-language-detection-worker-service-override": ["@codingame/monaco-vscode-language-detection-worker-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@vscode/vscode-languagedetection": "npm:@codingame/vscode-languagedetection@1.0.23" } }, "sha512-GK50VNa2KxZPSgmvHtDSmwYaboNjCb7xbNQNddqvoheTYIDS4o0iSVi9Jmm2nwiLcZ/DeA0kcQCo9aisSx28PA=="],
 
-    "@codingame/monaco-vscode-language-pack-cs": ["@codingame/monaco-vscode-language-pack-cs@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-zcvIzNXL1j44BqqlulQtYQsdB9JFQeVHBbS9wW3HYEHNXmcHclwwbdUGq4ChyA9b3jGz5IquegtBRUIkTbKBow=="],
+    "@codingame/monaco-vscode-language-pack-cs": ["@codingame/monaco-vscode-language-pack-cs@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-hetCcbPPN1eIYD/rJV1jkO9xZh7fbe6ysaa+KPQZrsOO3MPWj0BoMPNawGxNjQvAt2zG53PgtWIJsTdMbwyH1g=="],
 
-    "@codingame/monaco-vscode-language-pack-de": ["@codingame/monaco-vscode-language-pack-de@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-zoYFDeSxVOutOOOlVQXWGeL5xWCP+3eHBfKnQsP5rJclBhcPSgj3moZrzgO0JDnJqggCTY3fQmflaOqwLg9XXA=="],
+    "@codingame/monaco-vscode-language-pack-de": ["@codingame/monaco-vscode-language-pack-de@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-q4gPlnE6qYE8uKd+3asVDQPp+gZ+a55SByocdPNb8DHq0Z//KxNkZGcVtIv20VSHumbU7UneRvpNlUUDtRZX1w=="],
 
-    "@codingame/monaco-vscode-language-pack-es": ["@codingame/monaco-vscode-language-pack-es@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-y8RZZA9z28e8Iyu955su59SSCWOVq5OSiL//IQ6Scyw+lfH+2Gl8CwzSmS3k+qrn2ImkfarjbpTr4NcbDaxPcA=="],
+    "@codingame/monaco-vscode-language-pack-es": ["@codingame/monaco-vscode-language-pack-es@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-J6SlFkWu/wP9yE74tHrCLwef6u7z1sXXP7oF31h2+HTr4jZcUCYjv6n3ITa3QqdnK1TvlXtj48qy51v33HqoyQ=="],
 
-    "@codingame/monaco-vscode-language-pack-fr": ["@codingame/monaco-vscode-language-pack-fr@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ZA/eRxT2B8MmkCeR4NSGI5aGPzvFs66gexf1HN77lL/8rewP9TD+O3WfSgOQ3GXwbsGkjZ6wsi/NhtPvHQYihA=="],
+    "@codingame/monaco-vscode-language-pack-fr": ["@codingame/monaco-vscode-language-pack-fr@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-kqnEU9bpNafwETcnKwL3l6/67Och9m3xl+5lXf0dFsw910MigCCc3T77FgfVoOmESln0U6LYujSj/YcrEoFU+g=="],
 
-    "@codingame/monaco-vscode-language-pack-it": ["@codingame/monaco-vscode-language-pack-it@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-HpnxVM/QvYI2Vd4bRsiiTrNYVHRclw10tJXVQR+wJ9fbWeU78lOI7eeWYjF4cLiAh19f7U3wdgc3QfATgQJ/Pg=="],
+    "@codingame/monaco-vscode-language-pack-it": ["@codingame/monaco-vscode-language-pack-it@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-TdK3ak+UXvgpw8Pt8UFPTLVk9GEESEPCfojppg6s/MANhaNvLJijC1+i716IUVfG/tB/wTtbpv9Eq79u5zOnUQ=="],
 
-    "@codingame/monaco-vscode-language-pack-ja": ["@codingame/monaco-vscode-language-pack-ja@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-huJjFLX5CSHs0dntj7MIVn+k4RXlrYp/ObPL4Q8WIXl5qM7ef/x45sBe+52woeTd1ViNrxs9aM1SamjUezbr0Q=="],
+    "@codingame/monaco-vscode-language-pack-ja": ["@codingame/monaco-vscode-language-pack-ja@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-c+87PcNYVaGaTj6EsEeGZIRvqw+o0UnZoj9IxSY9OVUG7GE+JhxrR+OshASwHXYQqv+z9ntNoSBfpxdjUT7aNg=="],
 
-    "@codingame/monaco-vscode-language-pack-ko": ["@codingame/monaco-vscode-language-pack-ko@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-I/3qhZ3CLsIOKMwQjO8W43vt0O9jQ6P7QOGMIZVYyC4xj1tAIFCuvKcbVTNGY1YUofb9iuMclmkNUMo3+xugtA=="],
+    "@codingame/monaco-vscode-language-pack-ko": ["@codingame/monaco-vscode-language-pack-ko@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-c1GhM9u7dsk8QcnWj8zAflpXIfkICatvQhu9P8eirm3PVZweuQ9BJeKgozt2SotwMCU1uejT4p936CNL4xWjNA=="],
 
-    "@codingame/monaco-vscode-language-pack-pl": ["@codingame/monaco-vscode-language-pack-pl@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ob6SZj0p/3JxWj/YU5E9DNUXs5nAOqS/E/2MYINj+DDUf8AdT77EPCxS9YC5HGG/+tT2D+jBes3P1he4NdFcdA=="],
+    "@codingame/monaco-vscode-language-pack-pl": ["@codingame/monaco-vscode-language-pack-pl@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-MJGegzMQ7guSFxt5BpoCA+Yunp1//CIyEJSriODqvfT1099sDery1Dbs7XqIC1djUl1J3CZjnOt/exSnVNVdqQ=="],
 
-    "@codingame/monaco-vscode-language-pack-pt-br": ["@codingame/monaco-vscode-language-pack-pt-br@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-gAz6wUVNyzI+S246jCZ4yjpymZocgDCt1cCKkCfQRaMoXT1oBHL51h9z1Pd5Tdhk6NZ6h8ybPE1v4aY9X7EELQ=="],
+    "@codingame/monaco-vscode-language-pack-pt-br": ["@codingame/monaco-vscode-language-pack-pt-br@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-vZIIPEeyqCnAhqZxZV7vPdL/ni6tUz76Disj7FZur2auixIQOD1MsqAzSzwkhEKb9HYvupU3NgQWSJIhoNZlOA=="],
 
-    "@codingame/monaco-vscode-language-pack-qps-ploc": ["@codingame/monaco-vscode-language-pack-qps-ploc@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-pg9OYU95dRsSjmLeu5Hypw75tFHVhOUxvPgirrKHB9gH8cCzo7KSyuYxYPXYkvQijGl1tYeSTeZgFZGa3wICgw=="],
+    "@codingame/monaco-vscode-language-pack-qps-ploc": ["@codingame/monaco-vscode-language-pack-qps-ploc@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-yNsanEASJboSvglh1/LSqUca53iFQXM4anbE3K/U07xcveN+5psWqfCFQ9jjfg4wuB49vPLZfka1s7n/2Qup+w=="],
 
-    "@codingame/monaco-vscode-language-pack-ru": ["@codingame/monaco-vscode-language-pack-ru@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-/bz3hPOZ3KNQQe5Nim+AuGviVifZGDPfKq/HpLZNEoC5Sl65vBdlwKetqpFK5OpzYR1HRLKrSigP2hX916AcEg=="],
+    "@codingame/monaco-vscode-language-pack-ru": ["@codingame/monaco-vscode-language-pack-ru@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-wuBVLJn+w+uxFhDHj4itpqWrk3aQOJYZU0CvRi8nCLjAzscYYMAEj1s1F/xdOmcF9YD9i/mzdhRrVBPNVR40QQ=="],
 
-    "@codingame/monaco-vscode-language-pack-tr": ["@codingame/monaco-vscode-language-pack-tr@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-rqRbOD7SCCK3WcT3XsWpsoOsqKINwVERXA6/vsPwkuzC35WQjrSA6mj6zMbvZDAeOKHSoyq2maTRmkhzvCsJ/Q=="],
+    "@codingame/monaco-vscode-language-pack-tr": ["@codingame/monaco-vscode-language-pack-tr@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-zoNOK0mRFxx0y+Q+pHRDYU1R129h63BBFdNLMpMeIfZ14hmx83LgY6FeCN6TDm4gktGmmNPE62MGhLQsF1+k0A=="],
 
-    "@codingame/monaco-vscode-language-pack-zh-hans": ["@codingame/monaco-vscode-language-pack-zh-hans@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-W5h10+CjZMh/ocItGU/DkEIDeyZm34isES7B8XyDUK1kEbaGj2VWw71+wC+sIgFY6MdYI6toV4Cn52Bn3c/ujQ=="],
+    "@codingame/monaco-vscode-language-pack-zh-hans": ["@codingame/monaco-vscode-language-pack-zh-hans@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-tva1vh15brB/5cxptQmyu/G7oK9ApTxD7ckdm7+hwlDVWsc62o85NrX/hSjU/+3F00wlrpqBKQ9scjVrOnOzdw=="],
 
-    "@codingame/monaco-vscode-language-pack-zh-hant": ["@codingame/monaco-vscode-language-pack-zh-hant@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-CUAdpNZ5pOJfQkHkKXxmVUNAb0w81kvZ33h52nM6fUA6kDlJ4BgVFltiMTZH7grjI8T0FpzwJMPXw0MBGJO/NA=="],
+    "@codingame/monaco-vscode-language-pack-zh-hant": ["@codingame/monaco-vscode-language-pack-zh-hant@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-cehiclxbZ5jbA/kUyfkcS3TicBM0/2wXjzFe4grtZlWWOJBtgOtRuwAssY7oqjxD8f5ox9i/ZHq+vLxjDGbO4g=="],
 
-    "@codingame/monaco-vscode-languages-service-override": ["@codingame/monaco-vscode-languages-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-pOWGH6BGUmh15SyTmU1Wd9J58/BtxnxgOY38IOKS9fluPqHOF9Yz2anXVYedWlccETj5Aa0w6vd1+CXHJlIHLg=="],
+    "@codingame/monaco-vscode-languages-service-override": ["@codingame/monaco-vscode-languages-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-2t6GVYsTT3HTWWE4UPxogz4hrah9nztoUts59N61OmzVEIyttwuj7KEsbSdMyIG7Bmu3SsZyMNoqiWm1EezNnA=="],
 
-    "@codingame/monaco-vscode-latex-default-extension": ["@codingame/monaco-vscode-latex-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-c5//7fvMuA6eI+k3+BDWSFKtmtroSXFhYwltgq+4+/a2jRJkH+X94FUCxrpx0dH05XW7PUQEsQ/tnvnVnHzQHw=="],
+    "@codingame/monaco-vscode-latex-default-extension": ["@codingame/monaco-vscode-latex-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-TE7g7n2BG2Mn8d6xiY1rV1wriN+kPD2qobLboi6wbUWI6d16rgeFUPAT28BnftG85LhtUijrqotF2ZhC4r/Kjg=="],
 
-    "@codingame/monaco-vscode-layout-service-override": ["@codingame/monaco-vscode-layout-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-yuAOvDc8twdtYnj71Yg5gSyE4Lo1W0S5eYblQfR9voYV0JU9KGtGv3fzgpOGGXAm0wh1NFwUQsD2fQ75Xz2YHA=="],
+    "@codingame/monaco-vscode-layout-service-override": ["@codingame/monaco-vscode-layout-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-HZAVhmdDTc4GI1JcxCNOBneLXVzGSClaz9ETTD4ywW6/FcdTnMSYGPtfBHrlya/gmgxUQPiJH4Zqy22EzoBZiw=="],
 
-    "@codingame/monaco-vscode-less-default-extension": ["@codingame/monaco-vscode-less-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-XsMB0y9e8AGehK45/H70I9Wug1DAHHhsLVYd0QNCii02rsQa6/1Mpz+ye42JcurV6eEFTywBfgVjd7R34C8Zeg=="],
+    "@codingame/monaco-vscode-less-default-extension": ["@codingame/monaco-vscode-less-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-BvNwE9THk5KoqXmGaOLDeIwhFIMNinlYx7C/0MEadESVzU1VpLEyPTnodxTVf1OxNQn7YJgfK72eIeMDtFuUWg=="],
 
-    "@codingame/monaco-vscode-lifecycle-service-override": ["@codingame/monaco-vscode-lifecycle-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-FRsN0xRQnE3OWyWkWB+PGnRBVdzrzHALquZyFc6imhVZjFVClY0MOIY+mDGLXqueskUnBWX1VOe/zaz8spnECg=="],
+    "@codingame/monaco-vscode-lifecycle-service-override": ["@codingame/monaco-vscode-lifecycle-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-7hJJ0XircZvnxRc/ksY5mnIu84/JccLwn/4UjuHOPCnk8T7KXv5FciaKB6p0hYmEtKcsNXHtCdBJtURUD3O3PA=="],
 
-    "@codingame/monaco-vscode-localization-service-override": ["@codingame/monaco-vscode-localization-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-5WyvQXPo6XdWCoLXWRgBOUfltLpmX0IcdvtqU2VOX0PB+n7Uikv3aNA7SV6wK5FhYAVv0NkfH5wI01MO+rJaCQ=="],
+    "@codingame/monaco-vscode-localization-service-override": ["@codingame/monaco-vscode-localization-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-/3+FXyXNUkVjpxxV1cELR+u86V0i8zbxLFEqmPFovBqEF4lsPO8MXvUccTY+VchmMfDpejtiUr6W2MlznZQHuQ=="],
 
-    "@codingame/monaco-vscode-log-default-extension": ["@codingame/monaco-vscode-log-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-e4Kwve7snbwHMSS2lcXpIIzC7CQYrs/nSKmsjNB/qVubrqXYSuCgWpJzeWILKrGTgtjrAWjQtVrg1HR6TrT9VA=="],
+    "@codingame/monaco-vscode-log-default-extension": ["@codingame/monaco-vscode-log-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-zOjwrXNQHVU1y1/s30jYYs2x2duSnH9Wb5n875hwCFgUHi8Va0vq4YzLRgYwTy6Ea/w/ll6Ij/hbcfhIB5BKnw=="],
 
-    "@codingame/monaco-vscode-log-service-override": ["@codingame/monaco-vscode-log-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-environment-service-override": "40.1.0" } }, "sha512-tRAqmnUkheRSIDEM4RJCBrKzI8ltsAJRnB2y/8TZGckVmyxNKSefPe232aZy6WVYI8ApcpuuWLQ1Kuv3vCELjQ=="],
+    "@codingame/monaco-vscode-log-service-override": ["@codingame/monaco-vscode-log-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-environment-service-override": "39.0.5" } }, "sha512-W4nk2A0rZ4j8hy+4uKZ97ZApGBAqhl0sOk9G9yNCj9wlPowf/CLKoDExfhLa9F8p0E+MSIAen95IgsGfFFPW0A=="],
 
-    "@codingame/monaco-vscode-lua-default-extension": ["@codingame/monaco-vscode-lua-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-/crGWU8ln28ZHvRPpaBHejAvzytp/HfNGNes12ThjDRhzMmxAvp4wKsS8Z9LWplJbUL0K4wP4taPpNpk4zAt5g=="],
+    "@codingame/monaco-vscode-lua-default-extension": ["@codingame/monaco-vscode-lua-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Df7HGbAQDJXMBBNbqRultXnK9HsddRL9baSIne+Mru00ebCrxzyhdCPZguv/Vz8etW3qLlT0hdLohvvXiwtHRw=="],
 
-    "@codingame/monaco-vscode-make-default-extension": ["@codingame/monaco-vscode-make-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-e0Gq/SZXZsEsVU2LwqeZKR/YiTWIhQWPFlF3KMB9mPBh0L+hnySbXbkXs6RZBvjDMOrSmSQsVTrNqkmbPx88ww=="],
+    "@codingame/monaco-vscode-make-default-extension": ["@codingame/monaco-vscode-make-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-B9LWSa0QLuKlh+QPWOAwwoargU4qt3a5qeYqYKUZ+IBDulFS9z7MipyVtzAsLG4yERRtkjYDuyD0UA5ZpE8thQ=="],
 
-    "@codingame/monaco-vscode-markdown-basics-default-extension": ["@codingame/monaco-vscode-markdown-basics-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-7aiYcr9lCQ9EEMiGZWUJPmy6AEqDZ3LfuWfqUlGFJ7t4F9jqOIotJ+X0MC1xt5dq0jIAYDF9YiGSiUxGN0cLYw=="],
+    "@codingame/monaco-vscode-markdown-basics-default-extension": ["@codingame/monaco-vscode-markdown-basics-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-lyJ8iCo+fsYaqvC28X9usG3Gwy01TZBX/9S6Whw+sNZRMDnm03dCdNG5aR0ow45p7QSCUkGCvCU4ZXzyIUsVOA=="],
 
-    "@codingame/monaco-vscode-markdown-language-features-default-extension": ["@codingame/monaco-vscode-markdown-language-features-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-LZKmwlNl5pX3vkpXCClOSO+2M/yaZp59Z0gFVkudKgt1Ta/rw2kjfR7rEVWplVJicFmg9gM+3/RMx+D7pXbk1A=="],
+    "@codingame/monaco-vscode-markdown-language-features-default-extension": ["@codingame/monaco-vscode-markdown-language-features-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-oObqjADBxPXpVscUWSwdqZqz4ds8tRclyejQ0UPj6l7WY9sfbMXJpzZUQWPcYt+GfFCMk3vuuNCaFXtLrZ6l3w=="],
 
-    "@codingame/monaco-vscode-markdown-math-default-extension": ["@codingame/monaco-vscode-markdown-math-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-HjY5I3fuXLEmuuJyCIiURvOx4Yq2n8VzKPTxPsl7HZ66z6Z8w+rPUGCcihLh42VNca+iFJvpBgbYV6S2/V0HLw=="],
+    "@codingame/monaco-vscode-markdown-math-default-extension": ["@codingame/monaco-vscode-markdown-math-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-6t+RhTTa31vcpbWZfIx+ZhZPz+GrQ0fHQUL2DCsabpM1Ii5wgQmh1gf/hNysQeyPaUVEmV3SoyISr/8CTfkC4Q=="],
 
-    "@codingame/monaco-vscode-markers-service-override": ["@codingame/monaco-vscode-markers-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-fQYbu/PXGosezYzuG78KxfASqiwcgVeudVwa7ZVA9OYSf4X5PPfuywe2EOF2pOMpyWEWmkdpx8ZaFoKoFgb0ew=="],
+    "@codingame/monaco-vscode-markers-service-override": ["@codingame/monaco-vscode-markers-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-JEnF9+0Sw6aGr/fIQWtwRIG2nOq0k1atPRG7McxBabsO8lGyseATh9jfXLL5FrFCx72tiisz4gzMayQMjmiGoA=="],
 
-    "@codingame/monaco-vscode-mcp-service-override": ["@codingame/monaco-vscode-mcp-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-H6o90InqHNFt8n7w1hLkE8p4fsLHw/XR+ZAs1n6t1IS3PVq5FNXH5VgUfVHtSw8adCxl+eD7h1J8FxMQBB3MVg=="],
+    "@codingame/monaco-vscode-mcp-service-override": ["@codingame/monaco-vscode-mcp-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-krD5nYtBnxZxQ5Z9YBy7cGq9lZrKQ3qbXKBoHzsrNMdfMXO+HZbSikZEeT9A2aXvAbg5Th5G90WLIzHe25RJ5g=="],
 
-    "@codingame/monaco-vscode-merge-conflict-default-extension": ["@codingame/monaco-vscode-merge-conflict-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Q/6oJGltQAFBetUgJQ5T8ai+j/8yNSRB4419mj3kQ5OkMhsoY785nD9Qg0RhHzB64Oy8ft9kff+dsXDEwv/inA=="],
+    "@codingame/monaco-vscode-merge-conflict-default-extension": ["@codingame/monaco-vscode-merge-conflict-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-E1dwupz8fRSl23OjwKAxwn6e453sVEtNXALXsT9vktDWqIVtkSMZ4XtJX2CMm+SvQP9CpMMpMH3QnqUwmYbmsg=="],
 
-    "@codingame/monaco-vscode-mermaid-markdown-features-default-extension": ["@codingame/monaco-vscode-mermaid-markdown-features-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-b7bCR43kytU4wrBpFFX4yb4khr2RJcjb2pYu0Vx15mU7UxBeNeO91ts/aWeWlJfOvhZwZjgDbUWIFLS9DJcgwA=="],
+    "@codingame/monaco-vscode-mermaid-markdown-features-default-extension": ["@codingame/monaco-vscode-mermaid-markdown-features-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-6kTBRswUqIPUuFncS3iAvBXRpZ9Yf1JfU0by+l7zridcbrqLFd1rY/xScUshvY3xcLkLrfNxL9jWmzJHWcFzng=="],
 
-    "@codingame/monaco-vscode-model-service-override": ["@codingame/monaco-vscode-model-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-3GxyAwLBXaVBFJKWRPZ7N6k/0A1yMTcWyONq/YHbHTUzIt0bkzlF7mcOhGNtd6TjgZCUeQANhlzH0ulz//gzXA=="],
+    "@codingame/monaco-vscode-model-service-override": ["@codingame/monaco-vscode-model-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-YwVXMOi4bs89dkMkMNCWXU2UZfk/YCcQipm0UsO+Yfa4fcxVHXpdcqu2Tm5BTxM6ElgM9QHje8J5SnfFygMotQ=="],
 
-    "@codingame/monaco-vscode-monarch-service-override": ["@codingame/monaco-vscode-monarch-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-w+/wyn0g3CdXZBGXLpvjGZ2dIXn6vABf/ml5hBntjDolYGD+7n+8WkLPnH2+Y7arBTF4etXpeX16huCUwxrfXQ=="],
+    "@codingame/monaco-vscode-monarch-service-override": ["@codingame/monaco-vscode-monarch-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-PR7WddOTzonq1mbiZJOFC77+9KXhqR6oOo4yHb9RRwH+CUGLsJAw6qPBI9DHjOGTtpNlrrsbCJ/1nkFfrexbbA=="],
 
-    "@codingame/monaco-vscode-multi-diff-editor-service-override": ["@codingame/monaco-vscode-multi-diff-editor-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-8zHttSIwE1Q8pthdylwyWUuLfeNhMIjk0oIgHqzkNybpbiKiuo5LQNg1mRhQMFWrNXGTf5GdbsplG6/ZKL10Pg=="],
+    "@codingame/monaco-vscode-multi-diff-editor-service-override": ["@codingame/monaco-vscode-multi-diff-editor-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-7vRsWowlbik3C6Of0qaObIY8luJ6IMQGkfDxukopHfOuUxyZoO7jIbUlXht+BK+KdNqqQXWtzEeX7io0VZuhfA=="],
 
-    "@codingame/monaco-vscode-notebook-renderers-default-extension": ["@codingame/monaco-vscode-notebook-renderers-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-GYPjJz31ivtVFF4T8xsC+FJWiuMasfeXVflaCEI45W4ha6/cEJXWyZ3vpfw/n/UbmgROkb/I0bWUgWEEnvOfkA=="],
+    "@codingame/monaco-vscode-notebook-renderers-default-extension": ["@codingame/monaco-vscode-notebook-renderers-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-hHOH/FkpC1HT9oD4tfMtH7C8HbhL9jm0VGDXvynqo2BGD92e1iIJwrPMS3QsbK8d4KcTjIb+CeMpqZouuJrfAg=="],
 
-    "@codingame/monaco-vscode-notebook-service-override": ["@codingame/monaco-vscode-notebook-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-katex-common": "40.1.0" } }, "sha512-JogjS+XaBn6BCfYV90bM3zFxFBvfEpE+mqVPp8aGEuMCgvoHURhzpPVIGnNTj1+oNKSBERlApNP/5BWF1bXjwQ=="],
+    "@codingame/monaco-vscode-notebook-service-override": ["@codingame/monaco-vscode-notebook-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-katex-common": "39.0.5" } }, "sha512-H0UE2YEWkYjhn9wpqGxYHSm0S52C7PtveI29ekD4/SwBjlH2cMTzW0qkBPkqmV3UuYDYGkF5JbLxUhTYUKf3LA=="],
 
-    "@codingame/monaco-vscode-notifications-service-override": ["@codingame/monaco-vscode-notifications-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-4DwWcb1JxdI/uSm4yx1kWn5UBa8p+QLjaOtXUV7H8KXUxhxaEbqIl7P6xitHIfeJBF6xq0i+4kAMQrb+FhPcFw=="],
+    "@codingame/monaco-vscode-notifications-service-override": ["@codingame/monaco-vscode-notifications-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-gbBNxjSi9kqw/Qjp0re9N46klcTeI+L/DgexmvAIS1A0djoJhYQo40AXVhAxL/qOlMr917AKTAjg2Wu6KnorGQ=="],
 
-    "@codingame/monaco-vscode-npm-default-extension": ["@codingame/monaco-vscode-npm-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-2+ChCb7EzpauBH9/+XOQm6Wqhckp8w2dCH5hM6dxKpW2jbvVthCPrOY8D17z5pbnvaPq2+eqkbd6zpvCm1rsRw=="],
+    "@codingame/monaco-vscode-npm-default-extension": ["@codingame/monaco-vscode-npm-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-xOwDgAzWrRWYHEN6A78/kImxJtdfdtkfChB5zwpMKcAd7CU7LPqT25cKLuhkoHoIW7ad06ylLbBQG+fqsQGbyA=="],
 
-    "@codingame/monaco-vscode-objective-c-default-extension": ["@codingame/monaco-vscode-objective-c-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-GmOcXK7d8gEiNNNDQIVFV5X/EbwxZElCHqBoEoglZwApwV7Ox9sVyE9Yr1KAWa/FXItnODrKA1Q30cHOwwKgwg=="],
+    "@codingame/monaco-vscode-objective-c-default-extension": ["@codingame/monaco-vscode-objective-c-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-YZ0lInaR1nyUQ8ZLjref5QS3Xsb1isEwfqMjlqYrwVhUaY7j9LY5RWloWTCGCAxe5zv7o3Mo/aOB2LkNjYr3lg=="],
 
-    "@codingame/monaco-vscode-outline-service-override": ["@codingame/monaco-vscode-outline-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-DoEpcPdaXApZCZTMt/2OPlO9BgDgNszrPYbtXo2Khd7l6+gFMWJ8y18Y1eW9R3T4U2auwMZjI25jKyjXSZxJoA=="],
+    "@codingame/monaco-vscode-outline-service-override": ["@codingame/monaco-vscode-outline-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-twWf0x8EWPzstQGG4BsvZdVuKRb4qZHZ6zWQ023ZUohL6lflUYCnrgUNUYhXWHEltDyAiXe3zOj3zyBh7QDXoQ=="],
 
-    "@codingame/monaco-vscode-output-service-override": ["@codingame/monaco-vscode-output-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-log-service-override": "40.1.0" } }, "sha512-P6bCy8w8ujjuhQVViMhq6h4Fl16/1/57gWfmDbZHO3ajMG4nZbkHIXuL7ASJd1RLPitG/NNnVVthE3/U3CcfEA=="],
+    "@codingame/monaco-vscode-output-service-override": ["@codingame/monaco-vscode-output-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-log-service-override": "39.0.5" } }, "sha512-SNT/UQjR7BcuuG+x9vKK1A8nZM2HPFUsZDWNOWiCxwZE3EsckW0Q5bMxE9W8YdImoyMZkcsjIq596+2ZmxMpOQ=="],
 
-    "@codingame/monaco-vscode-performance-service-override": ["@codingame/monaco-vscode-performance-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-0JhXWLe+a+fd4PVfy48iGjNYY/lnqW2o2pMf5SOE4atrYtIcJEuNL/NdTEy3PdQCIlo7bqhXbtu38JTfoAs68g=="],
+    "@codingame/monaco-vscode-performance-service-override": ["@codingame/monaco-vscode-performance-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-JVATl4gvQ/FCNJa9aa+TCgTmBFKGDbUwuclg+zAvd9ncsLEyE0zzdCtGnjR+2v9fGDOKL8EEc17Albzk8pSRzQ=="],
 
-    "@codingame/monaco-vscode-perl-default-extension": ["@codingame/monaco-vscode-perl-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-G+5jKtXxoVjULuOd/Rhc65O2i3Gl5yNBrGeVtjRGeAo6eJ61XhA0JxO61gONjszN6TGQWNiWMgJ6AEUZxfW78g=="],
+    "@codingame/monaco-vscode-perl-default-extension": ["@codingame/monaco-vscode-perl-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-UOY35MTBOiqYA1gn6DP8Ssi8bc5QUbsNwLXziaRAa4GF24OkRhrdav027wZqo1iZV3ceZ/hcYJa6pTZKvo8NnQ=="],
 
-    "@codingame/monaco-vscode-php-default-extension": ["@codingame/monaco-vscode-php-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Qr+dn8Eiv+5V1WNbpB9BgG6NnPgFf5eoXkFpPhwZd9TsBEKrBu4RzVSse9seuzWBV2GUjTHXVDGKykKBRONbbg=="],
+    "@codingame/monaco-vscode-php-default-extension": ["@codingame/monaco-vscode-php-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-IX0mpeV3L6DAyngvByWgIy2vJR7nrs3N/r6sKjBYYJdc6+sU+uGRy3xPW1zu0ht005C4ncOnDi5k1LSzxOhpBA=="],
 
-    "@codingame/monaco-vscode-powershell-default-extension": ["@codingame/monaco-vscode-powershell-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-NeA19GjBM+xwdhi7pr6U6VgU0ZbZiKEANYTRmlxKRcrk+cBDRTjbYXHztsRKT9TavbBdF+kS5eGx+n7dV98DFA=="],
+    "@codingame/monaco-vscode-powershell-default-extension": ["@codingame/monaco-vscode-powershell-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-JCYxkaN1+HFgkvz4KhZdQviHCPH7d8QLsIPpmVP5twQraSMT/zdv1zvDazMnjDQjFQz2Wco7OdHSu3m+EYEcCA=="],
 
-    "@codingame/monaco-vscode-preferences-service-override": ["@codingame/monaco-vscode-preferences-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-I3wzVUbx+0AIMeSxXHV6retmJVS2yAbFTv3S65ZP39wwdiefCbzU0nXq570mtrXd4Iv70d3+r9TIop3ds0Li5g=="],
+    "@codingame/monaco-vscode-preferences-service-override": ["@codingame/monaco-vscode-preferences-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-3LNjrKo2g/gqcfUN2Hk5tdvlQC1Q+hEp/f6/iHEkp8ylzK2POjYbUQYStM96yEr0JgcholXUT1e9zQT5T+yAPQ=="],
 
-    "@codingame/monaco-vscode-process-explorer-service-override": ["@codingame/monaco-vscode-process-explorer-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Wig2Ime+A1PcC4H6LU16EwxLb/QsbtBSovmndWsclrqO3grO6qe0l3Q4xzeBZ9EMzxXANnFjY8za+cqJwr1TjQ=="],
+    "@codingame/monaco-vscode-process-explorer-service-override": ["@codingame/monaco-vscode-process-explorer-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-pZ8IphWoHh3D+Az/TGC2ugsdqvhevnqmo8TtIomMUdwGp+SyjdMANLz5NsHx/OZvwM+YSaqbXcYM7gIjGvoGfw=="],
 
-    "@codingame/monaco-vscode-prompt-basics-default-extension": ["@codingame/monaco-vscode-prompt-basics-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-dsbao1STLlsCGypFVxgVJxGfKfEwiMoJAiHiWxFRCWAbCCDtBh6U2hxl85jfm5xHkOkvm/rjl4LGfyeCLxCY6w=="],
+    "@codingame/monaco-vscode-prompt-basics-default-extension": ["@codingame/monaco-vscode-prompt-basics-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-9nV3gEu7D02OIUfMBNX69R+MnPTUKZ2a7NYcrC/rTaBIsBQNstt9liK1plrAaP/q9mQL+h1R9c+izmA0HJ0g5A=="],
 
-    "@codingame/monaco-vscode-pug-default-extension": ["@codingame/monaco-vscode-pug-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-kgPnSo0HCRlirKMOikQZUX9jpXlMU9Das7pNFWk1Uoy/yPBBbw//giDbLoSMSbaM7zRg4Nk+hgKrY4Iu15sxeg=="],
+    "@codingame/monaco-vscode-pug-default-extension": ["@codingame/monaco-vscode-pug-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-pjbQVYXdOcC2p4HQOJck2KzGv6ORFi2f0JW1+9eoxL/eJFQXr1g3/Nj/Dwu4QwnQtm60A3ruKPbuJxuIau6BjQ=="],
 
-    "@codingame/monaco-vscode-python-default-extension": ["@codingame/monaco-vscode-python-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-RgRgpPhcpjUy3BP3mHP3e+hN2VJIwHqUJiOxmctTDiDyBby7zzNPz2+AQ0tPiiZVsuh3qsNuar+k4SUFTnRyAQ=="],
+    "@codingame/monaco-vscode-python-default-extension": ["@codingame/monaco-vscode-python-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-adgTXbi9Fxi4v5EEjx3lV6jUdrHTWC3VZAd1iglPj87vV0iyP7UjuiVHiOb5qjeoN4ZcerEGr62AqO2w2mQ++Q=="],
 
-    "@codingame/monaco-vscode-quickaccess-service-override": ["@codingame/monaco-vscode-quickaccess-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ObRHKVNjsImlMqeZTW5uLWflcWxi2nyipmc//QEEHDmHEPecQ6LNH0KPcr7tk7CpH4Kw+uPcWtw5Qb75iUaI/A=="],
+    "@codingame/monaco-vscode-quickaccess-service-override": ["@codingame/monaco-vscode-quickaccess-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ej6Ae+fiP6OCvcpSLGINAxlr6iuaNQ4uW6tY45G4HvgKRugqCb3FARjgSvgCtwZohITcNiBGnmRAYXpKNqXC3A=="],
 
-    "@codingame/monaco-vscode-r-default-extension": ["@codingame/monaco-vscode-r-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-bmKWGwpG5iW+1+aP1JuXJofVL8R2GzTkDcGpiX89Y6zbYBs84fSTc6gdQBXkAcB7hi2ueZau9MhJveZnWoa4uw=="],
+    "@codingame/monaco-vscode-r-default-extension": ["@codingame/monaco-vscode-r-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-E13rzS/3DDoz9AvetRmIdaVqQzoPza0jgF5gLj9Xeyn9G5tFzV2eO3NYMzV/M+UJ5MaJTLxCfewpuCFGrNdSgw=="],
 
-    "@codingame/monaco-vscode-razor-default-extension": ["@codingame/monaco-vscode-razor-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Xye1msACVWpDHySI/Sp35BNd9kuLhdKAK1g7cIuEvTM47Acc8H3/fVlHewimK9mYychXapWTk4tQZPPrm6+jUA=="],
+    "@codingame/monaco-vscode-razor-default-extension": ["@codingame/monaco-vscode-razor-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Hc9ojgZ8j+zOBM2YnR66FZtvumwrOdpBzGhxfMAMJeuzW/TnAqF/I2cQZIzMUN+vD6wz9+rCbCyNZ/f2XXDsuA=="],
 
-    "@codingame/monaco-vscode-references-view-default-extension": ["@codingame/monaco-vscode-references-view-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-PqXAdi07le+UBFEo2sYX1Qeiolm3a/bhAByXPuO5+tGrB1XZE1syPVxvylErO9hFdiRSMwKjDuJPmwR/+OLlww=="],
+    "@codingame/monaco-vscode-references-view-default-extension": ["@codingame/monaco-vscode-references-view-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-B7LVI8pUQLRfSlZs4AT0lOtHJqxQZrh7gdj7S4BWSLmDDtLpnhq2CkAULMWOuz0XxqbTcCrLXx1eubfGmuzQ8w=="],
 
-    "@codingame/monaco-vscode-relauncher-service-override": ["@codingame/monaco-vscode-relauncher-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ynzn7dz+qyBbqot8bONg9mNkWUcLpkC0k+v/jaT2omcykOA+AEuW63/YRjHdU0726zJzhLjbVvM1neLWsYhZRQ=="],
+    "@codingame/monaco-vscode-relauncher-service-override": ["@codingame/monaco-vscode-relauncher-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-f1oyng+V6WeAOuBUKJWPXYkBp6V8Q9U/N2YKyINqjF/X0WDm2Whspgy8PHYRpSWScBievfm18NSoFgAuqzMtfA=="],
 
-    "@codingame/monaco-vscode-remote-agent-service-override": ["@codingame/monaco-vscode-remote-agent-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-environment-service-override": "40.1.0" } }, "sha512-v9pq3lOCqf4Ye+tnmkC5XDc4Yiw9+N8CT6xDdY8cYcEHK6xUZXna5iydf4RwigiIjpKjn49W2CoqnTiv+3V8/A=="],
+    "@codingame/monaco-vscode-remote-agent-service-override": ["@codingame/monaco-vscode-remote-agent-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-environment-service-override": "39.0.5" } }, "sha512-PlxymR6P4K4H3Qql3pP/9gYJnIi5thpCmjkilKilz3ApsEtXtESeuYu4XnvnbC3y45L5eDqOLOKbUWovHtyPCw=="],
 
-    "@codingame/monaco-vscode-restructuredtext-default-extension": ["@codingame/monaco-vscode-restructuredtext-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-RO3mDXRpqiNoS8UQi/KK9ZoCLwQP1KImfXjzBuVzF47qvIzY09hvwA4UKCCYtpi9LPwYFrtDlV+f/0hFh8mKpw=="],
+    "@codingame/monaco-vscode-restructuredtext-default-extension": ["@codingame/monaco-vscode-restructuredtext-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-FEGgXLsmkgNPc+W8ysgAQOTcVaRCoqxAyuHDrTLGFsoTLldP4JB66q235SgNiOtxQ82WpteXuYeBOEnFo22mVw=="],
 
-    "@codingame/monaco-vscode-rollup-extension-directory-plugin": ["@codingame/monaco-vscode-rollup-extension-directory-plugin@40.1.0", "", { "dependencies": { "@rollup/pluginutils": "^5.5.1", "css-url-parser": "^1.1.4", "mime-types": "^3.0.2", "thenby": "^1.4.1" } }, "sha512-85OaLMqeJpDvC7zwbNtTFOYsfJfwT0zY+KNN/gVj+XlsHKuQ6Evg9Hjijv/SsWotMmkvgBgJQD/x3T1fHqXGKg=="],
+    "@codingame/monaco-vscode-rollup-extension-directory-plugin": ["@codingame/monaco-vscode-rollup-extension-directory-plugin@39.0.5", "", { "dependencies": { "@rollup/pluginutils": "^5.5.1", "css-url-parser": "^1.1.4", "mime-types": "^3.0.2", "thenby": "^1.4.1" } }, "sha512-2FRb+l001mUy9bSZ5+SnOlXllJARKLQgSS1Y3wyqYDemEfKZXbBeSo7XwFTEZPhBb4PgNYYVcMkW8QT3OaztXA=="],
 
-    "@codingame/monaco-vscode-rollup-vsix-plugin": ["@codingame/monaco-vscode-rollup-vsix-plugin@40.1.0", "", { "dependencies": { "@rollup/pluginutils": "^5.5.1", "css-url-parser": "^1.1.4", "memfs": "^4.80.0", "mime-types": "^3.0.2", "thenby": "^1.4.1", "yauzl": "^3.3.1" } }, "sha512-1N6LSab/5ikFYK4g8srzMIfzStsh3QG5Ps6Qk8iFpd+JWdKZGmIVIGF1dVsNsTLOXAD2pqysMr4u+tLttVUYTA=="],
+    "@codingame/monaco-vscode-rollup-vsix-plugin": ["@codingame/monaco-vscode-rollup-vsix-plugin@39.0.5", "", { "dependencies": { "@rollup/pluginutils": "^5.5.1", "css-url-parser": "^1.1.4", "memfs": "^4.80.0", "mime-types": "^3.0.2", "thenby": "^1.4.1", "yauzl": "^3.3.1" } }, "sha512-EyWpAMpHqQwYbEtQgk9BM/pSlX81Jvz1b1ZA7owOiQVYx1agP7KKS+SSSpQlfaIuzaW39u5Jq6LAVZiSxV9Xyw=="],
 
-    "@codingame/monaco-vscode-ruby-default-extension": ["@codingame/monaco-vscode-ruby-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-9dSHSQv+5k0asZSWOEH+jZPNvcbm6LtNRLCZe+I2G0Ko3AnSUuS1iUkanWoZdC3EEIibGVqLPI2NTBip2JnJtQ=="],
+    "@codingame/monaco-vscode-ruby-default-extension": ["@codingame/monaco-vscode-ruby-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-F6ixAcovtbaMDa1cSgGpqQO3Ht87sA+KgPaNrqlcGy1WhvCWQEZ2AtTFxZVDfWA2ahZhTBUQ/niwiLqmr0TiEA=="],
 
-    "@codingame/monaco-vscode-rust-default-extension": ["@codingame/monaco-vscode-rust-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-9p46u9W8kvV7eEH4w+L/gQqHjWytsZFeAqYiat00pG7tJ/xEkPap9tAECg8k6OZ32XmYnKLmrCoa4hVq1wdW8g=="],
+    "@codingame/monaco-vscode-rust-default-extension": ["@codingame/monaco-vscode-rust-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-EUJ0JN+wy0NH4etcWiRwidQ6NvlYp7buG2spjhtvaHMu8iNSqZ/69QgRshlFAZOrn9D/pVRagCrZN9mJe+vfpQ=="],
 
-    "@codingame/monaco-vscode-scm-service-override": ["@codingame/monaco-vscode-scm-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-qb+7nr56pX8kAcJkUtfGFlWm44tRQHY07fc1H00lg3eWVWclnCtQZwQnTdhDpBjsG+KiWM/j8iNdHGvZEENnTQ=="],
+    "@codingame/monaco-vscode-scm-service-override": ["@codingame/monaco-vscode-scm-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-4A7Xrs77l8gH7wRC4xy6tl0bzwuHuIwqjmZ+YMqTgNBdbOUQ6zTLE06UQFPCBmr4XX3XQMgUpQqOC+Z8En+84Q=="],
 
-    "@codingame/monaco-vscode-scss-default-extension": ["@codingame/monaco-vscode-scss-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-B3uR8zz2GfQoO+WX45T1xtVXtFGZOkUybcBtQJZT0lJlXz04wyn6ejgT29OFnmwoFms1xakUcMB+s98U5Fitxw=="],
+    "@codingame/monaco-vscode-scss-default-extension": ["@codingame/monaco-vscode-scss-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-cDs2u+Qth4EjI/yi+vqkQ3LdLERbiWe8mMknnokJMzbire2QGtTEv1X349qcN2iu7kZLRhS6ayrxZng1b7cI9g=="],
 
-    "@codingame/monaco-vscode-search-result-default-extension": ["@codingame/monaco-vscode-search-result-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-znqhGjWIsB1/GhhINT0hXO+yB+NG3xGiD66YUSSLNbVQ4rPDPh4WqMkrsPfkuHAS2In/qsjXq/+xZwbawt0wIw=="],
+    "@codingame/monaco-vscode-search-result-default-extension": ["@codingame/monaco-vscode-search-result-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-qg1cL2KeutySBCzjw+tdRrXGLxqClZ+MKA85Hg/HAhsp1RDI3BcfdQ47sWc7CwMejOw2q8QdHd+nUEP7i/FClg=="],
 
-    "@codingame/monaco-vscode-search-service-override": ["@codingame/monaco-vscode-search-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-kebxEqsphtUsU4ldDrYON5z6usUGy4VcX4gBGNObqLUpddMaTHLwTtL8FXWss2MxIfKnfVJ8ZILgNvuWfbEJQg=="],
+    "@codingame/monaco-vscode-search-service-override": ["@codingame/monaco-vscode-search-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-pXYrX8J4PIlg5WMAVuzy0wOLXq3AaO+e7yAkKAV13zcC0sPXyQc1lLkMLcCQEt3o0qInorPfFCEiwinoPPgouA=="],
 
-    "@codingame/monaco-vscode-secret-storage-service-override": ["@codingame/monaco-vscode-secret-storage-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-m2woh1rhvX+20lNZ4zzWVzDoOewplrbZi+f0J96tRp6Tx8K9akZlSrbwbRTw9Ptvkrfwkxw6ZMxqIflqvC9X3w=="],
+    "@codingame/monaco-vscode-secret-storage-service-override": ["@codingame/monaco-vscode-secret-storage-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-HCbqIYON+A0k7MTujeHMLWZcT5ft9lYS1xJ+rgNQaKQOv1j6RFpSCwdHdONygigvRuFQv29FEg90hqfBuArKSw=="],
 
-    "@codingame/monaco-vscode-shaderlab-default-extension": ["@codingame/monaco-vscode-shaderlab-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-tuU/Mdk1Dfq0m86zOhMDmk7YMctUtBJaZzdw6A7h51TlXm4GkitUgeabclNHyFh4hzHAQJGC6DwglawVXrBoPA=="],
+    "@codingame/monaco-vscode-shaderlab-default-extension": ["@codingame/monaco-vscode-shaderlab-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ie8DPfK47v/b3mwA1qT1sl9arsWR8GNJmS5W64uwjmMAUcsbKG5mMe5sPoWQ915c9fSAWJ2LWOLWBE8tjxFfUQ=="],
 
-    "@codingame/monaco-vscode-share-service-override": ["@codingame/monaco-vscode-share-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-q1DPkFNS8IkBtga3DBsv6pnQ0+7BYu4KvuE0Rkym1xlwSkB0fRL5t93Gkx9wl/ZHr7Ypp5xo7yF9Q+kjBgoLKw=="],
+    "@codingame/monaco-vscode-share-service-override": ["@codingame/monaco-vscode-share-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-MQbq91RG14icF/P6XNnattBoN3LZSfXVvbbaA13zJ9317GAJE+Hui1SSNrNiYck3OMud22SBLne7VP0pLYblvw=="],
 
-    "@codingame/monaco-vscode-shellscript-default-extension": ["@codingame/monaco-vscode-shellscript-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-u+VSSPyALiAduP1eTGrDd6WamppMw49p1fMBvMaT73Nqp56Y/eNMGB93lUmkZ1Dz3Te0O2NoifIrvcaJMQPijA=="],
+    "@codingame/monaco-vscode-shellscript-default-extension": ["@codingame/monaco-vscode-shellscript-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-bCi6eu5aQ56rGn6zZwB8YKUl0E3UUTBVMSK1rrOYeA6iCZ6G71tLMdOlemd6g7XlcCp20nMPzmtrfw8em5NSVw=="],
 
-    "@codingame/monaco-vscode-simple-browser-default-extension": ["@codingame/monaco-vscode-simple-browser-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-1sr5/Yuh5elGNkRAtQ6QGf+n9JXYDwfRfg3hmeuVvh9ZIG+FwQGUB38vewSLkUG7/gXO1PwUAQYfBrbfx5Y9lw=="],
+    "@codingame/monaco-vscode-simple-browser-default-extension": ["@codingame/monaco-vscode-simple-browser-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-q/8J/Ip/DmTVVvE6+ttzy3+hcI4eTAofxfzhX0+Z0+n3X29EVjDNI/DdgmPdyPf0fj2tTz4Dhu46nfuWeXHmeg=="],
 
-    "@codingame/monaco-vscode-snippets-service-override": ["@codingame/monaco-vscode-snippets-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-6rNmYQgCO3rZkCXn0jhuPFx2gcejuLHEeXCONayKAqJkSNYcBaJlwjFhuetrNkqBF6mj4B3jGe1idpGwtTSYUQ=="],
+    "@codingame/monaco-vscode-snippets-service-override": ["@codingame/monaco-vscode-snippets-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-EJgcR7CpIVOwLUNwze2h2EiTOrXqE30E7NTy8lOL5dj5xCKxiStF6hRFTZNxVYmOjF1W/TbeaoREffPmBbfJww=="],
 
-    "@codingame/monaco-vscode-speech-service-override": ["@codingame/monaco-vscode-speech-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-L49k/1Zh9x/C0WdOrRbHf1RrfwNCejOpUaL6Kw87IDoRccsH82ws+O9wkrRX34Fm7XQVPpi4A/pErCRQ0MS1Rg=="],
+    "@codingame/monaco-vscode-speech-service-override": ["@codingame/monaco-vscode-speech-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Mrw+HqnfsBdMQ6CoGR3CDUWQrOYf/CWYqcsGmtK4GQbhJO4DZf1JidIQOS4F5OBQ4VNRsRZzQJIwHA9KtC6XZg=="],
 
-    "@codingame/monaco-vscode-sql-default-extension": ["@codingame/monaco-vscode-sql-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-EmrrPNmWzOJm1RXSRPNAc38HuxG2NxZ52V5iHMLcJ29BeBK4rpwUMrs9ZzGsMD8jr1fTI6XVLdgWoFwoDWmG0g=="],
+    "@codingame/monaco-vscode-sql-default-extension": ["@codingame/monaco-vscode-sql-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-wA7ZlOUV4ISbLEoBQPw+DtCcswsmYNdXEekcPnTkbSz6Anc0SYS7MimbnP2eBbnEgpXbBNh/zQJiSqWTDRk/zw=="],
 
-    "@codingame/monaco-vscode-standalone-css-language-features": ["@codingame/monaco-vscode-standalone-css-language-features@40.1.0", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@40.1.0", "vscode-css-languageservice": "6.2.14", "vscode-languageserver-textdocument": "1.0.16", "vscode-languageserver-types": "3.17.5" } }, "sha512-+1N1NFUDA50uaZeCj7QQ1uQI+V+IJQxzF/d70gyZqtC5VjsMvlug0SGBmnTREJJZC+X52mlz84PqTtOZ9ON1BQ=="],
+    "@codingame/monaco-vscode-standalone-css-language-features": ["@codingame/monaco-vscode-standalone-css-language-features@39.0.5", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@39.0.5", "vscode-css-languageservice": "6.2.14", "vscode-languageserver-textdocument": "1.0.16", "vscode-languageserver-types": "3.17.5" } }, "sha512-RaeB01LQ3tg+F1R7SIVkoWzZsZeNSpJlHc+YaelzOgvjBBgIf/6KL5HPoihElL9WzkGeX0K15leUlOHvc5HAnw=="],
 
-    "@codingame/monaco-vscode-standalone-html-language-features": ["@codingame/monaco-vscode-standalone-html-language-features@40.1.0", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@40.1.0", "vscode-html-languageservice": "5.2.0", "vscode-languageserver-textdocument": "1.0.16", "vscode-languageserver-types": "3.17.5" } }, "sha512-3pLSwsjok4zLThHKt3uobkhPgNHk6VMeILd9bBLsZwryfGNNAdsILgq5/RQdT0IES0YBj85eLhPgAC3Zp+L3sQ=="],
+    "@codingame/monaco-vscode-standalone-html-language-features": ["@codingame/monaco-vscode-standalone-html-language-features@39.0.5", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@39.0.5", "vscode-html-languageservice": "5.2.0", "vscode-languageserver-textdocument": "1.0.16", "vscode-languageserver-types": "3.17.5" } }, "sha512-MFixHb9INHaZN1rWsC3YoSABoq9T12b6dMaN3Di/S0fqZHZijCpb1SpDN/tFzv1eu/mzHX3KB9GZ+q+IybK3RA=="],
 
-    "@codingame/monaco-vscode-standalone-json-language-features": ["@codingame/monaco-vscode-standalone-json-language-features@40.1.0", "", { "dependencies": { "jsonc-parser": "3.3.1", "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@40.1.0", "vscode-json-languageservice": "5.3.11", "vscode-languageserver-textdocument": "1.0.16", "vscode-languageserver-types": "3.17.5", "vscode-uri": "3.0.8" } }, "sha512-V9fZ4zxEliTtQnOIKqZ5N9X9xJSEh5Fqme4xYOe65YWwCSTPCkG49TjV+JdHMO43nhMWSkVfTG4Y7zPRIGrxow=="],
+    "@codingame/monaco-vscode-standalone-json-language-features": ["@codingame/monaco-vscode-standalone-json-language-features@39.0.5", "", { "dependencies": { "jsonc-parser": "3.3.1", "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@39.0.5", "vscode-json-languageservice": "5.3.11", "vscode-languageserver-textdocument": "1.0.16", "vscode-languageserver-types": "3.17.5", "vscode-uri": "3.0.8" } }, "sha512-9C71KHV9cy702b8kyP+A/ApqzSscMyAn2vF5mAwzTCfMglvlD+pCgiAfPoam8PH1c2/xYNCW0vWRRP7MfZIbtg=="],
 
-    "@codingame/monaco-vscode-standalone-languages": ["@codingame/monaco-vscode-standalone-languages@40.1.0", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@40.1.0" } }, "sha512-F7W8bXU5HhHCP+t3scqp7sMUDVz7F48+UT2Qrc++FG3xUIKOQFaNSfp4ZSvtwrZMCNVJBvFCv5i6GbgYGjw4rA=="],
+    "@codingame/monaco-vscode-standalone-languages": ["@codingame/monaco-vscode-standalone-languages@39.0.5", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@39.0.5" } }, "sha512-2iMyVQgQ9LXu6J/B1F6FQ0wXo+aZUpKJ4j9iGU23HUtADxhDGoJ1JLqMBdVfkPmNya9gg8a8v86mkUCMOnce6w=="],
 
-    "@codingame/monaco-vscode-standalone-typescript-language-features": ["@codingame/monaco-vscode-standalone-typescript-language-features@40.1.0", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@40.1.0" } }, "sha512-5Okv5zCb0MSGSy7QJVUcwfRMOC9omDiRtPHlbyprBKMZc08nRkOHryRuiR7+ejeZjBd/NyZ12UWKM3Qerqoe/Q=="],
+    "@codingame/monaco-vscode-standalone-typescript-language-features": ["@codingame/monaco-vscode-standalone-typescript-language-features@39.0.5", "", { "dependencies": { "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@39.0.5" } }, "sha512-YExtNkRUBx7h1tZLwk0vjXizSI+KPm1te6VXw8Iat6KwuHMcn9Efnls/7LBaoOcG9a/Kfn5iimg6YP1pFAmT2A=="],
 
-    "@codingame/monaco-vscode-storage-service-override": ["@codingame/monaco-vscode-storage-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-G2qFnwvvt/ft7CLyu42ZNAydqoZ2xRAl3DPvW/aazYCiGuT2kZ9anS3qKhDMb9MVI8RMLxh2tWiXZ/TF9NWWag=="],
+    "@codingame/monaco-vscode-storage-service-override": ["@codingame/monaco-vscode-storage-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Z0wkatm7JNU8cRjGeDuNkCqpvP3g+tHP4I/akGhFNJVjNQ8OYV5J3kkMXxnKULZyVDVNf4WEkPGJ7xtdCncxjg=="],
 
-    "@codingame/monaco-vscode-survey-service-override": ["@codingame/monaco-vscode-survey-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-8UPhwtKLstFw3hUDJKFtc9SVyvvYmYkKZtBwiP7Vc1/3Tp7XT3ay+dMxggW02Wo32bA+2MBWYlIK5u6CYQ69Vw=="],
+    "@codingame/monaco-vscode-survey-service-override": ["@codingame/monaco-vscode-survey-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-t5UemxsX7ksOCBnWK3nXWL8y3hsdzp/kg6wh4ZTo8B1+cwSGTL7Wu6fod+sEuOKwNB/sp/O7em54velMjvFjng=="],
 
-    "@codingame/monaco-vscode-swift-default-extension": ["@codingame/monaco-vscode-swift-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-FvM0/Og319EDpGS5lBpdMnxPB9FqvHqOyRRWMClm01ghB58pbcaZ70I/KEVYN708C1ZDgt7Mhe4s7LzPrXZViw=="],
+    "@codingame/monaco-vscode-swift-default-extension": ["@codingame/monaco-vscode-swift-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-L6IZqb+pDrKX0KaZmi1bmDT4EA7LtMUy+ZGzJVxtpMewlf50YxnfyUzJM4HpmDU3bW9FLxvi9g1s1h1vT6FW/g=="],
 
-    "@codingame/monaco-vscode-task-service-override": ["@codingame/monaco-vscode-task-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-qishh2cMsIWR2aBv/l+rvf+TOCJbYjaakHHSNzf/tGDpArZhJ67HxkGEZBsFvTCbWGbtEGc7x+Ofp05y681Rqw=="],
+    "@codingame/monaco-vscode-task-service-override": ["@codingame/monaco-vscode-task-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-yD9Bu7ILE+xiE6ul+L4etnQvdRHHY49gw0CxbYZHWLwea7Itdjt+9POQpQPIN11AelFoyXIx8yk81X4MCf2yAA=="],
 
-    "@codingame/monaco-vscode-telemetry-service-override": ["@codingame/monaco-vscode-telemetry-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@microsoft/1ds-core-js": "3.2.18", "@microsoft/1ds-post-js": "3.2.18" } }, "sha512-NUHSZP+nUD6jfM0m02ONr324R9nnQ1YnP4EQ5tNjQGU45/lTBCF9ID/xqWWdlKGGs7eKH5n52t/hA7bGLyhUoQ=="],
+    "@codingame/monaco-vscode-telemetry-service-override": ["@codingame/monaco-vscode-telemetry-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@microsoft/1ds-core-js": "3.2.18", "@microsoft/1ds-post-js": "3.2.18" } }, "sha512-zYcyxplUbtZmmc5udUwf+gPQ1UWd4EXCwTrrUdNFJXyglKz+oxGsuMwlulDm+YrKjjRFQU6megh+9X15MnOUyg=="],
 
-    "@codingame/monaco-vscode-terminal-service-override": ["@codingame/monaco-vscode-terminal-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-xterm-addons-common": "40.1.0", "@codingame/monaco-vscode-xterm-common": "40.1.0" } }, "sha512-jSYip3P+9mjzWkIPh6gEZE62YkkBgaVZgwYFEyvFM2rqXkWaIduZBao6111f/LDdob3KIAKLUC7w/nvnb8XyVQ=="],
+    "@codingame/monaco-vscode-terminal-service-override": ["@codingame/monaco-vscode-terminal-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-xterm-addons-common": "39.0.5", "@codingame/monaco-vscode-xterm-common": "39.0.5" } }, "sha512-baHTlmG9If+FIIacrtB7QUOgy+SKShc3BKcq8DdDX84/lRyyfBrNfnGujwNEgzvPA+DN+fnQaphCM5YDVK0PeA=="],
 
-    "@codingame/monaco-vscode-testing-service-override": ["@codingame/monaco-vscode-testing-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-terminal-service-override": "40.1.0", "@codingame/monaco-vscode-xterm-addons-common": "40.1.0" } }, "sha512-GqCyvUtLhyFRbVLR12kWSua9rotw77AB8aZrO3ztAeQAATVJTdwP7REok92wfaZuj7fbNFm4wMboKP52JPcAHg=="],
+    "@codingame/monaco-vscode-testing-service-override": ["@codingame/monaco-vscode-testing-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-terminal-service-override": "39.0.5", "@codingame/monaco-vscode-xterm-addons-common": "39.0.5" } }, "sha512-YHrGCLrBsaUau8OEoPDoTVWcLtuRmfTYYuzALg1CNp8gOObzZYerbChTVGuaDA2h+0H51+GqUE7nSVFN7Zywwg=="],
 
-    "@codingame/monaco-vscode-textmate-service-override": ["@codingame/monaco-vscode-textmate-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-BK7UoGI8hGhY4ERWTjxUv2ZaNJj1OsHYJcvRjZt7yLGSxhFjVSC815rXgEWutGl4yRqv0PJOhiCg+jWkRJX42g=="],
+    "@codingame/monaco-vscode-textmate-service-override": ["@codingame/monaco-vscode-textmate-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-nu/wj2WJazTpYh0CLM5lpb6voKyU0qXFdYTapSu4J5kwciqnliEOqdQIk6LHZPHNO9I78BX6X+aa4xhwo1OxLA=="],
 
-    "@codingame/monaco-vscode-theme-abyss-default-extension": ["@codingame/monaco-vscode-theme-abyss-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-QgyFmAtiwTM6ifXuoNxYywFPTm5jV4Gklp1b23fbnukgLvVvO1ZuG5kF1hMPBKMHz+MHpZSWE7UpZkXBzDftQA=="],
+    "@codingame/monaco-vscode-theme-abyss-default-extension": ["@codingame/monaco-vscode-theme-abyss-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ALpKII4KoeLdh8isIAcFP/yZNLmTP2rIILRdQbeXWqlfrmqynbmNoJ4th7lk0xKVHUSLeHOYmaeyS3v4CPNOCQ=="],
 
-    "@codingame/monaco-vscode-theme-defaults-default-extension": ["@codingame/monaco-vscode-theme-defaults-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ozZ4A0f7qYUrobMLLi9KBiE4EOMKhWJ/pkh7Q6mMpAqP7bOL41gN61j27pSnwgJictcMi8sPe670G46HA1mfnQ=="],
+    "@codingame/monaco-vscode-theme-defaults-default-extension": ["@codingame/monaco-vscode-theme-defaults-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-mYS3cm5Xx2O8ilV1xGRuEPVahcF6IV6bitNPuvmzyY0zlvRPkBuXvvow8UGhkWugg6EiGO9vkKCyphiRJxZTUw=="],
 
-    "@codingame/monaco-vscode-theme-kimbie-dark-default-extension": ["@codingame/monaco-vscode-theme-kimbie-dark-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-+fm0Ay3HucDSRMiCFxOBCXWZc0cm8tzdBwdwqpEbOxVQAN4QMBzOEKq3dmDQ0gUZxjx807d0UVztkY1gjm3MjA=="],
+    "@codingame/monaco-vscode-theme-kimbie-dark-default-extension": ["@codingame/monaco-vscode-theme-kimbie-dark-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-EULjp0BVY1pExvqaIkj67tOCvyVWYuTSbcHhOSfRIkPzyAJu0tqQpMF1rIFyjwlwWHH2vrWGx1PFlv7h1NGysQ=="],
 
-    "@codingame/monaco-vscode-theme-modern-icons-default-extension": ["@codingame/monaco-vscode-theme-modern-icons-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-w9VAf60SUGoPgN24d/xHVDK+119MIBKzmx65gMRj/pYkhJj8QEVRuTqfBc3e/sf9BsscCk+pR1SVrCwfM20sFA=="],
+    "@codingame/monaco-vscode-theme-modern-icons-default-extension": ["@codingame/monaco-vscode-theme-modern-icons-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-+4oGzbX6B3iYxGPvqVJL1LBZ/fKTEVn0bxQ3jOwQn76rAy0w+/IX7/vKKw6FhKa73gubT3IYvdKbVzRW59ovhg=="],
 
-    "@codingame/monaco-vscode-theme-monokai-default-extension": ["@codingame/monaco-vscode-theme-monokai-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-TjkV5pNzIVf+xPWdQgt6fqyxXQmy7Tggvq/4uf9TIsopxxnVknJRIzq3N67Zo6aTK/4E9qodKfdTzdYxV8C0Dg=="],
+    "@codingame/monaco-vscode-theme-monokai-default-extension": ["@codingame/monaco-vscode-theme-monokai-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-oKEVWTpefIH6iDfXIgaENCRMOhWUFQB3nPvBDPnGM3kd9UAQMz8fPbb6udVs+iTl1i3K/J1lXZyf/dYwjcyUrQ=="],
 
-    "@codingame/monaco-vscode-theme-monokai-dimmed-default-extension": ["@codingame/monaco-vscode-theme-monokai-dimmed-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-wqNaUbQCbDz+vHPse3UcQzYpwrZgAYA38xplH7L3rpv+/6EBNY9GSooxokWzpjkNZ2c1JFB+66xB7weRGY9MBA=="],
+    "@codingame/monaco-vscode-theme-monokai-dimmed-default-extension": ["@codingame/monaco-vscode-theme-monokai-dimmed-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-8d4faIQ6gTD74HYH9tjiK2wr+pPmKjvlDI4Q7LwP1jdmlevcyhn2oHaSPIEJSI74i/m4tb7FJja2Gw/070TrWA=="],
 
-    "@codingame/monaco-vscode-theme-quietlight-default-extension": ["@codingame/monaco-vscode-theme-quietlight-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Xr5U5XHrNQFcxvXmBiB7EzhXFljGpNARmiAh0/3KsXib9O7G+G5SkSxi4RXPSS4byGiG1hfZtJpc8idoc9MzoQ=="],
+    "@codingame/monaco-vscode-theme-quietlight-default-extension": ["@codingame/monaco-vscode-theme-quietlight-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-hr4FrSqQf/43iw7D5JyLy80TTzxZo4aikRttuqzwaGn3jYnRaL61d9bvXuxtbReIFnYKd8chXJC37OAZHSvUGQ=="],
 
-    "@codingame/monaco-vscode-theme-red-default-extension": ["@codingame/monaco-vscode-theme-red-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-CFqPKsc/eMkfp/CXm9G8w9FdbI4g7GrDeleZWq7uBt91wgqTXOks8BUG6VWbVjfLoXivIE0tIV/eJFXCAHvhRQ=="],
+    "@codingame/monaco-vscode-theme-red-default-extension": ["@codingame/monaco-vscode-theme-red-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-ugfjmB1OQdqu9L5dgd6+foBtBIQDdY4kQBtSeSMVD5vT8MyFLQmsI23C5OyGHbjZ28uuYFFGj98t9HYP9e+e7A=="],
 
-    "@codingame/monaco-vscode-theme-service-override": ["@codingame/monaco-vscode-theme-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-5tMdzpG75RJ5mra49qEryAtCGPtQshKO9wPXbeOFvTXm1VyXniijv7cFZLecaGWQvG7IXRvERnXf92OciZdMLQ=="],
+    "@codingame/monaco-vscode-theme-service-override": ["@codingame/monaco-vscode-theme-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-SKQs4aGeG+NXe/I7vOr25l4qp/qGSNxcQPsIaQrAbHwpEKrZxNNyGzMT7PCzO1w8yGG7V/ZqV3CPu3UhQYN+QQ=="],
 
-    "@codingame/monaco-vscode-theme-seti-default-extension": ["@codingame/monaco-vscode-theme-seti-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-9cEbMu+GVOf/0N1llLtFfZtC4/uukVkM9C4dEYaqbeYOIeV7BZCUOOAZs16mxHHL2P0R+OwDlTedAWXCTqwIxA=="],
+    "@codingame/monaco-vscode-theme-seti-default-extension": ["@codingame/monaco-vscode-theme-seti-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-1RRmy4jZN7mzRV1/0dXFmTrq6IPOrTiWe3MRz5YT0L5Mjjd2PAYM4qFPrJLtdFX4xnGnwCSovbU56AwewyPbOA=="],
 
-    "@codingame/monaco-vscode-theme-solarized-dark-default-extension": ["@codingame/monaco-vscode-theme-solarized-dark-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-1rK1LBsjSTKHA0Cc/2gYGtj96Mjgq414+vwcBvCUhLiEVrmv/umh9umv3J72Fa1xPc7ZdQtF2QaKXvTTKdPhqg=="],
+    "@codingame/monaco-vscode-theme-solarized-dark-default-extension": ["@codingame/monaco-vscode-theme-solarized-dark-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-KBpMdNM3+ohxwPGzJyLE/hYiZgRXE11Qeeso6Gktbaj3d4705c9BGytEq/8t2SyFg72LtME+ReBtndoI7+leaw=="],
 
-    "@codingame/monaco-vscode-theme-solarized-light-default-extension": ["@codingame/monaco-vscode-theme-solarized-light-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-3cQe5VLoCgssDWzcRGPlIKIrQoVRP3EijmZo5pW5Rcai0+kYOI3ILSYeZ1+9+7lSdcflgbF/1A+Pzy+ja30a4Q=="],
+    "@codingame/monaco-vscode-theme-solarized-light-default-extension": ["@codingame/monaco-vscode-theme-solarized-light-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-WkOC1a/oZyRUBODtvk+l5QA8pquSuXmaJXq8YvOOzE7Wh5VU/QiyTjhDjG52xXaombOYxnLN7CADF/8HfYHkFA=="],
 
-    "@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension": ["@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-FLd6Y6rr0i6C2Lzluwexpy8YdSGfKaxUd6dp684EwGO+0VUmhsd0y4wsdN/2l6vTcf82EBkjPUG6WbJiXLr+vw=="],
+    "@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension": ["@codingame/monaco-vscode-theme-tomorrow-night-blue-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-Kd3D0yyiFs3Ac85Qqi3+A+PWrY4RpW8vEVQCvUg5dHf02HDjwgiDrIck9TpnnLqCLhGyZjDlOe2+X9Fgt0k6fQ=="],
 
-    "@codingame/monaco-vscode-timeline-service-override": ["@codingame/monaco-vscode-timeline-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-ofQZkkbyTE3fX27Yd/06AcHb+MRDRCg2NBzW0hN5tmjEWQx7HBVxo5CUlg1hmmwlSzuXbyK6/K/j9VdoszmEKg=="],
+    "@codingame/monaco-vscode-timeline-service-override": ["@codingame/monaco-vscode-timeline-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-n6cDgiq3895U4ZXiKPjk5uroi4wAM9j7X8QYtZdl2uJB4NVYRyCD/8IgEOk3x/mut3t+OUglcsN2EodIgboGOg=="],
 
-    "@codingame/monaco-vscode-treesitter-service-override": ["@codingame/monaco-vscode-treesitter-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-RRAHoeA04nXUeuTLj31mBwLklUxuF38d258IgopzGcJraCRvUs8k1QE6BRwndNhgnbodNpLRHT//UMFsDlnEcw=="],
+    "@codingame/monaco-vscode-treesitter-service-override": ["@codingame/monaco-vscode-treesitter-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-U9/gML7+XDiQEjags3pOHhuAHRtCU2KkOLHu6J3pzQkz30CxojibegWUJAgs0PaB5c5BRWMS1j4DnbHK+SCG/g=="],
 
-    "@codingame/monaco-vscode-typescript-basics-default-extension": ["@codingame/monaco-vscode-typescript-basics-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-U4+g0oMLkjYwlnGOo1mQ9X73wgUrLYAYLAkkp+YC4SW4BnxW0mWM0gOr6tEsHH169P3nDFjN6mkSfKS+3O9k3w=="],
+    "@codingame/monaco-vscode-typescript-basics-default-extension": ["@codingame/monaco-vscode-typescript-basics-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-YpcZ5HEhhkSRzBxDuXQgR7Wug4CDKLaKaCMfIkvDrC3ZGMLX0PuwTA72hfdYI1EATKEEELs4FTaYwcEiNj0S3g=="],
 
-    "@codingame/monaco-vscode-typescript-language-features-default-extension": ["@codingame/monaco-vscode-typescript-language-features-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-QamvdV7xJuKkCU6vdtyIyAiC9mtE73QIc20frsZXUQw3+GjVavVeM4UAkIrWRKW44opE6JxhCEseJTm6lunESg=="],
+    "@codingame/monaco-vscode-typescript-language-features-default-extension": ["@codingame/monaco-vscode-typescript-language-features-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-bxchTHMMeqQSLGehuW4+4OknuK7QSIh9i9bvQnKqnM5DKyF7B6qiIfdhk4KD1wT8MViiaZFhg8hf6IAYhlL2+A=="],
 
-    "@codingame/monaco-vscode-update-service-override": ["@codingame/monaco-vscode-update-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Ahf6hgTeAnOV+6GfmSGncDxuQxlj4HUwt9BtkyTcOemldLSBU6hIMQ9A07DX/wwNRIAYPa4KoGTULifPBJSAmQ=="],
+    "@codingame/monaco-vscode-update-service-override": ["@codingame/monaco-vscode-update-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-f7dIERUAwL+GZm3o0Qutaw4CU1893wLxA9Smm+edjLy+KQsbPfqqZpm19MtysoG8InvQr+M4/WjY+OI+WFeAOA=="],
 
-    "@codingame/monaco-vscode-user-data-profile-service-override": ["@codingame/monaco-vscode-user-data-profile-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-hpgERcmSo5lBfpSgPoi6rtwvfAllrcVxQqOhsB3Z6evonuNL5GA7p1uSnrW35gR9xwjF2/g/ojXCN/82x7pQqA=="],
+    "@codingame/monaco-vscode-user-data-profile-service-override": ["@codingame/monaco-vscode-user-data-profile-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-jPfeGMNbrEji56V/WxzkPOWKelyCZbe/uRcDSP6vVOCQ/jSIP9VaA5LOGSQ6pdBtbnFE4P6GHuycWG9AXJUbLw=="],
 
-    "@codingame/monaco-vscode-user-data-sync-service-override": ["@codingame/monaco-vscode-user-data-sync-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-user-data-profile-service-override": "40.1.0" } }, "sha512-QevD0w1FxS9b5u8CFm6C/3BdN9UJzpXgPmx6YAH+qP6LNytKMpmJk1O7YE8+CBlrTdg42FvFdKsQgr7xIiCIwA=="],
+    "@codingame/monaco-vscode-user-data-sync-service-override": ["@codingame/monaco-vscode-user-data-sync-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-user-data-profile-service-override": "39.0.5" } }, "sha512-HtGHgoVC8CUQJ0fpwF/OkSmv3CTFUQJvimiErgQac8uMg06BtWTz7JVILhCNmV4+tl5Uynqrbh1MX3lP2omezw=="],
 
-    "@codingame/monaco-vscode-vb-default-extension": ["@codingame/monaco-vscode-vb-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Sqg9MbyS7JstO93wiy7fABZNLBrXkdJK2mm9zlWFFtLd+r0Xo+teul1Ll0yBa919RQgFZxlpZ8Y7bw0iV/ykUg=="],
+    "@codingame/monaco-vscode-vb-default-extension": ["@codingame/monaco-vscode-vb-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-hpHxIDVZ7CHNP6AUzTNe6NrkqOcbxzR+l0jlXXOXMxYHys+Hi0B0hWnkMmTnZXga8auCD2EjJB0NnYDFWjnWzQ=="],
 
-    "@codingame/monaco-vscode-view-banner-service-override": ["@codingame/monaco-vscode-view-banner-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-LPx4/h+7i5d9G33QVpsuKbDw9hUICpr8jyRxNFcB8WlojYXHy5rVbTZCV94uVc4U5vVnSvU7yJd+cw+DYmLWUg=="],
+    "@codingame/monaco-vscode-view-banner-service-override": ["@codingame/monaco-vscode-view-banner-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-4VaHLsF0S5uOlu4kqLz0xNeHV/4BzFAvpSeucg9AYzE4XqcDuv2EIq24C3O2Y23i9khCk0LEvPJ5rc86NvWxEA=="],
 
-    "@codingame/monaco-vscode-view-common-service-override": ["@codingame/monaco-vscode-view-common-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-bulk-edit-service-override": "40.1.0" } }, "sha512-judWxo5G42R0JUHk+ZAE9ej3sWjw6jWLO62WojWeIUzS/QmlIDzsDFgNXgu8CviuT9+lkYvAojD8M39GlCeveA=="],
+    "@codingame/monaco-vscode-view-common-service-override": ["@codingame/monaco-vscode-view-common-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-bulk-edit-service-override": "39.0.5" } }, "sha512-9f2n2IDS6IY6GGlSHHLgwj2gUID905hsdEJ3kejBFt+Z0MA1dChGOkZ7YHW5u3oW9ygO+unXEsRNofRIzHa4Mg=="],
 
-    "@codingame/monaco-vscode-view-status-bar-service-override": ["@codingame/monaco-vscode-view-status-bar-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-I6OepgEgiCP/UZ2FtCUQ4Oqo9tOjo3fVRfMQSleHkUPNqi8KKPQ6C/JGuNnq6tQR8ZzWgid/GVhNe1Ts7We+lQ=="],
+    "@codingame/monaco-vscode-view-status-bar-service-override": ["@codingame/monaco-vscode-view-status-bar-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-bC2U5T83EbPDokGeOFN0BDBbP1qJmKoNVNw6NsSn3itq1CVbmbkRmHwj8FKu7/O3JlpgGlllLVomXMRaAmI1jw=="],
 
-    "@codingame/monaco-vscode-view-title-bar-service-override": ["@codingame/monaco-vscode-view-title-bar-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-olKJLRkbOxKZZPQbCPWMf86FhQLbJLb4e63WFCSXbBIU3XwIAHUaWNxyQrJJ4KVuz192kARMKAYh5+u6B83JyQ=="],
+    "@codingame/monaco-vscode-view-title-bar-service-override": ["@codingame/monaco-vscode-view-title-bar-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-oF9a/Mm0pJ8j+pIoIWjFIQkzGd08G4Nw5geLH6LeVzMVLxx2qwWLWjfC2Ftzgmbato541Mhok47xppsef3tX6g=="],
 
-    "@codingame/monaco-vscode-views-service-override": ["@codingame/monaco-vscode-views-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-keybindings-service-override": "40.1.0", "@codingame/monaco-vscode-layout-service-override": "40.1.0", "@codingame/monaco-vscode-quickaccess-service-override": "40.1.0", "@codingame/monaco-vscode-view-common-service-override": "40.1.0" } }, "sha512-c5RtIsYgyVyq8yqjWAvzxy7+AQXCFosRelPXbPLfsTRxU9JXmaXsZb9PQNM6ht06CExMlPhbqgNathdmIU9b9g=="],
+    "@codingame/monaco-vscode-views-service-override": ["@codingame/monaco-vscode-views-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-keybindings-service-override": "39.0.5", "@codingame/monaco-vscode-layout-service-override": "39.0.5", "@codingame/monaco-vscode-quickaccess-service-override": "39.0.5", "@codingame/monaco-vscode-view-common-service-override": "39.0.5" } }, "sha512-9maPXMjiqt5L1MEnglLhWIo3P0moa6SBq+aCBrYkoKgnUB2Ro/7v8LiSrKUPawWrCjMEQ1VUYdYEapUelDFboA=="],
 
-    "@codingame/monaco-vscode-walkthrough-service-override": ["@codingame/monaco-vscode-walkthrough-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "marked": "14.0.0" } }, "sha512-zvPoDrT4Sx4ioXh0H4p/aOI/TPIOESQHusCGpzYFhpfR2IPGdRJPStPjhEkz5Ma0fLflmOjDsxMZ+9iVRQK2nQ=="],
+    "@codingame/monaco-vscode-walkthrough-service-override": ["@codingame/monaco-vscode-walkthrough-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "marked": "14.0.0" } }, "sha512-lC/FQLnJYstgXOqW9ngmrin1fYmPERAdlCC2VOQONnPSo5x+hjYWvNzV2mHlMRx9dYjhzaL7rX8f3fD1yN305Q=="],
 
-    "@codingame/monaco-vscode-welcome-service-override": ["@codingame/monaco-vscode-welcome-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-katex-common": "40.1.0" } }, "sha512-iMZx750Vj2It0HJ0Zsy5omL92DD8BfrqZxWOujfvVhkDWpxJfF7evtW0cTuzr47zr56nJ3f3Z+ZV8tK1ALYHtw=="],
+    "@codingame/monaco-vscode-welcome-service-override": ["@codingame/monaco-vscode-welcome-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-katex-common": "39.0.5" } }, "sha512-4iWhCx6TKe3GlvQzYE+nUZoPz4PB/SR5CYE7fH5nQ/pUNIbvChMiUH0SQKQV95QE6ivTyQQPbBec2+EWGJSFyg=="],
 
-    "@codingame/monaco-vscode-workbench-service-override": ["@codingame/monaco-vscode-workbench-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-environment-service-override": "40.1.0", "@codingame/monaco-vscode-katex-common": "40.1.0", "@codingame/monaco-vscode-keybindings-service-override": "40.1.0", "@codingame/monaco-vscode-quickaccess-service-override": "40.1.0", "@codingame/monaco-vscode-view-banner-service-override": "40.1.0", "@codingame/monaco-vscode-view-common-service-override": "40.1.0", "@codingame/monaco-vscode-view-status-bar-service-override": "40.1.0", "@codingame/monaco-vscode-view-title-bar-service-override": "40.1.0" } }, "sha512-QKesVmlgzSjF5i6VA7ZNONFma0A2rSOuSeDGerAOuKl65g5Q+fd/+/47arYUOphhKdRpFPaw1fEsOqCnErHhuw=="],
+    "@codingame/monaco-vscode-workbench-service-override": ["@codingame/monaco-vscode-workbench-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-environment-service-override": "39.0.5", "@codingame/monaco-vscode-katex-common": "39.0.5", "@codingame/monaco-vscode-keybindings-service-override": "39.0.5", "@codingame/monaco-vscode-quickaccess-service-override": "39.0.5", "@codingame/monaco-vscode-view-banner-service-override": "39.0.5", "@codingame/monaco-vscode-view-common-service-override": "39.0.5", "@codingame/monaco-vscode-view-status-bar-service-override": "39.0.5", "@codingame/monaco-vscode-view-title-bar-service-override": "39.0.5" } }, "sha512-NsdfOyYKQopiHl/2gXqgRvQQ+rXrHxw+h+J+U3VUhKV511ei1fe8+kKVUJRe3m/VS26rNDikZgdBPcaE7v7Epw=="],
 
-    "@codingame/monaco-vscode-working-copy-service-override": ["@codingame/monaco-vscode-working-copy-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-files-service-override": "40.1.0" } }, "sha512-8sOenHMEsqLMA3gGF8fjLYcsWl0PElpkVTSwpHc0K2caKpIkcSJi9wVJ9U2XJEWgu8yXxBi4RtRJSQsIH1USXQ=="],
+    "@codingame/monaco-vscode-working-copy-service-override": ["@codingame/monaco-vscode-working-copy-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-files-service-override": "39.0.5" } }, "sha512-xfWIKPuHchQk6r/ycmCM1WHRcm9Zf4aCwbnq+bB5VJ0wrYvsbQ7Br4ZQojDqc0uPZrn0Cuda4RFoX1jBJnwAKQ=="],
 
-    "@codingame/monaco-vscode-workspace-trust-service-override": ["@codingame/monaco-vscode-workspace-trust-service-override@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-PKICHhaOgj/kk6sd1N1eJ5mE67axdhE/N6zr1+YKxZiXxedWmD/NvfMlxgpM8Us5tnrnoxSKA5u6jE1C8l9q6A=="],
+    "@codingame/monaco-vscode-workspace-trust-service-override": ["@codingame/monaco-vscode-workspace-trust-service-override@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-jo75hHDEezWulYzMTs8Qfkz4AsttDBVvheoCtwXiK0XqCuJKSQDputnTjceFIBO6+FM9n6BBB+Laz191vUuoAw=="],
 
-    "@codingame/monaco-vscode-xml-default-extension": ["@codingame/monaco-vscode-xml-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-el+8RFwWP7zaoJBI9p3RsVflVgS+keI9C/8b8IHQQi+zqv6N19cTrugia96SdpD510VmJjd5lgABFvJzRYlavQ=="],
+    "@codingame/monaco-vscode-xml-default-extension": ["@codingame/monaco-vscode-xml-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-3VYyEqupbyeOpq3CO/MD8qdeTPD9NmPErgXxJa3ZqGGiUitiQGweSUEEOLrkZeYSVau5HzYG9PpuA9WK1kscow=="],
 
-    "@codingame/monaco-vscode-xterm-addons-common": ["@codingame/monaco-vscode-xterm-addons-common@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@xterm/addon-clipboard": "0.3.0-beta.325", "@xterm/addon-image": "0.10.0-beta.322", "@xterm/addon-ligatures": "0.11.0-beta.322", "@xterm/addon-progress": "0.3.0-beta.322", "@xterm/addon-search": "0.17.0-beta.322", "@xterm/addon-serialize": "0.15.0-beta.322", "@xterm/addon-unicode11": "0.10.0-beta.322", "@xterm/addon-webgl": "0.20.0-beta.321" } }, "sha512-Ehn70MefD/x3jsCgIRyCXZqFV/29z1c0z/WpYsI1NN1aVmjDA1qpiWmogYiokImP8WGlrx9Q0dGYTcGemgU/sw=="],
+    "@codingame/monaco-vscode-xterm-addons-common": ["@codingame/monaco-vscode-xterm-addons-common@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@xterm/addon-clipboard": "0.3.0-beta.325", "@xterm/addon-image": "0.10.0-beta.322", "@xterm/addon-ligatures": "0.11.0-beta.322", "@xterm/addon-progress": "0.3.0-beta.322", "@xterm/addon-search": "0.17.0-beta.322", "@xterm/addon-serialize": "0.15.0-beta.322", "@xterm/addon-unicode11": "0.10.0-beta.322", "@xterm/addon-webgl": "0.20.0-beta.321" } }, "sha512-DsNqGjrjkXESvY9tB8wGgKCpkmzgGR0fQcvJfW0xYpB9J9+lFI6VW0e2aftXhI80oazIbukY7a90VI2eqbDhdQ=="],
 
-    "@codingame/monaco-vscode-xterm-common": ["@codingame/monaco-vscode-xterm-common@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-xterm-addons-common": "40.1.0", "@xterm/xterm": "6.1.0-beta.327" } }, "sha512-GwdXWE4hN7X1OJdQPE9PG/FDnlo/75wlx0S6EHlYeQ7mCzMPkH26ANjsm2VlTXvKBL8MCIfilmlpEoE5o2u29A=="],
+    "@codingame/monaco-vscode-xterm-common": ["@codingame/monaco-vscode-xterm-common@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-xterm-addons-common": "39.0.5", "@xterm/xterm": "6.1.0-beta.327" } }, "sha512-J7H+mKjxPpyXoDaxjAwi6YDPrKb3pETARz+i4yiNVO+tWn6KMG5NIRhTjJQnv2p0Qaa2d4C9pAuFpwK7Fw+s2g=="],
 
-    "@codingame/monaco-vscode-yaml-default-extension": ["@codingame/monaco-vscode-yaml-default-extension@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-vkpKunb7QfaDPAARPn8uh3HXxluYieDOCtDJ51QwJdMUeunH7xgvQ8lEkdHCgSCvN1ip4uchUfw7bpasPm1wLw=="],
+    "@codingame/monaco-vscode-yaml-default-extension": ["@codingame/monaco-vscode-yaml-default-extension@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-umK/vCBayiso1AcGJVUs1RNEE5mptkgESJsMx2MFhL6MSrraxWKqcJH6PrIhKWMxFtU4Dq+/QO7Km8zAEjkGPA=="],
 
     "@colordx/core": ["@colordx/core@5.8.0", "", {}, "sha512-cG0QJAO6VkaRUlIb0zOzX9gfJgs1pjoOL9gZ/PK1kfvBs0GCkADu5oQh6gPxXgQnZ3gV575h+lQRC0NlMDTclA=="],
 
@@ -2227,7 +2227,7 @@
 
     "module-details-from-path": ["module-details-from-path@1.0.4", "", {}, "sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w=="],
 
-    "monaco-editor": ["@codingame/monaco-vscode-editor-api@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0" } }, "sha512-Wd8ih/6wI2HA/7urKa5BXuqBi+Ei6+2z25fEh+JigVf8B2vBP4k4+utXVb/xklTlSrTK9+YlqPDo9lrNZbBMjA=="],
+    "monaco-editor": ["@codingame/monaco-vscode-editor-api@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5" } }, "sha512-PxaS+kupJxqSueRfC8TMQktDo3FKC+EC3DPkxLoEqMgljju9tX9E6ask5p71NPilGb9nsu3jBGyBSsRE61YdbA=="],
 
     "motion": ["motion@14.14.0", "", { "dependencies": { "framer-motion": "14.14.0", "tslib": "^2.4.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0", "remix": "^3.1.0" }, "optionalPeers": ["react", "react-dom", "remix"] }, "sha512-a306U6sV5VKq1abtzKiinB+UQjiY88jrsvQzWORP3WPv/DFANyoYVlPbdnmJPMEbusyPXB4GyQJVANaq/pSIYQ=="],
 
@@ -2703,7 +2703,7 @@
 
     "vitest": ["vitest@5.1.1", "", { "dependencies": { "@types/chai": "^5.2.2", "@vitest/mocker": "5.1.1", "chai": "^6.3.0", "es-module-lexer": "^2.3.2", "expect-type": "^1.4.0", "magic-string": "^1.4.5", "obug": "^3.0.0", "picomatch": "^4.0.7", "std-env": "^4.3.0", "tinybench": "^6.2.3", "tinyexec": "^1.3.1", "tinyglobby": "^0.2.17", "why-is-node-running": "3.2.1" }, "peerDependencies": { "@edge-runtime/vm": "*", "@opentelemetry/api": "^1.9.0", "@types/node": "^22.0.0 || >=24.0.0", "@vitest/browser-playwright": "5.1.1", "@vitest/browser-preview": "5.1.1", "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0", "@vitest/coverage-istanbul": "5.1.1", "@vitest/coverage-v8": "5.1.1", "@vitest/ui": "5.1.1", "happy-dom": "*", "jsdom": "*", "vite": "^6.4.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["@edge-runtime/vm", "@opentelemetry/api", "@types/node", "@vitest/browser-playwright", "@vitest/browser-preview", "@vitest/browser-webdriverio", "@vitest/coverage-istanbul", "@vitest/coverage-v8", "@vitest/ui", "happy-dom", "jsdom"], "bin": { "vitest": "./vitest.mjs" } }, "sha512-trVmzUFOSraCZcI3uZIMD5FqBh4atFkC/XuJP/IU7qtyQay0FCs3Ia+0QiQ2JJwGyWG/xrcBoJNel2+O7kEZ0g=="],
 
-    "vscode": ["@codingame/monaco-vscode-extension-api@40.1.0", "", { "dependencies": { "@codingame/monaco-vscode-api": "40.1.0", "@codingame/monaco-vscode-extensions-service-override": "40.1.0" } }, "sha512-DTh3q8xg9srPGT4jNvPq8DtSz7yPBlPjc7M7DdeZRwN9VgEb4MFvaiTwaofWKUEHbr+46OZqZO/rkkA3+ifm9g=="],
+    "vscode": ["@codingame/monaco-vscode-extension-api@39.0.5", "", { "dependencies": { "@codingame/monaco-vscode-api": "39.0.5", "@codingame/monaco-vscode-extensions-service-override": "39.0.5" } }, "sha512-hYooEj5sflRyTcTcTZ7gWV667Jh9oGzfqtrL/iJV/Id2WxdjlmQiHHmCFzUkaiyIA26MMUuUK9irydXrRIK8ZA=="],
 
     "vscode-css-languageservice": ["vscode-css-languageservice@6.2.14", "", { "dependencies": { "@vscode/l10n": "^0.0.18", "vscode-languageserver-textdocument": "^1.0.11", "vscode-languageserver-types": "3.17.5", "vscode-uri": "^3.0.8" } }, "sha512-5UPQ9Y1sUTnuMyaMBpO7LrBkqjhEJb5eAwdUlDp+Uez8lry+Tspnk3+3p2qWS4LlNsr4p3v9WkZxUf1ltgFpgw=="],
 
