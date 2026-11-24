@@ -143,25 +143,22 @@ describe("feedback endpoint validation", () => {
     );
   });
 
-  layer(limitedApi, { excludeTestServices: true, timeout: "30 seconds" })(
-    "rate limit",
-    (it) => {
-      it.effect("answers 429 after the address limit", () =>
-        Effect.gen(function* () {
-          const ip = `198.51.100.${yield* Random.nextIntBetween(1, 254)}`;
-          const limit = 10;
+  layer(limitedApi, { excludeTestServices: true, timeout: "30 seconds" })("rate limit", (it) => {
+    it.effect("answers 429 after the address limit", () =>
+      Effect.gen(function* () {
+        const ip = `198.51.100.${yield* Random.nextIntBetween(1, 254)}`;
+        const limit = 10;
 
-          for (let i = 0; i < limit; i++) {
-            const accepted = yield* post(valid, ip);
-            expect(accepted.status).toBe(200);
-          }
+        for (let i = 0; i < limit; i++) {
+          const accepted = yield* post(valid, ip);
+          expect(accepted.status).toBe(200);
+        }
 
-          const blocked = yield* post(valid, ip);
-          expect(blocked.status).toBe(429);
-          const parsed = yield* HttpClientResponse.schemaBodyJson(TooManyRequests)(blocked);
-          expect(parsed.retryAfterSeconds).toBeGreaterThanOrEqual(1);
-        }),
-      );
-    },
-  );
+        const blocked = yield* post(valid, ip);
+        expect(blocked.status).toBe(429);
+        const parsed = yield* HttpClientResponse.schemaBodyJson(TooManyRequests)(blocked);
+        expect(parsed.retryAfterSeconds).toBeGreaterThanOrEqual(1);
+      }),
+    );
+  });
 });

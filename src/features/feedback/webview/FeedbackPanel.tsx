@@ -71,9 +71,7 @@ export const FeedbackPanel = () => {
             value={category()}
             onChange={(event) => setCategory(event.currentTarget.value as Category)}
           >
-            <For each={categories}>
-              {(item) => <option value={item.id}>{item.label}</option>}
-            </For>
+            <For each={categories}>{(item) => <option value={item.id}>{item.label}</option>}</For>
           </select>
           <label for="feedback-contact">
             How can we reach you? <span class="feedback-optional">optional</span>
@@ -100,7 +98,8 @@ export const FeedbackPanel = () => {
               onInput={(event) => setHoneypot(event.currentTarget.value)}
               tabindex={-1}
               autocomplete="off"
-            />          </div>
+            />{" "}
+          </div>
           {error() && (
             <p class="feedback-error" data-pw="feedback-error" role="alert">
               {error()}

@@ -2,7 +2,13 @@
 import * as vscode from "vscode";
 import { Effect, Match } from "effect";
 import * as S from "effect/Schema";
-import { FeedbackHostMessage, FeedbackWebviewMessage, SubmitAccepted, SubmitRefused, type FeedbackForm } from "./types";
+import {
+  FeedbackHostMessage,
+  FeedbackWebviewMessage,
+  SubmitAccepted,
+  SubmitRefused,
+  type FeedbackForm,
+} from "./types";
 import { buildWebviewHtml } from "../webview/hostBridge";
 
 /** What the panel needs to do its one job: send a form and hear the answer. */

@@ -406,4 +406,3 @@ export async function feedbackPanelFrame(page: Page): Promise<Frame> {
 
   throw new Error("Feedback panel frame not found");
 }
-

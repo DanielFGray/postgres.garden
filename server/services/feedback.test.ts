@@ -95,10 +95,7 @@ it.live("exports the submission as one OTLP log record with the fields as attrib
       OtlpLogger.layer({
         url: `${url}/v1/logs`,
         resource: { serviceName: "postgres-garden", serviceVersion: "test" },
-      }).pipe(
-        Layer.provide(OtlpSerialization.layerJson),
-        Layer.provide(FetchHttpClient.layer),
-      ),
+      }).pipe(Layer.provide(OtlpSerialization.layerJson), Layer.provide(FetchHttpClient.layer)),
       scope,
     );
     clear();
@@ -138,7 +135,9 @@ it.live("exports the submission as one OTLP log record with the fields as attrib
       ),
     )((yield* read).join("\n"));
 
-    const attributesOf = (record: { readonly attributes: ReadonlyArray<{ key: string; value: unknown }> }) =>
+    const attributesOf = (record: {
+      readonly attributes: ReadonlyArray<{ key: string; value: unknown }>;
+    }) =>
       Object.fromEntries(
         record.attributes.map(({ key, value }) => [
           key,

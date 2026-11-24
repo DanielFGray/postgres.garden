@@ -44,10 +44,7 @@ export const FeedbackFeatureLive: Layer.Layer<never, never, ApiCaller | VSCode> 
       // The persistent link in the status bar, beside the account item.
       yield* Effect.acquireRelease(
         Effect.sync(() => {
-          const item = vscodeApi.window.createStatusBarItem(
-            vscodeApi.StatusBarAlignment.Right,
-            90,
-          );
+          const item = vscodeApi.window.createStatusBarItem(vscodeApi.StatusBarAlignment.Right, 90);
           item.text = "$(feedback) Feedback";
           item.tooltip = "Send feedback about postgres.garden";
           item.command = FEEDBACK_OPEN;

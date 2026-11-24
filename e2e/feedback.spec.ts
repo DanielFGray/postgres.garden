@@ -15,7 +15,9 @@ test.describe("feedback", () => {
     await item.click();
 
     const panel = await feedbackPanelFrame(page);
-    await panel.locator('[data-pw="feedback-message-input"]').fill("The results table clips long identifiers");
+    await panel
+      .locator('[data-pw="feedback-message-input"]')
+      .fill("The results table clips long identifiers");
     await panel.locator('[data-pw="feedback-category-select"]').selectOption("bug");
     await panel.locator('[data-pw="feedback-contact-input"]').fill("tester@example.com");
     await panel.locator('[data-pw="feedback-submit-button"]').click();
