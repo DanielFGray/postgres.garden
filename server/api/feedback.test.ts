@@ -126,6 +126,22 @@ describe("feedback endpoint validation", () => {
       }),
     );
 
+    it.effect("logs a page URL sent with a token without the query or fragment", () =>
+      Effect.gen(function* () {
+        clear();
+        const accepted = yield* post({
+          ...valid,
+          page_url: "https://postgres.garden/reset?token=query-token#token=fragment-token",
+        });
+        expect(accepted.status).toBe(200);
+
+        expect(records).toHaveLength(1);
+        expect(records[0]?.annotations).toMatchObject({
+          page_url: "https://postgres.garden/reset",
+        });
+      }),
+    );
+
     it.effect("attaches the signed-in caller's user id", () =>
       Effect.gen(function* () {
         clear();

@@ -1,5 +1,5 @@
 import { Context, Effect, Layer } from "effect";
-import { FeedbackCategory } from "../../shared/api/feedback.js";
+import { FeedbackCategory, sanitizePageUrl } from "../../shared/api/feedback.js";
 
 /**
  * What one accepted feedback submission carries into the log record. Every
@@ -41,7 +41,9 @@ export class Feedback extends Context.Service<Feedback>()("postgres-garden/feedb
           message: record.message,
           category: record.category,
           contact: record.contact,
-          page_url: record.pageUrl,
+          // The last defense: the URL is stripped here, at the log
+          // record, even when a caller sends the query and fragment on.
+          page_url: sanitizePageUrl(record.pageUrl),
           app_version: record.appVersion,
           user_id: record.userId,
         }),

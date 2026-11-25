@@ -12,6 +12,15 @@ export const FeedbackCategory = S.Literals(["bug", "idea", "other"]);
 export type FeedbackCategory = typeof FeedbackCategory.Type;
 
 /**
+ * The page URL with its query string and fragment removed. Reset and invite
+ * links carry their token in one of the two (the account mail links put it
+ * in the fragment), so a page URL may not travel to a log record with them
+ * attached. Both the form and the endpoint run their URL through this.
+ */
+export const sanitizePageUrl = (pageUrl: string): string =>
+  pageUrl.split(/[?#]/, 1)[0] ?? "";
+
+/**
  * What the feedback form sends. `page_url` and `app_version` are attached by
  * the page, never asked for; the user id comes from the request's session in
  * the handler, so a caller cannot name someone else.
