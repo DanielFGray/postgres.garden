@@ -44,6 +44,26 @@ layer(Layer.mergeAll(Feedback.layer, recordLogger), { excludeTestServices: true 
       }),
     );
 
+    it.effect("a page URL carrying tokens logs neither the query nor the fragment", () =>
+      Effect.gen(function* () {
+        clear();
+        const feedback = yield* Feedback;
+        yield* feedback.submit({
+          message: "The reset link landed on a blank editor",
+          category: "bug",
+          contact: "",
+          pageUrl: "https://postgres.garden/reset?token=query-token#token=fragment-token",
+          appVersion: "0.0.0",
+          userId: "u_123",
+        });
+
+        expect(records).toHaveLength(1);
+        expect(records[0]?.annotations).toMatchObject({
+          page_url: "https://postgres.garden/reset",
+        });
+      }),
+    );
+
     it.effect("an optional field the sender left out is an empty string", () =>
       Effect.gen(function* () {
         clear();
