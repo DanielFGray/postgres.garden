@@ -32,7 +32,7 @@ export const FeedbackFeatureLive: Layer.Layer<never, never, ApiCaller | VSCode> 
               honeypot: form.honeypot,
               // The page URL the user is on may carry a reset or invite
               // token in its query or fragment, so the form sends only
-              // the path; the endpoint strips again at the log record.
+              // the origin and path.
               page_url: sanitizePageUrl(window.location.href),
               app_version: packageJson.version,
             },
