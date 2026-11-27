@@ -101,6 +101,56 @@ After a hydrated boot, the browser makes no page-state call: it opened the
 playground's file with one API call (the commit list), the same as before the
 shell.
 
+## The plan diagram: d3 in a Mount
+
+The EXPLAIN plan diagram is the hardest fit for Effect UI in this app: a
+large SVG tree that the visitor pans and zooms. The spike in
+`src/spikes/planDiagram/` draws a synthetic 200-node plan. Serve it with
+`bun src/spikes/planDiagram/index.html`.
+
+### How it is split
+
+- `view` runs the d3-flextree layout and builds each edge with `d3.path`.
+  Both are pure, so they run on every view run.
+- The `ZoomViewport` Mount on the `<svg>` attaches `d3.zoom`. d3 writes the
+  zoom transform to the viewport `<g>` itself, so a wheel or drag event runs
+  neither `update` nor `view`.
+- Only discrete camera requests are Messages: "fit" and "center on a node".
+  The Model holds the last request with a sequence number, so a second
+  request for the same target still moves the camera. `view` gives the Mount
+  the layout values the request needs (the tree's extent, the node's
+  position), because the layout runs in `view` and not in `update`. The
+  Mount's `changes` stream emits only when its args change. Its first value
+  places the camera at once, and each later value animates there.
+
+### What it found
+
+Measured in Chromium:
+
+- **A pan does not re-run the view.** A drag of 20 steps and 10 wheel steps
+  moved the transform with 0 view runs and 0 `update` calls.
+- **A render keeps the camera.** Selecting a node ran `update` and `view`
+  once each, and the transform d3 wrote was unchanged. Effect UI patches only
+  the attributes the view sets, so the view must never set `transform` on the
+  viewport `<g>`.
+- **A Mount gives enough control.** The Mount owns the zoom behavior for the
+  element's life, and its Scope release removes it. Fit and center worked;
+  a centered node ended within 1 px of the svg's center.
+- **Removal leaves nothing behind.** The diagram was removed in the middle of
+  a camera transition. The removed svg then had no listeners (d3 had added
+  `mousedown` and `wheel`), no `__on` and no running transition. The page's
+  own window and document listeners were the same as at load.
+- **A selection fits in a frame.** A click on a node, with a full layout of
+  200 nodes in `view`, reached the next frame in about 16.6 ms, one frame at
+  60 Hz.
+
+Two things the code must do by hand:
+
+- The Mount gets only its own node, so it finds the viewport `<g>` with
+  `querySelector`. A missing group is a defect.
+- `d3.zoom` zooms in on a double click. The diagram uses a double click to
+  center a node, so the Mount removes d3's `dblclick.zoom` listener.
+
 ## Open
 
 - `@effect/ui` is not on npm. The migration waits for it.
