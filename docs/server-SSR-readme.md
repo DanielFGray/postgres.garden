@@ -36,7 +36,7 @@ bun run dev
 bun run dev:vite
 ```
 
-The dev server runs on `http://localhost:3000` by default.
+The dev server runs on `http://localhost:3010`, the `PORT` in `.env`.
 
 ### Production
 
@@ -48,11 +48,11 @@ bun run build
 bun run start
 ```
 
-The production server runs on `http://localhost:3000` by default.
+Locally, the production server also reads `PORT` from `.env`. The container sets `PORT=3000`.
 
 ### Environment Variables
 
-- `PORT` - Server port (default: 3000)
+- `PORT` - Server port (required; `bun run init` writes 3010)
 - `HOST` - Server host (default: 0.0.0.0)
 - `NODE_ENV` - Set to 'production' for production mode
 

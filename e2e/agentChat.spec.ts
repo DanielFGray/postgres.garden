@@ -439,13 +439,13 @@ const anthropicMock = {
 };
 
 /**
- * A real OpenCode call. It needs OPENCODE_API_KEY (from .env) and spends a
+ * A real OpenCode call. It needs OPENCODE_API_KEY in the environment and spends a
  * little of that account's balance, so it runs only when the key is set. It
  * uses a free model: if the picker shows any other model, the test fails before
  * the request is sent.
  */
 test.describe("OpenCode Zen, live", () => {
-  test.skip(!process.env.OPENCODE_API_KEY, "set OPENCODE_API_KEY in .env to run");
+  test.skip(!process.env.OPENCODE_API_KEY, "run with OPENCODE_API_KEY set in the environment");
   test.setTimeout(180_000);
 
   test("a free OpenCode model answers a prompt", async ({ page }) => {
@@ -473,10 +473,10 @@ test.describe("OpenCode Zen, live", () => {
 
 /**
  * A live OpenRouter call through the app, from the browser. It needs
- * OPENROUTER_API_KEY (from .env). The free models on OpenRouter cost nothing.
+ * OPENROUTER_API_KEY in the environment. The free models on OpenRouter cost nothing.
  */
 test.describe("OpenRouter, live", () => {
-  test.skip(!process.env.OPENROUTER_API_KEY, "set OPENROUTER_API_KEY in .env to run");
+  test.skip(!process.env.OPENROUTER_API_KEY, "run with OPENROUTER_API_KEY set in the environment");
   test.setTimeout(180_000);
 
   test("a free OpenRouter model answers a prompt from the browser", async ({ page }) => {

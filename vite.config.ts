@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import wasm from "vite-plugin-wasm";
 import solid from "@solidjs/vite-plugin";
@@ -7,7 +7,7 @@ import path from "path";
 
 export default defineConfig({
   server: {
-    port: 3000,
+    port: Number(loadEnv("development", process.cwd(), "").PORT),
     host: "0.0.0.0",
     // Build output and Playwright reports contain HTML files. Vite treats an
     // HTML change as a full-page reload, even though neither directory is an

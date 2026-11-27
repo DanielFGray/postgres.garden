@@ -3,16 +3,16 @@
 ## Tooling
 
 - **Runtime**: Bun — always use `bun` instead of `npx`/`node`
-- **Dev server**: `bun run dev` (port 3000, Vite SSR, assume it is running, ask user to run it if down)
+- **Dev server**: `bun run dev` (port 3010, the `PORT` in `.env`; Vite SSR, assume it is running, ask user to run it if down)
   - **Renderer**: Don't manually run `build:renderer` — it runs in watch mode alongside dev
   - **Webviews**: Don't manually run `build:webview` — it runs in watch mode alongside dev
-- **Production Build**: `bun run build && bun start` runs on port 3000
+- **Production Build**: `bun run build && bun start` runs on the same `PORT` (the container sets 3000)
 
 ## Debugging
 
 - **Lint**: Run `bun lint` after making changes. Fix errors before moving on.
 - **Typecheck**: Run `bun typecheck` after making changes. Zero errors policy.
-- **Smoke test**: After significant changes, use any available browser MCP to open `http://localhost:3000` and check console messages for errors.
+- **Smoke test**: After significant changes, run `bun smoke` (it opens `VITE_ROOT_URL` from `.env` headless and tallies console errors), or use any available browser MCP to open `http://localhost:3010`.
 
 ### Server (`server/`)
 

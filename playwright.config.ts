@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { BASE_URL } from "./e2e/helpers";
 
 export default defineConfig({
   testDir: "e2e",
@@ -26,7 +27,7 @@ export default defineConfig({
   reporter: [["line"], ["html", { open: "never" }]],
 
   use: {
-    baseURL: process.env.BASE_URL ?? "http://localhost:3000",
+    baseURL: BASE_URL,
     trace: "on-first-retry",
   },
 

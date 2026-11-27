@@ -65,10 +65,12 @@ const fieldDefs: FieldDefs = {
   DATABASE_VISITOR: { derive: (ctx) => `${ctx.DATABASE_NAME}_visitor` },
 
   // App config
-  PORT: { prompt: { message: "server port:" }, derive: () => "3000" },
+  // Each app on this workstation keeps its own dev port, so two dev servers
+  // can run at once; 3000 is taken by other apps.
+  PORT: { prompt: { message: "server port:" }, derive: () => "3010" },
   VITE_ROOT_URL: {
     prompt: { message: "app url:" },
-    derive: (ctx) => `http://localhost:${ctx.PORT || "3000"}`,
+    derive: (ctx) => `http://localhost:${ctx.PORT || "3010"}`,
   },
   SECRET: { generate: () => generatePassword(32) },
   // The dev Valkey from docker-compose.dev.yml. In production the platform sets

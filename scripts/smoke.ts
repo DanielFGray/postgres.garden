@@ -4,17 +4,16 @@
  * line. Checking the console after a change is in CLAUDE.md; this does it
  * without a browser window that takes the keyboard focus.
  *
- *   bun smoke                                 # http://localhost:3000, 20s
- *   bun smoke http://localhost:3000 30        # explicit url and settle time
+ *   bun smoke                                 # VITE_ROOT_URL from .env, 20s
+ *   bun smoke http://localhost:3010 30        # explicit url and settle time
  *
  * It reports rather than gates. VS Code internals reject a cancelled promise
  * that no application change can reach, so a human reads the tally. A page
  * that does not load fails the run.
  */
 import { chromium, type Browser, type ConsoleMessage } from "@playwright/test";
-import { Data, Effect } from "effect";
+import { Config, Data, Effect, Option } from "effect";
 
-const url = process.argv[2] ?? "http://localhost:3000";
 const settleSeconds = Number(process.argv[3] ?? 20);
 
 class PageNotLoaded extends Data.TaggedError("PageNotLoaded")<{
@@ -36,6 +35,10 @@ const openBrowser = Effect.acquireRelease(
 );
 
 const smoke = Effect.gen(function* () {
+  const url = yield* Option.match(Option.fromUndefinedOr(process.argv[2]), {
+    onSome: (given) => Config.succeed(given),
+    onNone: () => Config.String("VITE_ROOT_URL"),
+  });
   const browser = yield* openBrowser;
   const page = yield* Effect.promise(() => browser.newPage());
 

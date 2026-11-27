@@ -1,7 +1,7 @@
 import http from "k6/http";
 import { check } from "k6";
 
-export const BASE_URL = __ENV.BASE_URL || "http://localhost:3000";
+export const BASE_URL = __ENV.BASE_URL || "http://localhost:3010";
 
 // Register a unique user and return the session cookie
 export function registerUser(i) {

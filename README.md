@@ -39,7 +39,7 @@ bun run init
 bun run dev
 ```
 
-The dev server starts at `http://localhost:3000`.
+The dev server starts at `http://localhost:3010`, the `PORT` that `bun run init` writes to `.env`.
 
 ### What `bun run init` does
 

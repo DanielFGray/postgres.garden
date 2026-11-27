@@ -5,6 +5,7 @@ import {
   type Locator,
   type Page,
 } from "@playwright/test";
+import { loadEnv } from "vite";
 
 type User = {
   id: string;
@@ -14,7 +15,13 @@ type User = {
   is_verified: boolean;
 };
 
-const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
+/**
+ * The server under test: BASE_URL when set, else the dev server `.env` names.
+ * Only the public VITE_ variables are read, so no secret from `.env` reaches
+ * the tests, and a live test that needs a key runs only when the shell sets it.
+ */
+export const BASE_URL =
+  process.env.BASE_URL ?? loadEnv("development", process.cwd(), "VITE_").VITE_ROOT_URL;
 
 type LoginOptions = {
   redirectTo?: string;
