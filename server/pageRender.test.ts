@@ -5,9 +5,10 @@ import { HttpServerRequest, HttpServerResponse } from "effect/http";
 import { PageRender, PageRenderBudget } from "./pageRender.js";
 import { RateLimitMiddlewarePassThrough } from "./rateLimit.js";
 import { AppLayer } from "./runtime.js";
-import { insertCommit, setHead, withPlayground } from "./test/playgrounds.js";
+import { Sessions } from "./services/sessions.js";
+import { dropPlayground, insertCommit, setHead, withPlayground } from "./test/playgrounds.js";
 import { TestValkeyLive } from "./test/valkey.js";
-import { randomSuffix, withRoot } from "./testSupport.js";
+import { createUser, deleteUser, randomSuffix, withRoot } from "./testSupport.js";
 
 /** The smallest page that has every marker Effect UI fills. */
 const template = '<html><head></head><body><div id="root"><!--app-html--></div></body></html>';
@@ -18,12 +19,16 @@ const template = '<html><head></head><body><div id="root"><!--app-html--></div><
  */
 const fixedInstant = DateTime.toDate(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z"));
 
-/** The page a visitor with no session is served at `pathname`: its status and its HTML. */
-const visit = (pathname: string) =>
+/** The page served at `pathname`, to the visitor `cookie` names, or to one with no session. */
+const visit = (pathname: string, cookie?: string) =>
   PageRender.use(({ render }) => render(template)).pipe(
     Effect.provideService(
       HttpServerRequest.HttpServerRequest,
-      HttpServerRequest.fromWeb(new Request(`http://localhost${pathname}`)),
+      HttpServerRequest.fromWeb(
+        new Request(`http://localhost${pathname}`, {
+          headers: cookie === undefined ? {} : { cookie },
+        }),
+      ),
     ),
     Effect.flatMap((response) =>
       Effect.promise(() => HttpServerResponse.toWeb(response).text()).pipe(
@@ -113,6 +118,71 @@ layer(
           expect(html).not.toContain('"commit":');
         }),
       ),
+  );
+
+  it.effect("keeps visitor-written text that would end the state script inside the state", () =>
+    withPlayground((hash) =>
+      Effect.gen(function* () {
+        // `$&` and `$$` are replacement patterns, should the page be filled by
+        // String.replace; `</script>` and `<!--` would end the script early.
+        const content = "</script><script>alert(1)</script> $& $$ <!--";
+        const head = yield* withRoot((db) =>
+          insertCommit(db, hash, {
+            message: "hostile",
+            data: { files: [{ path: "a.sql", content }] },
+            createdAt: fixedInstant,
+          }),
+        );
+        yield* withRoot((db) => setHead(db, hash, head.id));
+
+        const { status, html } = yield* visit(`/playgrounds/${hash}`);
+
+        expect(status).toBe(200);
+        expect(html).not.toContain(content);
+        expect(html).toContain(content.replaceAll("<", "\\u003c"));
+        expect(html.match(/<\/script>/g)).toHaveLength(1);
+      }),
+    ),
+  );
+
+  it.effect("reads as the visitor the session cookie names", () =>
+    Effect.gen(function* () {
+      const suffix = yield* randomSuffix;
+      const user = yield* withRoot((db) => createUser(db, `page_${suffix}`));
+      const hash = `pgprivate${suffix}`;
+      yield* Effect.gen(function* () {
+        // Only a sponsor may own a private playground.
+        yield* withRoot((db) =>
+          db.exec((k) =>
+            k.updateTable("app_public.users").set({ role: "sponsor" }).where("id", "=", user.id),
+          ),
+        );
+        yield* withRoot((db) =>
+          db.exec((k) =>
+            k
+              .insertInto("app_public.playgrounds")
+              .values({ hash, privacy: "private", user_id: user.id }),
+          ),
+        );
+        const { token } = yield* Sessions.use((sessions) => sessions.createSession(user.id));
+
+        const owner = yield* visit(`/playgrounds/${hash}`, `session=${token}`);
+        const stranger = yield* visit(`/playgrounds/${hash}`);
+
+        // The owner's page names them, and RLS lets them read their own
+        // private playground; the same page without the cookie is a stranger's.
+        expect(owner.status).toBe(200);
+        expect(owner.html).toContain(`page_${suffix}`);
+        expect(stranger.status).toBe(404);
+        expect(stranger.html).not.toContain(`page_${suffix}`);
+      }).pipe(
+        Effect.ensuring(
+          withRoot((db) =>
+            dropPlayground(db, hash).pipe(Effect.andThen(deleteUser(db, user.id))),
+          ).pipe(Effect.orDie),
+        ),
+      );
+    }),
   );
 
   it.effect("answers 404 with the error page for a hash no playground has", () =>

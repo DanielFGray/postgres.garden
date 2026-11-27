@@ -44,7 +44,10 @@ graph from `Shell` holds no VS Code or Monaco module.
 
 `src/loader.tsx` reads `#state`, decodes its frame with a Schema, removes the
 script, and hydrates `Shell` with the same props as the server
-(`parseRoute(location.href)`). The container carries the `BootWorkbench` Mount
+(`parseRoute(location.href)`). The props must match, because the query's
+key comes from them. `parseRoute` reads only the path, so the server's
+path and the browser's full URL give the same route, with or without a query
+string or hash. The container carries the `BootWorkbench` Mount
 (`src/shell/bootWorkbench.ts`), which builds every plugin Layer in the Mount's
 Scope with the page state provided as `InitialPage`.
 
@@ -88,8 +91,9 @@ load, and the status bar kept its 11 items.
 The render budget is `PageRenderBudget`, a `Context.Reference` with a 500 ms
 default. Warm renders on the dev server took 7–15 ms for a route with no
 commit, 10–15 ms for a missing playground, and 25–40 ms for a playground with
-its head commit. The first request after a start took up to 13 s while Vite
-and the pools warmed up, and was served as the loading shell. A budget miss is
+its head commit. The production build answered in 15–60 ms. The first
+requests after a dev server start took up to 13 s while Vite and the pools
+warmed up, so those miss the budget. A budget miss is
 a 200 with the loading Model; the browser hydrates it, reads the page state
 through the API, and boots with the same files open.
 
