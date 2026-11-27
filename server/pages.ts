@@ -1,4 +1,4 @@
-import { Config, Context, Effect, Layer, Schema as S } from "effect";
+import { Config, Context, Effect, Layer } from "effect";
 import * as FS from "effect/FileSystem";
 import * as Path from "effect/Path";
 import {
@@ -11,13 +11,13 @@ import {
 import type { Connect } from "vite";
 import { isApiPath } from "../shared/httpApi.js";
 import { isProduction } from "./config.js";
-import type { DatabaseError } from "@danielfgray/stompbox/db";
-import { PageData, pathnameOf } from "./services/pageData.js";
+import { PageError, PageRender, pathnameOf } from "./pageRender.js";
 
 /**
  * The browser app: every path the API does not claim. In development Vite
  * serves the modules and transforms `index.html`; in production the files come
- * from `dist/`. A page is always `index.html` with that page's initial data.
+ * from `dist/`. A page is `index.html` with the shell rendered into it: the
+ * route's page state, read through the API as the visitor, or an error page.
  *
  * The service holds what must exist before the server listens (the Vite
  * server, or the built HTML), so a missing build or a Vite failure stops the
@@ -28,7 +28,7 @@ export class Pages extends Context.Service<
   {
     readonly respond: Effect.Effect<
       HttpServerResponse.HttpServerResponse,
-      PageError | DatabaseError,
+      PageError,
       HttpServerRequest.HttpServerRequest
     >;
   }
@@ -38,7 +38,7 @@ export class Pages extends Context.Service<
     return yield* production ? builtPages : vitePages;
   }),
 }) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PageData.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PageRender.layer));
 }
 
 /**
@@ -85,14 +85,10 @@ export const PagesUntraced = Layer.succeed(
   (request: HttpServerRequest.HttpServerRequest) => !isApiPath(pathnameOf(request)),
 );
 
-class PageError extends S.TaggedError<PageError, { readonly brand: unique symbol }>()("PageError", {
-  message: S.String,
-}) {}
-
 const builtPages = Effect.gen(function* () {
   const fs = yield* FS.FileSystem;
   const path = yield* Path.Path;
-  const pageData = yield* PageData;
+  const { render } = yield* PageRender;
   // Vite's built index.html, not one rebuilt from the manifest, so production
   // serves the same shell development reads through transformIndexHtml.
   const html = yield* fs
@@ -102,7 +98,7 @@ const builtPages = Effect.gen(function* () {
         () => new PageError({ message: "dist/index.html not found. Run `bun run build` first." }),
       ),
     );
-  return { respond: pageData.render(html) };
+  return { respond: render(html) };
 });
 
 /** Built files under `dist/`. `index` is off so a directory does not answer. */
@@ -127,7 +123,7 @@ const builtFilesLive = Layer.mergeAll(
 const vitePages = Effect.gen(function* () {
   const fs = yield* FS.FileSystem;
   const path = yield* Path.Path;
-  const pageData = yield* PageData;
+  const { render } = yield* PageRender;
   const port = yield* Config.Port("PORT");
   // Loaded here so production never loads Vite.
   const { createServer } = yield* Effect.promise(() => import("vite"));
@@ -159,7 +155,7 @@ const vitePages = Effect.gen(function* () {
         return new PageError({ message: String(cause) });
       },
     });
-    return yield* pageData.render(html);
+    return yield* render(html);
   });
 
   return {

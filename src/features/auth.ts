@@ -7,7 +7,7 @@ import * as vscode from "vscode";
 import * as S from "effect/Schema";
 import { Effect, Layer, Match, Option } from "effect";
 import { ApiCaller } from "../httpapi-client";
-import { InitialPage } from "../shared/dehydrate";
+import { InitialPage } from "../shell/pageState";
 import type { SessionUser } from "../../shared/session";
 import {
   GITHUB_SIGNIN,

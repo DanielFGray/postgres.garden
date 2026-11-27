@@ -1,8 +1,8 @@
 import { Component, Mount } from "@effect/ui";
-import { Cause, Console, Effect, Layer } from "effect";
+import { Html } from "@effect/ui/html";
+import { Cause, Console, Effect, Layer, Schema } from "effect";
 import { AuthFeatureLive } from "../features/auth";
 import { FeedbackFeatureLive } from "../features/feedback/feature";
-import { ApiCaller } from "../httpapi-client";
 import { AiFeatureLive } from "../features/ai";
 import { AgentChat } from "../features/ai/agentLoop";
 import { LoadedWorkspace } from "../features/loadedWorkspace";
@@ -16,9 +16,10 @@ import { ServerSyncFeatureLive } from "../features/serverSync/feature";
 import { PlaygroundSaver } from "../features/serverSync/playgroundSaver";
 import { ServerSync } from "../features/serverSync/service";
 import { WorkspaceSwitcher } from "../features/workspaceSwitcher";
-import { InitialPage, PageStateSchema } from "../shared/dehydrate";
 import { VSCode } from "../vscode/service";
 import { Workbench, WorkbenchContainer } from "../workbench";
+import { InitialPage, PageStateSchema } from "./pageState";
+import { WorkbenchElement, WorkbenchHost } from "./workbenchHost";
 
 /**
  * Starts VS Code in the element and registers every plugin, for as long as
@@ -28,9 +29,10 @@ import { Workbench, WorkbenchContainer } from "../workbench";
  * goes, so each registration's finalizer runs then. VS Code itself starts
  * once per page and cannot be disposed: `Workbench` keeps its element for the
  * next mount. The page state is read once, at boot; after that the plugins
- * own the route.
+ * own the route. The API client comes from the page, which shares it with the
+ * page-state query.
  */
-export const BootWorkbench = Mount.make(
+const BootWorkbench = Mount.make(
   "BootWorkbench",
   { args: { page: PageStateSchema } },
   (node: HTMLDivElement, { page }) =>
@@ -48,6 +50,20 @@ export const BootWorkbench = Mount.make(
       Effect.as(Component.noop),
     ),
 );
+
+/** The browser's workbench: the server's container, with VS Code booted into it. */
+const BrowserWorkbench = Html.component({
+  name: "BrowserWorkbench",
+  props: WorkbenchHost.props,
+  model: Schema.Struct({}),
+  message: Schema.Never,
+}).make({
+  init: () => ({}),
+  update: ($) => $.model,
+  view: (h) => WorkbenchElement(h).onMount(BootWorkbench({ page: h.props.page })),
+});
+
+export const WorkbenchHostBrowser = WorkbenchHost.toLayer(BrowserWorkbench);
 
 // Every layer here is an extension or plugin registration.
 const pluginLayers = Layer.mergeAll(
@@ -69,5 +85,4 @@ const pluginLayers = Layer.mergeAll(
   Layer.provide(LoadedWorkspace.layer),
   Layer.provide(AgentChat.layer),
   Layer.provide(Workbench.layer),
-  Layer.provide(ApiCaller.layer),
 );

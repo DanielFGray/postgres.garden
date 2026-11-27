@@ -9,7 +9,7 @@ import { Context, DateTime, Effect, Layer, Option, pipe } from "effect";
 import * as S from "effect/Schema";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../httpapi-client";
-import { InitialPage } from "../shared/dehydrate";
+import { InitialPage } from "../shell/pageState";
 import { toError } from "../shared/errors.js";
 import { CommitDetail } from "../../shared/api/playgrounds.js";
 import { navigateTo } from "../shared/navigation";

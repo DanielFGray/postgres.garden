@@ -47,24 +47,21 @@ The application now uses the **Navigation API** (with polyfill) for client-side 
 
 ### Server-Side (SSR)
 
+The server renders the Effect UI shell for the route and the browser hydrates
+it. See `docs/design/effect-ui.md`.
+
 **Files:**
 
-- `server/data.ts` - Route parsing and data fetching
-- `server/httpapi/webServer.ts` - Unified server with route-aware data injection
+- `server/pageRender.ts` - renders the shell for a request
+- `src/shell/pageState.ts` - the page state for a route, read through the API
 
 **Flow:**
 
 1. Server receives request with pathname
 2. `parseRoute()` determines route type and extracts params
-3. Data fetched based on route (playground, commit, etc.)
-4. Data injected into HTML via `window.__INITIAL_DATA__`
-5. Client reads initial data and hydrates without waterfall
-
-**Key Features:**
-
-- No data fetching waterfall (data embedded in HTML)
-- Route-specific data loading (playgrounds, commits)
-- Clean separation of concerns
+3. The shell reads the page state for the route (user, commit) through the API
+4. The page state goes into the HTML as Effect UI's hydration state
+5. The browser hydrates it and boots without a second read
 
 ## API
 
@@ -135,40 +132,11 @@ createRouter({
 });
 ```
 
-## Initial Data Structure
+## Page State
 
-The server injects route-aware data into `window.__INITIAL_DATA__`:
-
-```typescript
-interface InitialData {
-  timestamp: number;
-  environment: string;
-  route: {
-    type: "home" | "playground" | "commit";
-    playgroundId?: string;
-    commitId?: string;
-  };
-  user?: {
-    id: string;
-    username: string;
-    role: string;
-    isVerified: boolean;
-  };
-  playground?: {
-    id: string;
-    name: string;
-    description: string;
-    privacy: string;
-    createdAt: number;
-  };
-  commit?: {
-    id: string;
-    timestamp: number;
-    message: string;
-    files: WorkspaceFile[];
-  };
-}
-```
+The page state is `PageState` in `src/shell/pageState.ts`: the signed-in user,
+the route, and the commit the route names. Plugins read it as the `InitialPage`
+service.
 
 ## Browser Support
 

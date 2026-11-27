@@ -1,26 +1,17 @@
 import { BunHttpServer } from "@effect/platform-bun";
 import { Config, Effect, Layer } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
-import { HttpApiBuilder } from "effect/http-api";
-import { PgGardenApi } from "../shared/httpApi.js";
-import { AuthApiGroupLive } from "./api/auth.js";
-import { FeedbackApiGroupLive } from "./api/feedback.js";
-import { PlaygroundsApiGroupLive } from "./api/playgrounds.js";
-import { UsersApiGroupLive } from "./api/users.js";
-import { WebhooksApiGroupLive } from "./api/webhooks.js";
 import { isProduction } from "./config.js";
-import { FailureBoundaryLive } from "./failureBoundary.js";
 import { DatabaseLive } from "./db.js";
 import { ValkeyReady } from "./dependencies.js";
 import { HealthLive } from "./health.js";
+import { HttpApiLive } from "./httpApiLive.js";
 import { Pages, PagesRoutesLive, PagesUntraced } from "./pages.js";
 import { RateLimitMiddlewareLive } from "./rateLimit.js";
 import { RateLimiterValkey } from "./services/rateLimiter.js";
 import { Auth } from "./services/auth.js";
 import { OAuthPopup } from "./services/oauthPopup.js";
-import { PageData } from "./services/pageData.js";
 import { Playgrounds } from "./services/playgrounds.js";
-import { SessionMiddlewareLive } from "./services/sessionMiddleware.js";
 import { Sessions } from "./services/sessions.js";
 import { Feedback } from "./services/feedback.js";
 import { Users } from "./services/users.js";
@@ -45,14 +36,6 @@ export const ApiRoutesLive = Layer.unwrap(
   }),
 );
 
-const HttpApiHandlers = HttpApiBuilder.layer(PgGardenApi).pipe(
-  Layer.provide(AuthApiGroupLive),
-  Layer.provide(UsersApiGroupLive),
-  Layer.provide(PlaygroundsApiGroupLive),
-  Layer.provide(WebhooksApiGroupLive),
-  Layer.provide(FeedbackApiGroupLive),
-);
-
 /**
  * The services the routes, pages and worker use, with the database pools they
  * share. The worker sends through the Mailer, and the testing routes read the
@@ -68,16 +51,10 @@ export const AppLayer = Layer.mergeAll(
   Playgrounds.layer,
   OAuthPopup.layer,
   Webhooks.layer,
-  PageData.layer,
   Sessions.layer,
   Feedback.layer,
   Mailer.layerConfig({ defaultFrom: packageJson.fromEmail }),
 ).pipe(Layer.provideMerge(DatabaseLive));
-
-const HttpApiLive = HttpApiHandlers.pipe(
-  Layer.provide(SessionMiddlewareLive),
-  Layer.provide(FailureBoundaryLive),
-);
 
 /**
  * The workbench runs cross-origin isolated, so every response carries COOP and
@@ -124,7 +101,9 @@ const ListenerLive = Layer.unwrap(
  * closed and no job runs. The worker starts its runner in the background, so
  * the listener does not wait for graphile-worker's migrations.
  */
-const ServicesLive = Layer.mergeAll(Pages.layer, RateLimitMiddlewareLive, Worker.layer).pipe(
+const ServicesLive = Layer.mergeAll(Pages.layer, Worker.layer).pipe(
+  // Merged: the listener's API routes and the page's in-process calls share it.
+  Layer.provideMerge(RateLimitMiddlewareLive),
   // The API middleware and the worker count against one limiter.
   Layer.provide(RateLimiterValkey),
   Layer.provideMerge(AppLayer),

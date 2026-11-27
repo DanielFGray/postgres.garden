@@ -1,10 +1,12 @@
 // @entrypoint: Vite loads this browser module to start the workbench.
 // Patch VS Code's Delayer before any of it is constructed.
 import "./suppressCancellationErrors";
-import { BrowserHost } from "@effect/ui/html";
-import { Cause, Console, Effect, Fiber, Layer, Schema } from "effect";
+import { BrowserHost, HtmlHydrate } from "@effect/ui/html";
+import { Cause, Console, Effect, Fiber, Layer, Option, Schema } from "effect";
 import { TelemetryLive } from "./telemetry";
-import { readInitialData } from "./shared/dehydrate";
+import { ApiCaller } from "./httpapi-client";
+import { parseRoute } from "./shared/routes";
+import { WorkbenchHostBrowser } from "./shell/bootWorkbench";
 import { Shell } from "./shell/Shell";
 import "./style.css";
 
@@ -76,7 +78,51 @@ const program = Effect.gen(function* () {
   const root = document.getElementById("root");
   if (!root) return yield* Effect.die(new Error("Missing #root element"));
 
-  return yield* Layer.launch(BrowserHost.mount(Shell, { page: readInitialData() }, root));
+  const props = { route: parseRoute(window.location.href) };
+  const page = Option.match(yield* takeServerState, {
+    // A hot reload: the first boot took the server's state, and its nodes are gone.
+    onNone: () => BrowserHost.mount(Shell, props, root),
+    onSome: (state) => HtmlHydrate.hydrate(Shell, props, root, state),
+  });
+  return yield* Layer.launch(
+    page.pipe(Layer.provide(WorkbenchHostBrowser), Layer.provide(ApiCaller.layer)),
+  );
+});
+
+/**
+ * The state `HtmlServer.document` embedded for the shell. Effect UI decodes
+ * each entry with the components' own Schemas; this checks only its frame.
+ */
+const ServerState = Schema.fromJsonString(
+  Schema.StructWithRest(
+    Schema.Struct({
+      "~deferred": Schema.optional(Schema.Array(Schema.String)),
+      "~query": Schema.optional(Schema.Unknown),
+      "~reported": Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
+      "~static": Schema.optional(Schema.Boolean),
+      "~key": Schema.optional(Schema.String),
+    }),
+    [Schema.Record(Schema.String, Schema.Unknown)],
+  ),
+);
+
+/**
+ * Reads the server's state and removes its script, so it is adopted once: it
+ * describes the server's nodes, which the first boot replaces. A state that
+ * does not decode is logged, and the shell mounts fresh.
+ */
+const takeServerState = Effect.suspend(() => {
+  const script = document.getElementById("state");
+  if (script === null) return Effect.succeedNone;
+  script.remove();
+  return Schema.decodeUnknownEffect(ServerState)(script.textContent).pipe(
+    Effect.map(Option.some),
+    Effect.catchTag("SchemaError", (error) =>
+      Console.error("[Boot] The server's state did not decode:", error.message).pipe(
+        Effect.as(Option.none()),
+      ),
+    ),
+  );
 });
 
 const bootFiber = Effect.runFork(
