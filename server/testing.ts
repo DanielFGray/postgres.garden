@@ -6,11 +6,12 @@
  * `ApiRoutesLive` (runtime.ts) mounts these routes outside production only. A failed route
  * answers 500 with a fixed body, so internal error text never reaches a test.
  */
-import { Array as Arr, Context, Effect, Layer, Random, Schema as S } from "effect";
+import { Array as Arr, Context, Effect, Layer, Random, Schema as S, Stream } from "effect";
 import { HttpApi, HttpApiBuilder, HttpApiEndpoint, HttpApiGroup } from "effect/http-api";
 import { InternalError } from "@danielfgray/stompbox/http";
 import { type Selectable, sql } from "kysely";
 import { Redis } from "effect/persistence/Redis";
+import { scanKeys } from "./valkeyKeys.js";
 import { isProduction } from "./config.js";
 import type { AppPublicUsers as User } from "../generated/db.js";
 import { Sessions, sessionKeyOf } from "./services/sessions.js";
@@ -93,9 +94,10 @@ class Testing extends Context.Service<Testing>()("postgres-garden/testing", {
     });
 
     const deleteKeys = (pattern: string) =>
-      redis.send("KEYS", pattern).pipe(
-        Effect.flatMap(S.decodeUnknownEffect(S.Array(S.String))),
-        Effect.flatMap((keys) => (keys.length > 0 ? redis.send("DEL", ...keys) : Effect.void)),
+      scanKeys(pattern).pipe(
+        Stream.grouped(1000),
+        Stream.runForEach((keys) => redis.send("DEL", ...keys)),
+        Effect.provideService(Redis, redis),
       );
 
     const success = { success: true as const };

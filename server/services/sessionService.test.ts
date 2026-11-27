@@ -1,6 +1,6 @@
 import { NodeCrypto } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
-import { Effect, Layer, Schema as S } from "effect";
+import { Effect, Layer, Schema as S, Stream } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { Redis } from "effect/persistence/Redis";
 import { DatabaseLive, type DB, type Queries } from "../db.js";
@@ -12,6 +12,7 @@ import {
   withRoot,
 } from "../testSupport.js";
 import { TestValkeyLive } from "../test/valkey.js";
+import { scanKeys } from "../valkeyKeys.js";
 import { Sessions, sessionKeyOf } from "./sessions.js";
 
 const randomUuid = SecureRandom.SecureRandom.use((random) => random.uuidV4());
@@ -56,8 +57,9 @@ const dropHash = Effect.fnUntraced(function* (cookieId: string) {
  */
 const cachedSessionsFor = Effect.fnUntraced(function* (userId: string) {
   const sessionKey = yield* sessionKeyOf;
-  const keys = yield* Redis.use((redis) => redis.send("KEYS", sessionKey("*"))).pipe(
-    Effect.flatMap(S.decodeUnknownEffect(S.Array(S.String))),
+  const keys = yield* scanKeys(sessionKey("*")).pipe(
+    Stream.runCollect,
+    Effect.map((found) => new Set(found)),
     Effect.orDie,
   );
   const hashes = yield* Effect.forEach(keys, readKey);
