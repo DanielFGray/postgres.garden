@@ -7,7 +7,7 @@ import * as vscode from "vscode";
 import * as S from "effect/Schema";
 import { Effect, Layer, Match, Option } from "effect";
 import { ApiCaller } from "../httpapi-client";
-import { readInitialData } from "../shared/dehydrate";
+import { InitialPage } from "../shared/dehydrate";
 import type { SessionUser } from "../../shared/session";
 import {
   GITHUB_SIGNIN,
@@ -316,12 +316,12 @@ interface AccountMenuItem extends vscode.QuickPickItem {
   value: "profile" | "settings" | "signout";
 }
 
-export const AuthFeatureLive: Layer.Layer<never, never, ApiCaller | VSCode | Workbench> =
+export const AuthFeatureLive: Layer.Layer<never, never, ApiCaller | InitialPage | VSCode | Workbench> =
   Layer.effectDiscard(
     Effect.gen(function* () {
       const vscodeService = yield* VSCode;
       const { runFork, runPromise } = yield* Workbench;
-      const { user: initialUser } = readInitialData();
+      const { user: initialUser } = yield* InitialPage;
       const user = Option.fromNullishOr(initialUser);
       const vscodeApi = vscodeService.api;
       const extensionUri = vscodeService.extensionUri;

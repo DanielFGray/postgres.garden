@@ -160,6 +160,7 @@
         "@effect/platform-bun": "4.1.5",
         "@effect/platform-node": "4.1.5",
         "@effect/sql-pg": "4.1.5",
+        "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@290db1a",
         "@electric-sql/pglite": "0.6.0",
         "@electric-sql/pglite-pg_ivm": "0.1.0",
         "@electric-sql/pglite-pg_uuidv7": "0.1.0",
@@ -854,6 +855,8 @@
     "@effect/tsgo-win32-arm64": ["@effect/tsgo-win32-arm64@0.73.4", "", { "os": "win32", "cpu": "arm64" }, "sha512-Xm+ZiDb1RIZ6Qs1JiC6A/v/NDxwSfEscaMe6r6u7oZ2nixploTEzcFGBd0/6efjxBgoMMT4CDDVyknRQjstoeg=="],
 
     "@effect/tsgo-win32-x64": ["@effect/tsgo-win32-x64@0.73.4", "", { "os": "win32", "cpu": "x64" }, "sha512-pMBxITcRw6Ryb6wikntzd/GK8hVpltHZC23Z3vB+oprx8EVe5TAf3sM2GN8EYOF6y1JbX5rN8G7oJMsLUiPqvg=="],
+
+    "@effect/ui": ["@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@290db1a", { "peerDependencies": { "effect": "^4.1.4" } }, "sha512-fAPM27D/3M94mrhTivNWyZHqkFEe8CIOC2rwJRcXnq6wRvLRP2lh/+31byY4UdNEb1bnKA7HZsBFYwtmNWCbYw=="],
 
     "@effect/vitest": ["@effect/vitest@4.1.5", "", { "peerDependencies": { "effect": "^4.1.5", "vitest": ">=5.0.0 <6.0.0" } }, "sha512-18u1013wkJtSelk1ZYLc/5aUnluTQyDfi2hAemkJW1GQ9qXw4mtPSiSf0AXZPhesmGCvG1Dk2C4JYD2sz+R72w=="],
 

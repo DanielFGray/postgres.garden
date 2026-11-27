@@ -65,6 +65,11 @@ const initializeWorkbench = (workbenchElement: HTMLDivElement) =>
     );
   });
 
+/** The element the shell gave the workbench to render into. */
+export class WorkbenchContainer extends Context.Service<WorkbenchContainer, HTMLElement>()(
+  "postgres-garden/workbench/WorkbenchContainer",
+) {}
+
 export class Workbench extends Context.Service<Workbench>()("postgres-garden/workbench", {
   make: Effect.gen(function* () {
     yield* initializeCommon.pipe(
@@ -78,16 +83,7 @@ export class Workbench extends Context.Service<Workbench>()("postgres-garden/wor
       ),
     );
 
-    const container = document.getElementById("workbench-container");
-    if (!container) {
-      return yield* Effect.die(
-        new WorkbenchInitError({
-          step: "findContainer",
-          message: "#workbench-container not found",
-        }),
-      );
-    }
-
+    const container = yield* WorkbenchContainer;
     const workbenchElement = yield* getOrCreateWorkbenchElement(container);
     yield* initializeWorkbench(workbenchElement).pipe(
       Effect.withSpan("workbench.initializeMonaco"),

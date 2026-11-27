@@ -9,7 +9,7 @@ import { Context, DateTime, Effect, Layer, Option, pipe } from "effect";
 import * as S from "effect/Schema";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../httpapi-client";
-import { readInitialData } from "../shared/dehydrate";
+import { InitialPage } from "../shared/dehydrate";
 import { toError } from "../shared/errors.js";
 import { CommitDetail } from "../../shared/api/playgrounds.js";
 import { navigateTo } from "../shared/navigation";
@@ -70,6 +70,7 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
   {
     make: Effect.gen(function* () {
       const { call } = yield* ApiCaller;
+      const initialPage = yield* InitialPage;
       const { replace: replaceWorkspace } = yield* LoadedWorkspace;
       const { withProgress } = yield* VSCode;
 
@@ -278,7 +279,7 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
       const loadWorkspaceFromInitialData: Effect.Effect<void, Error> = replaceWorkspace(
         reportingEnd(
           Effect.gen(function* () {
-            const { route, commit } = readInitialData();
+            const { route, commit } = initialPage;
 
             if (route?.type === "shared") {
               // Already inside replaceWorkspace — reuse the content op, do not nest replace.
