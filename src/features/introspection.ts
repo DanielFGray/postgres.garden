@@ -509,7 +509,6 @@ class Entity extends vscode.TreeItem {
   public readonly id: string;
   public readonly label: string;
   public readonly kind: string;
-  public readonly description: string | undefined;
   declare iconPath: string;
   public readonly collapsibleState: vscode.TreeItemCollapsibleState;
   public parent?: Entity;
@@ -518,7 +517,7 @@ class Entity extends vscode.TreeItem {
     id: string;
     label: string;
     kind: string;
-    description?: string;
+    description?: string | undefined;
     icon: string;
     state: vscode.TreeItemCollapsibleState;
   }) {
@@ -526,7 +525,9 @@ class Entity extends vscode.TreeItem {
     this.id = props.id;
     this.label = props.label;
     this.kind = props.kind;
-    this.description = props.description;
+    // TreeItem's description is optional and takes no undefined: a missing
+    // one stays unset.
+    if (props.description !== undefined) this.description = props.description;
     // this.iconPath = props.icon;
     this.collapsibleState = props.state;
   }

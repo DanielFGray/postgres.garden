@@ -233,7 +233,6 @@ export const constructOptions: IWorkbenchConstructionOptions = {
     "window.title": "postgres.garden${separator}${dirty}${activeEditorShort}",
   },
   defaultLayout: {
-    editors: undefined,
     layout: {
       editors: {
         orientation: 0,

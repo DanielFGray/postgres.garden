@@ -1,13 +1,7 @@
 import * as S from "effect/Schema";
 import { SessionUser } from "../../shared/session.js";
 import { CommitDetail } from "../../shared/api/playgrounds.js";
-
-export const RouteInfoSchema = S.Struct({
-  type: S.Literals(["home", "shared", "playground", "commit", "verify", "reset", "settings"]),
-  playgroundHash: S.optional(S.String),
-  commitId: S.optional(S.String),
-  data: S.optional(S.String),
-});
+import { RouteInfoSchema } from "./routes.js";
 
 export const PageStateSchema = S.Struct({
   user: S.NullOr(SessionUser),

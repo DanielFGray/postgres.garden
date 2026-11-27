@@ -20,7 +20,7 @@ const config: esbuild.BuildOptions = {
   outfile: "./dist/server.js",
   entryPoints: ["./server/index.ts"],
   sourcemap: true,
-  define: isProductionBuild ? { "process.env.NODE_ENV": '"production"' } : undefined,
+  define: isProductionBuild ? { "process.env.NODE_ENV": '"production"' } : {},
 };
 
 /** Runs one esbuild call, naming the stage that failed. */

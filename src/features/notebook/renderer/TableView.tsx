@@ -83,7 +83,7 @@ const PG_TYPES: PgTypeMap = {
 
 interface CellProps {
   value: SqlValue;
-  typeId?: number;
+  typeId?: number | undefined;
 }
 
 function formatCellValue(value: SqlValue, typeId: number | undefined) {

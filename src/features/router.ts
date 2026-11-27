@@ -14,19 +14,15 @@ export const RouterFeatureLive = Layer.effectDiscard(
 
       switch (route.type) {
         case "playground":
-          return route.playgroundHash
-            ? workspace.loadWorkspace({ playgroundHash: route.playgroundHash, updateUrl: false })
-            : Effect.void;
+          return workspace.loadWorkspace({ playgroundHash: route.playgroundHash, updateUrl: false });
         case "commit":
-          return route.playgroundHash && route.commitId
-            ? workspace.loadWorkspace({
-                playgroundHash: route.playgroundHash,
-                commitId: route.commitId,
-                updateUrl: false,
-              })
-            : Effect.void;
+          return workspace.loadWorkspace({
+            playgroundHash: route.playgroundHash,
+            commitId: route.commitId,
+            updateUrl: false,
+          });
         case "shared":
-          return route.data ? workspace.loadWorkspaceFromSharedUrl(route.data) : Effect.void;
+          return workspace.loadWorkspaceFromSharedUrl(route.data);
         default:
           return Effect.void;
       }

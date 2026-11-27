@@ -13,6 +13,13 @@ const UserAuthenticationResponse = UserAuthentication.mapFields(
 
 const HasPasswordResponse = S.Struct({ has_password: S.Boolean });
 
+export const UpdateProfilePayload = S.Struct({
+  username: S.optional(S.String),
+  name: S.optional(S.NullOr(S.String)),
+  bio: S.optional(S.String),
+  avatar_url: S.optional(S.NullOr(S.String)),
+});
+
 export const UsersGroup = HttpApiGroup.make("users")
   .add(
     HttpApiEndpoint.get("me", "/me", {
@@ -28,12 +35,7 @@ export const UsersGroup = HttpApiGroup.make("users")
   )
   .add(
     HttpApiEndpoint.patch("patchMe", "/me", {
-      payload: S.Struct({
-        username: S.optional(S.String),
-        name: S.optional(S.NullOr(S.String)),
-        bio: S.optional(S.String),
-        avatar_url: S.optional(S.NullOr(S.String)),
-      }),
+      payload: UpdateProfilePayload,
       success: User,
       error: [Unauthorized, NotFound],
     }),

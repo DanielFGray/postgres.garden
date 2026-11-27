@@ -10,46 +10,13 @@ import type { AppPublicPlaygrounds } from "../../generated/db.js";
 import { Secrets } from "../secrets.js";
 import { parseSearchDSL } from "lib/searchDSL.js";
 import { Privacy } from "../../shared/schemas.js";
-import { CommitDetail } from "../../shared/api/playgrounds.js";
-
-export interface ListPlaygroundsQuery {
-  readonly offset?: number | null;
-  readonly limit?: number | null;
-  readonly sort?: "created_at" | "updated_at" | "stars" | null;
-}
-
-export interface CreatePlaygroundInput {
-  readonly name?: string | null;
-  readonly message: string;
-  readonly description?: string | null;
-  readonly privacy?: typeof Privacy.Type;
-  readonly files: ReadonlyArray<{
-    readonly path: string;
-    readonly content: string;
-  }>;
-  readonly activeFile?: string | null;
-}
-
-export interface UpdatePlaygroundInput {
-  readonly name?: string | null;
-  readonly description?: string | null;
-  readonly privacy?: typeof Privacy.Type | null;
-}
-
-export interface CommitPayload {
-  readonly message: string;
-  readonly files: ReadonlyArray<{
-    readonly path: string;
-    readonly content: string;
-  }>;
-  readonly activeFile?: string | null;
-}
-
-/** A save to an existing playground: its files, and the commit they were edited from. */
-export interface CommitToPlayground extends CommitPayload {
-  /** Refused unless this is still the head. Null when the editor had no commit on screen. */
-  readonly basis: string | null;
-}
+import {
+  CommitDetail,
+  type CommitPayload,
+  type CreatePlaygroundPayload,
+  type ListPlaygroundsQuery,
+  type UpdatePlaygroundPayload,
+} from "../../shared/api/playgrounds.js";
 
 /**
  * Lift a flat `username` column into the nested `user` object the API contract
@@ -155,7 +122,7 @@ const CommitData = S.fromJsonString(
  * The request schema already decoded these values, so encoding them cannot
  * fail on data; a failure is a defect.
  */
-const encodeCommitData = (body: CommitPayload) =>
+const encodeCommitData = (body: typeof CommitData.Type) =>
   S.encodeEffect(CommitData)({ files: body.files, activeFile: body.activeFile }).pipe(Effect.orDie);
 
 /**
@@ -221,7 +188,7 @@ export class Playgrounds extends Context.Service<Playgrounds>()("postgres-garden
 
     return {
       listForUser: Effect.fn("Playgrounds.listForUser")(
-        (username: string, query: ListPlaygroundsQuery) =>
+        (username: string, query: typeof ListPlaygroundsQuery.Type) =>
           requestDb.all(SummaryRow, (k) =>
             k
               .selectFrom("app_public.playgrounds as p")
@@ -254,7 +221,7 @@ export class Playgrounds extends Context.Service<Playgrounds>()("postgres-garden
           ),
       ),
 
-      list: Effect.fn("Playgrounds.list")((query: ListPlaygroundsQuery) =>
+      list: Effect.fn("Playgrounds.list")((query: typeof ListPlaygroundsQuery.Type) =>
         requestDb
           .all(SummaryWithOwnerRow, (k) =>
             k
@@ -354,7 +321,7 @@ export class Playgrounds extends Context.Service<Playgrounds>()("postgres-garden
        * claim it later, so the answer carries it once and the database stores
        * nothing the key can be read out of.
        */
-      create: Effect.fn("Playgrounds.create")(function* (body: CreatePlaygroundInput) {
+      create: Effect.fn("Playgrounds.create")(function* (body: typeof CreatePlaygroundPayload.Type) {
         const { user } = yield* CurrentSession;
         const editKey = user === null ? yield* secrets.generate : null;
         const editKeyHash = editKey === null ? null : yield* secrets.digest(editKey);
@@ -486,7 +453,7 @@ export class Playgrounds extends Context.Service<Playgrounds>()("postgres-garden
 
       update: Effect.fn("Playgrounds.update")(function* (
         hash: string,
-        input: UpdatePlaygroundInput,
+        input: typeof UpdatePlaygroundPayload.Type,
         editKey: string | null,
       ) {
         const editKeyHash = editKey === null ? null : yield* secrets.digest(editKey);
@@ -541,7 +508,7 @@ export class Playgrounds extends Context.Service<Playgrounds>()("postgres-garden
       createCommit: Effect.fn("Playgrounds.createCommit")(function* (
         userId: string | null,
         hash: string,
-        body: CommitToPlayground,
+        body: typeof CommitPayload.Type,
         editKey: string | null,
       ) {
         if (userId === null) {

@@ -39,7 +39,8 @@ export interface WorkspaceFile {
 
 export interface LoadWorkspaceOptions {
   playgroundHash: string;
-  commitId?: string;
+  /** The commit to open; the playground's head when absent. */
+  commitId?: string | undefined;
   updateUrl?: boolean; // Should we update the URL? (false for initial load)
 }
 
@@ -279,35 +280,30 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
           Effect.gen(function* () {
             const { route, commit } = readInitialData();
 
-            if (route?.type === "shared" && route.data) {
+            if (route?.type === "shared") {
               // Already inside replaceWorkspace — reuse the content op, do not nest replace.
               return yield* loadSharedWorkspaceContent(route.data);
             }
 
-            if (commit && route) {
+            // The server reads a commit only for a route that names a playground,
+            // and reads it by that playground's hash.
+            if (commit) {
               yield* Effect.log(
                 "[WorkspaceSwitcher] Loading from initial data:",
-                route.type,
-                route.playgroundHash,
-                route.commitId,
+                commit.playground_hash,
+                commit.id,
               );
-              return yield* restoreInitialCommit(
-                route.playgroundHash ?? commit.playground_hash,
-                commit,
-              );
+              return yield* restoreInitialCommit(commit.playground_hash, commit);
             }
 
             // The page names a playground that the server rendered without a
             // commit: the playground is missing, hidden from this visitor, or
             // empty, or the server could not read it. The workbench asks for it
             // itself, which tells these apart.
-            if (
-              (route?.type === "playground" || route?.type === "commit") &&
-              route.playgroundHash
-            ) {
+            if (route?.type === "playground" || route?.type === "commit") {
               return yield* loadPlaygroundContent({
                 playgroundHash: route.playgroundHash,
-                commitId: route.commitId,
+                commitId: route.type === "commit" ? route.commitId : undefined,
               });
             }
 

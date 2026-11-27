@@ -4,13 +4,7 @@ import { PgRootDB, queriesOn, type DB } from "../db.js";
 import { requestDb } from "../requestDatabase.js";
 import type { AppPublicUserEmails as UserEmail } from "../../generated/db.js";
 import { UserEmailRow, UserRow } from "../rows.js";
-
-export interface UpdateProfileInput {
-  readonly username?: string;
-  readonly name?: string | null;
-  readonly bio?: string;
-  readonly avatar_url?: string | null;
-}
+import type { UpdateProfilePayload } from "../../shared/api/users.js";
 
 /**
  * The columns of `app_public.user_authentications` that leave the server: the
@@ -65,7 +59,7 @@ export class Users extends Context.Service<Users>()("postgres-garden/users", {
           .pipe(Effect.map(Option.getOrNull)),
       ),
 
-      updateProfile: Effect.fn("Users.updateProfile")((input: UpdateProfileInput) =>
+      updateProfile: Effect.fn("Users.updateProfile")((input: typeof UpdateProfilePayload.Type) =>
         requestDb
           .all(UserRow, (k) =>
             k

@@ -1,3 +1,4 @@
+import { Struct } from "effect";
 import * as S from "effect/Schema";
 import { FeedbackCategory } from "../../../shared/api/feedback.js";
 
@@ -35,9 +36,5 @@ export class SubmitRefused extends S.Class<SubmitRefused, { readonly brand: uniq
 export const FeedbackHostMessage = S.Union([SubmitAccepted, SubmitRefused]);
 
 /** The form values between the panel and the caller the feature supplies. */
-export type FeedbackForm = {
-  readonly message: string;
-  readonly category: FeedbackCategory;
-  readonly contact?: string;
-  readonly honeypot?: string;
-};
+export const FeedbackForm = S.Struct(FeedbackSubmit.fields).mapFields(Struct.omit(["type"]));
+export type FeedbackForm = typeof FeedbackForm.Type;

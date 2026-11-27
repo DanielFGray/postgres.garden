@@ -7,7 +7,7 @@
  * until the model answers without tool calls or the iteration budget ends.
  */
 
-import { Context, Effect, Layer, Option, Stream } from "effect";
+import { Context, Effect, Layer, Option, Stream, Struct } from "effect";
 import * as S from "effect/Schema";
 import type * as vscode from "vscode";
 import { LoadedWorkspace } from "../loadedWorkspace";
@@ -166,7 +166,8 @@ const requestModel = (
               return { ...acc, content: [...acc.content, part] };
             }
             if (part instanceof vscodeApi.LanguageModelThinkingPart) {
-              response.thinkingProgress({ text: part.value, id: part.id, metadata: part.metadata });
+              // A thinking delta is the part with its value named text.
+              response.thinkingProgress(Struct.renameKeys(part, { value: "text" }));
               // Assistant messages in this VS Code API accept no reasoning parts, so
               // reasoning is shown to the user but not replayed to the model.
               return acc;

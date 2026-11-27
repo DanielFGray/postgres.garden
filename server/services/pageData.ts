@@ -79,10 +79,10 @@ export class PageData extends Context.Service<PageData>()("postgres-garden/pageD
      */
     const routeCommit = (route: RouteInfo | null) => {
       if (!route) return Effect.succeed(null);
-      if (route.type === "commit" && route.commitId && route.playgroundHash) {
+      if (route.type === "commit") {
         return visitorRead(commit(route.playgroundHash, route.commitId));
       }
-      if (route.type === "playground" && route.playgroundHash) {
+      if (route.type === "playground") {
         return visitorRead(headCommit(route.playgroundHash));
       }
       return Effect.succeed(null);

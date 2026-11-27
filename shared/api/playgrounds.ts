@@ -135,7 +135,7 @@ const ToggleStarResponse = S.Struct({ starred: S.Boolean });
 
 const DeletePlaygroundResponse = S.Struct({ hash: S.String });
 
-const queryPagination = S.Struct({
+export const ListPlaygroundsQuery = S.Struct({
   offset: S.optional(S.FiniteFromString),
   limit: S.optional(S.FiniteFromString),
   sort: S.optional(
@@ -143,30 +143,49 @@ const queryPagination = S.Struct({
   ),
 });
 
+export const CreatePlaygroundPayload = S.Struct({
+  name: S.optional(S.NullOr(S.String)),
+  message: S.String,
+  description: S.optional(S.NullOr(S.String)),
+  privacy: S.optional(Privacy),
+  files: S.Array(PlaygroundFile),
+  activeFile: S.optional(S.NullOr(S.String)),
+});
+
+/** A metadata change: a key left out keeps its value, and a null clears it. */
+export const UpdatePlaygroundPayload = S.Struct({
+  name: S.optional(S.NullOr(S.String)),
+  description: S.optional(S.NullOr(S.String)),
+  privacy: S.optional(Privacy),
+});
+
+/** A save to an existing playground: its files, and the commit they were edited from. */
+export const CommitPayload = S.Struct({
+  message: S.String,
+  files: S.Array(PlaygroundFile),
+  activeFile: S.optional(S.NullOr(S.String)),
+  // The commit the files were edited from. The save is refused with a
+  // StaleBasis unless it is still the head: someone saved in between.
+  basis: S.NullOr(S.String),
+});
+
 export const PlaygroundsGroup = HttpApiGroup.make("apiPlaygrounds")
   .add(
     HttpApiEndpoint.get("userPlaygrounds", "/user/:username", {
       params: { username: S.String },
-      query: queryPagination,
+      query: ListPlaygroundsQuery,
       success: S.Array(PlaygroundListItem),
     }),
   )
   .add(
     HttpApiEndpoint.get("playgrounds", "/playgrounds", {
-      query: queryPagination,
+      query: ListPlaygroundsQuery,
       success: S.Array(PlaygroundListItemWithUser),
     }),
   )
   .add(
     HttpApiEndpoint.post("createPlayground", "/playgrounds", {
-      payload: S.Struct({
-        name: S.optional(S.NullOr(S.String)),
-        message: S.String,
-        description: S.optional(S.NullOr(S.String)),
-        privacy: S.optional(Privacy),
-        files: S.Array(PlaygroundFile),
-        activeFile: S.optional(S.NullOr(S.String)),
-      }),
+      payload: CreatePlaygroundPayload,
       success: CreatePlaygroundResult,
       // A caller with no account may start a playground: the answer carries the
       // key that holds it, so there is nothing to be unauthorised for.
@@ -190,11 +209,7 @@ export const PlaygroundsGroup = HttpApiGroup.make("apiPlaygrounds")
   .add(
     HttpApiEndpoint.put("updatePlayground", "/playgrounds/:hash", {
       params: { hash: S.String },
-      payload: S.Struct({
-        name: S.optional(S.NullOr(S.String)),
-        description: S.optional(S.NullOr(S.String)),
-        privacy: S.optional(Privacy),
-      }),
+      payload: UpdatePlaygroundPayload,
       success: PlaygroundRow,
       // An account is one way to hold a playground and the key is the other,
       // so this takes no session of its own: a caller with neither matches no
@@ -205,14 +220,7 @@ export const PlaygroundsGroup = HttpApiGroup.make("apiPlaygrounds")
   .add(
     HttpApiEndpoint.post("createCommit", "/playgrounds/:hash/commits", {
       params: { hash: S.String },
-      payload: S.Struct({
-        message: S.String,
-        files: S.Array(PlaygroundFile),
-        activeFile: S.optional(S.NullOr(S.String)),
-        // The commit the files were edited from. The save is refused with a
-        // StaleBasis unless it is still the head: someone saved in between.
-        basis: S.NullOr(S.String),
-      }),
+      payload: CommitPayload,
       success: CreateCommitResult,
       error: [NotFound, StaleBasis],
     }),

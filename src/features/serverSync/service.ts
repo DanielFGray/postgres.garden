@@ -338,7 +338,7 @@ export class ServerSync extends Context.Service<ServerSync>()(
               ),
             ),
         });
-        scm.statusBarCommands = Option.getOrUndefined(
+        scm.statusBarCommands = Option.getOrElse(
           Option.map(commits, (list) => [
             {
               command: SERVER_SYNC_CHECKOUT_VERSION,
@@ -346,6 +346,7 @@ export class ServerSync extends Context.Service<ServerSync>()(
               tooltip: "Click to checkout another version",
             },
           ]),
+          () => [],
         );
       });
 

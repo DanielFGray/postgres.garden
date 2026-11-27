@@ -5,10 +5,7 @@ import * as S from "effect/Schema";
 import { InitState, AccountWebviewMessage } from "./types";
 import { buildWebviewHtml, handleRelayRequest } from "../webview/hostBridge";
 
-type AccountSettingsInitState = {
-  readonly section?: string;
-  readonly deleteToken?: string;
-};
+type AccountSettingsInitState = Omit<typeof InitState.Encoded, "type">;
 
 export class AccountSettingsPanelProvider {
   public static readonly viewType = "accountSettings.editor";
@@ -16,7 +13,7 @@ export class AccountSettingsPanelProvider {
 
   private readonly _panel: vscode.WebviewPanel;
   private readonly _extensionUri: vscode.Uri;
-  private _initState?: AccountSettingsInitState;
+  private _initState: AccountSettingsInitState | undefined;
   private _disposables: vscode.Disposable[] = [];
 
   public static createOrShow(extensionUri: vscode.Uri, initState?: AccountSettingsInitState) {
@@ -104,7 +101,7 @@ export class AccountSettingsPanelProvider {
   private _postInitState(state?: AccountSettingsInitState): Effect.Effect<void> {
     return Effect.gen({ self: this }, function* () {
       if (!state) return;
-      const message = yield* S.decodeUnknownEffect(InitState)({
+      const message = yield* S.decodeEffect(InitState)({
         type: "init-state",
         ...state,
       });

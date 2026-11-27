@@ -163,8 +163,7 @@ self.addEventListener("message", (e: MessageEvent) => {
 
 void worker({
   init(options) {
-    return PGlite.create({
-      dataDir: options.dataDir,
+    return PGlite.create(options.dataDir, {
       extensions: {
         vector,
         pg_ivm,

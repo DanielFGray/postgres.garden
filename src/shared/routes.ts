@@ -1,20 +1,19 @@
+import { Option } from "effect";
+import * as S from "effect/Schema";
 import { URLPattern } from "urlpattern-polyfill";
 
-export type RouteType =
-  | "home"
-  | "shared"
-  | "playground"
-  | "commit"
-  | "verify"
-  | "reset"
-  | "settings";
+/** A page route: each type carries exactly the path segments its URL names. */
+export const RouteInfoSchema = S.Union([
+  S.Struct({ type: S.Literal("home") }),
+  S.Struct({ type: S.Literal("shared"), data: S.String }),
+  S.Struct({ type: S.Literal("playground"), playgroundHash: S.String }),
+  S.Struct({ type: S.Literal("commit"), playgroundHash: S.String, commitId: S.String }),
+  S.Struct({ type: S.Literal("verify") }),
+  S.Struct({ type: S.Literal("reset") }),
+  S.Struct({ type: S.Literal("settings") }),
+]);
 
-export interface RouteInfo {
-  readonly type: RouteType;
-  readonly playgroundHash?: string;
-  readonly commitId?: string;
-  readonly data?: string;
-}
+export type RouteInfo = typeof RouteInfoSchema.Type;
 
 const patterns = {
   home: new URLPattern({ pathname: "/" }),
@@ -28,24 +27,29 @@ const patterns = {
   settings: new URLPattern({ pathname: "/settings" }),
 } as const;
 
+// URLPattern types every named group as possibly undefined, so a match goes
+// through the schema: a group it left empty makes the URL no route at all.
+const toRoute = (candidate: Record<string, string | undefined>): RouteInfo | null =>
+  Option.getOrNull(S.decodeUnknownOption(RouteInfoSchema)(candidate));
+
 export const parseRoute = (url: string | URL): RouteInfo | null => {
   const value = typeof url === "string" ? new URL(url, "http://localhost") : url;
 
   const commit = patterns.commit.exec(value);
   if (commit) {
-    return {
+    return toRoute({
       type: "commit",
       playgroundHash: commit.pathname.groups.playgroundId,
       commitId: commit.pathname.groups.commitId,
-    };
+    });
   }
 
   const shared = patterns.shared.exec(value);
-  if (shared) return { type: "shared", data: shared.pathname.groups.data };
+  if (shared) return toRoute({ type: "shared", data: shared.pathname.groups.data });
 
   const playground = patterns.playground.exec(value);
   if (playground) {
-    return { type: "playground", playgroundHash: playground.pathname.groups.playgroundId };
+    return toRoute({ type: "playground", playgroundHash: playground.pathname.groups.playgroundId });
   }
 
   if (patterns.verify.test(value)) return { type: "verify" };
@@ -60,11 +64,11 @@ export const buildPath = (route: RouteInfo): string => {
     case "home":
       return "/";
     case "shared":
-      return `/s/${encodeURIComponent(route.data ?? "")}`;
+      return `/s/${encodeURIComponent(route.data)}`;
     case "playground":
-      return `/playgrounds/${encodeURIComponent(route.playgroundHash ?? "")}`;
+      return `/playgrounds/${encodeURIComponent(route.playgroundHash)}`;
     case "commit":
-      return `/playgrounds/${encodeURIComponent(route.playgroundHash ?? "")}/commits/${encodeURIComponent(route.commitId ?? "")}`;
+      return `/playgrounds/${encodeURIComponent(route.playgroundHash)}/commits/${encodeURIComponent(route.commitId)}`;
     case "verify":
       return "/verify";
     case "reset":
@@ -74,5 +78,8 @@ export const buildPath = (route: RouteInfo): string => {
   }
 };
 
-export const getCurrentPlaygroundId = (): string | null =>
-  parseRoute(window.location.href)?.playgroundHash ?? null;
+/** The playground the current URL names, or null on a page that names none. */
+export const getCurrentPlaygroundId = (): string | null => {
+  const route = parseRoute(window.location.href);
+  return route?.type === "playground" || route?.type === "commit" ? route.playgroundHash : null;
+};

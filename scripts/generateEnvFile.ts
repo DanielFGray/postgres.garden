@@ -102,7 +102,9 @@ const resolveField = (
 
   // Interactive prompt for user-facing fields
   if (interactive && def.prompt) {
-    const defaultValue = defaults[key] ?? def.derive?.(resolved);
+    // The prompt spreads its options over a default of "", so an explicit
+    // undefined would replace that and break the prompt.
+    const defaultValue = defaults[key] ?? def.derive?.(resolved) ?? "";
     return Prompt.String({
       message: def.prompt.message,
       default: defaultValue,
