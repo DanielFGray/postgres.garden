@@ -151,6 +151,101 @@ Two things the code must do by hand:
 - `d3.zoom` zooms in on a double click. The diagram uses a double click to
   center a node, so the Mount removes d3's `dblclick.zoom` listener.
 
+## The auth panel
+
+The auth panel is the first webview port, on this branch. Its five Solid
+surfaces (the panel and four forms, plus a status view) became Effect UI
+components under `src/features/auth-panel/webview/`.
+
+### How it is shaped
+
+- The parent `AuthPanel` owns which view is open and the GitHub error in its
+  Model. Each form is a child component; switching views unmounts the child,
+  so its form state resets the way the Solid version's did. Children answer
+  through `events`; the parent runs the host-post Commands.
+- The host's messages arrive through a Subscription whose stream is
+  `BrowserStream.fromEventListenerWindow("message")`. Effect UI owns the
+  listener for the subscription's life, and the per-request reply listeners of
+  the relay transport remove themselves when a reply lands, a call times out,
+  or its fiber is interrupted. There is no listener left to a layer's lifetime.
+- The deep-link token is parent state from the host's `init-view` message,
+  passed down as a prop. The Solid version's module-level `setResetToken` and
+  `triggerVerification` flags are gone; a child always mounts with its token.
+- The five forms are controlled: drafts live in the Model and each field has
+  an `input` handler. This is what the test story wants (below), and it let
+  the submit payload read the fields as before.
+- `notifyAuthComplete` after a `github-complete` is preserved: the panel
+  echoes the username back to the host, which is what the provider acts on.
+
+### What the port found
+
+- **A union Model is a bad fit for several forms in one component.** A union
+  Model has no `$.evolve`, and a handler that runs a Command must wrap the
+  match in `$.set`. One component per form keeps every Model a struct.
+- **`Scene` tests cannot see child DOM.** A parent's scene renders each child
+  as a `_tag: "Child"` placeholder, so parent scenes assert on the parent's
+  own attributes (`data-pw-view`) and drive children with `childEmit`. The
+  child's own DOM is a Play concern: `HtmlPlay` runs a real host where
+  children mount fully, and it runs subscriptions too.
+- **`HtmlPlay` needs a DOM.** `TestHost` is structural, but the component's
+  subscriptions run in a Play, and ours reads the window. The Play test file
+  opts into `happy-dom` with a per-file environment; no other test needs it.
+  `HtmlScene` needs no DOM at all.
+- **Scenes do not run subscriptions.** The host-message handling
+  (`init-view`, GitHub results) is Story-tested by sending the same messages
+  `update` receives from the subscription. The deep-link flow through a real
+  window event is a Play test instead.
+- **Labels need association.** The Solid markup had bare `<label>`s;
+  `HtmlLocator.label` requires `for`/`id` (or `aria-label`). The port adds
+  proper label association, which the role-based locators need.
+- **`data-pw` hooks carry over unchanged** through `.attr("data-pw", ...)`,
+  and `Locator.attr` finds them; all 63 selectors in the Playwright suite
+  work as they were.
+- **Command success is per-consumer.** A Command's `success` must be the
+  consuming component's message type, so each API call Command lives beside
+  its form and maps the typed failure into a `Failed` message. Commands whose
+  result no component consumes (the posts to the host) are silent and issued
+  through `Command.asNoop`.
+- **`h.isRunning(command)` replaces the `submitting` flag.** The button's
+  disabled state and busy label read the instance's own run; no Model field
+  holds it.
+
+### Bundle size
+
+The auth panel's bundle, minified with esbuild and gzipped, on this branch:
+
+|             | minified | gzip   |
+| ----------- | -------- | ------ |
+| Solid       | 12.7 kB  | 3.3 kB |
+| Effect UI   | 136 kB   | 47 kB  |
+
+The Effect UI runtime costs about 14× gzipped for a small panel. A webview
+loads it once per panel.
+
+### Could Scene tests replace any Playwright auth test?
+
+The five form scenes cover what the Playwright auth tests assert inside the
+panel: the view a form opens on, the error text per failure, the busy state,
+and each Command's arguments. What a Scene cannot reach is the wiring: that a
+click in the browser sends the event, that the relay carries the session
+cookie through the host, and the status item outside the panel. The one Play
+test with a fake channel reaches the relay end to end and could replace the
+Playwright register/login/reset tests if a browser were never involved, but
+it cannot assert VS Code's frame (the panel in an iframe, the status bar). So:
+the form-level Playwright tests could shrink to one smoke test that opens the
+panel and signs in; the rest of the auth coverage moves into Scene and Play
+tests that run in seconds.
+
+### Open
+
+- `@effect/ui` is not on npm. The migration waits for it.
+- Webviews have no OpenTelemetry exporter, so the Commands' spans
+  (`Effect.withSpan` in `ApiCaller.call`, carried on the relayed request as
+  `traceparent`) go nowhere yet. Wiring a webview telemetry bootstrap is its
+  own task after adoption.
+- `MAIL_PROVIDER=capture` must be set on the dev server for the mail-dependent
+  e2e tests; without it five of them fail while hunting for captured mail.
+
 ## Open
 
 - `@effect/ui` is not on npm. The migration waits for it.

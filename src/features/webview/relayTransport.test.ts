@@ -113,7 +113,11 @@ const connect = Effect.fnUntraced(function* (respond: (seen: Seen) => Response) 
   yield* Effect.forkChild(Effect.forever(Effect.flatMap(Queue.take(inbox), runHost)));
   const channel: RelayChannel<RelayRequestEncoded> = {
     post: (message) => void Queue.offerUnsafe(inbox, structuredClone(message)),
-    subscribe: (handler) => subscribers.push(handler),
+    subscribe: (handler) => {
+      subscribers.push(handler);
+      // Never removed in this test: the fake host outlives every call.
+      return () => void (subscribers.length = 0);
+    },
   };
 
   // This test sends the host no messages of its own, only relayed requests.
