@@ -1,9 +1,10 @@
-// The commands that cross the extension-host boundary itself, plus the service
-// they post through. The auth API calls live beside the views that issue them.
+// The commands that cross the extension-host boundary itself. The auth API
+// calls live beside the views that issue them.
 import { Command, UiSchema } from "@effect/ui";
 import { Context, Effect, Layer, Schema as S } from "effect";
-import { AuthComplete, AuthWebviewMessage, GitHubSignIn, Initialized } from "../types";
 import type { RelayChannel } from "../../webview/relayTransport";
+import { AuthComplete, AuthWebviewMessage, GitHubSignIn, Initialized } from "../types";
+import { postOverChannel } from "../../webview/bridge";
 
 /** What a webview needs from the extension host: a typed `postMessage`. */
 export class HostBridge extends Context.Service<
@@ -13,15 +14,10 @@ export class HostBridge extends Context.Service<
   }
 >()("postgres-garden/commands/HostBridge") {}
 
-/** Builds the bridge over one relay channel, encoding every message first. */
+/** Builds the bridge over one relay channel. */
 export const HostBridgeLive = (channel: RelayChannel<unknown>): Layer.Layer<HostBridge> =>
   Layer.succeed(HostBridge, {
-    postMessage: (message) =>
-      S.encodeEffect(AuthWebviewMessage)(message).pipe(
-        Effect.orDie,
-        Effect.tap((encoded) => Effect.sync(() => channel.post(encoded))),
-        Effect.asVoid,
-      ),
+    postMessage: postOverChannel({ messages: AuthWebviewMessage, channel }),
   });
 
 /** What the host-post commands report, so a test can resolve them. */

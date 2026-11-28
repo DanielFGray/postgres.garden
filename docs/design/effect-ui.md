@@ -246,6 +246,42 @@ tests that run in seconds.
 - `MAIL_PROVIDER=capture` must be set on the dev server for the mail-dependent
   e2e tests; without it five of them fail while hunting for captured mail.
 
+### The account settings
+
+The second webview port, on this branch. Its parent and five sections
+(profile, emails, security, linked accounts, danger zone) are Effect UI
+components; the shared parts of the auth port carried over (`postOverChannel`
+moved to `src/features/webview/bridge.ts`, and each webview now declares its
+own bridge service typed by its own message union — two `commands.ts` files
+would otherwise collide on the deterministic key).
+
+What the port added to the auth panel's findings:
+
+- **Queries replace the Solid resource.** Each section declares its read
+  (`LoadProfile`, `LoadEmails`, `LoadPasswordStatus`, `LoadAccounts`) in the
+  component's `queries`, and the view matches the `AsyncResult`: loading copy,
+  the failure with a Retry, the section. A Retry issues a silent Command whose
+  `invalidates` names the query — there is no view-level refetch.
+- **A successful read seeds the form's drafts through the query's `onChange`.**
+  A failed read keeps what the visitor typed (`DraftsKept`), so a refetch
+  after a failed save does not wipe the fields.
+- **A mutation Command declares `invalidates: () => [Query]`**, which replaces
+  the Solid `refresh(emails)` calls; the refetch re-seeds the drafts.
+- **Per-row busy state groups on the row's id**: a Command declares
+  `group: ["emailId"]` and the view asks `h.isRunning(MakePrimary, { emailId })`,
+  so one row's run disables only that row.
+- **Scenes settle queries with `.loaded` / `.loadFailed`**, which also drives
+  the query's `onChange` — that is how the section scenes test the seeded
+  forms without a runtime.
+- **`TestHost.settle` drains the runtime in a Play test.** After a window
+  event or a relay round-trip, a settle flushes the subscription's decode, the
+  child's mount, the query fetch and the re-render; yields do not.
+- **Effect v4 `Schema` rejects excess keys on unknown decode.** A test fake
+  decoding a relayed request body must name every field or decode through
+  `Schema.fromJsonString(S.Unknown)` first.
+
+The e2e suite passes unchanged; the account's `data-pw` hooks carried over.
+
 ## Open
 
 - `@effect/ui` is not on npm. The migration waits for it.

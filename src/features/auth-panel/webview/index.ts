@@ -3,7 +3,8 @@
 import { BrowserHost } from "@effect/ui/html";
 import { Cause, Console, Effect, Fiber, Layer } from "effect";
 import { vsCodeChannel, webviewApiCaller } from "../../webview/relayTransport";
-import { HostBridgeLive, InitializedCmd, GitHubSignInCmd, AuthCompleteCmd } from "./commands";
+import { InitializedCmd, GitHubSignInCmd, AuthCompleteCmd } from "./commands";
+import { HostBridgeLive } from "./commands";
 import { AuthPanel } from "./AuthPanel";
 import { LoginViewLayer } from "./views/LoginView";
 import { RegisterViewLayer } from "./views/RegisterView";
