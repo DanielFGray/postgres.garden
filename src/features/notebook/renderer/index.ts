@@ -1,4 +1,8 @@
-import { render } from "@solidjs/web";
+// @entrypoint: the notebook result renderer, activated by VS Code's notebook
+// API. Each output mounts an Effect UI component into its shadow root, and its
+// boot fiber owns the mount's Scope, so a discarded output tears down cleanly.
+import { BrowserHost } from "@effect/ui/html";
+import { Cause, Console, Effect, Fiber, Layer } from "effect";
 import type { ActivationFunction } from "vscode-notebook-renderer";
 import errorOverlay from "vscode-notebook-error-overlay";
 import { SQLResultRenderer } from "./SQLResultRenderer";
@@ -6,15 +10,15 @@ import type { SQLResult } from "./types";
 import cssText from "virtual:renderer-css";
 import "./styles.css";
 
-// Solid's `render` appends and hands back a disposer rather than replacing the
-// subtree, so each output's root must be torn down before it is re-rendered and
-// when VS Code discards it — otherwise its reactive graph and the document-level
-// listeners its children attach outlive the output.
-const disposers = new Map<string, () => void>();
+const boots = new Map<string, Fiber.Fiber<void, never>>();
 
 const disposeOutput = (id: string) => {
-  disposers.get(id)?.();
-  disposers.delete(id);
+  const fiber = boots.get(id);
+  if (fiber === undefined) return;
+  boots.delete(id);
+  // The interrupt closes the mount's Scope: listeners, the pev2 Vue app and
+  // every registration the component built go with it.
+  void Effect.runPromise(Fiber.interrupt(fiber));
 };
 
 export const activate: ActivationFunction = () => ({
@@ -38,17 +42,24 @@ export const activate: ActivationFunction = () => ({
     errorOverlay.wrap(root, () => {
       disposeOutput(outputItem.id);
       const data = outputItem.json() as SQLResult;
-      disposers.set(
-        outputItem.id,
-        render(() => <SQLResultRenderer data={data} mime={outputItem.mime} />, root),
+      const fiber = Effect.runFork(
+        Layer.launch(
+          BrowserHost.mount(SQLResultRenderer, { data, mime: outputItem.mime }, root),
+        ).pipe(
+          Effect.scoped,
+          Effect.tapCause((cause) =>
+            Console.error("[notebook-renderer] Fatal:", Cause.pretty(cause)),
+          ),
+        ),
       );
+      boots.set(outputItem.id, fiber);
     });
   },
 
   disposeOutputItem(id) {
     if (id === undefined) {
-      for (const dispose of disposers.values()) dispose();
-      disposers.clear();
+      for (const fiber of boots.values()) void Effect.runPromise(Fiber.interrupt(fiber));
+      boots.clear();
     } else {
       disposeOutput(id);
     }

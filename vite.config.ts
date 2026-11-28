@@ -1,7 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import wasm from "vite-plugin-wasm";
-import solid from "@solidjs/vite-plugin";
 import * as fs from "fs";
 import path from "path";
 
@@ -28,7 +27,6 @@ export default defineConfig({
     format: "es",
   },
   plugins: [
-    solid(),
     wasm(),
     {
       // The embedded workbench has global VS Code registrations, so a normal

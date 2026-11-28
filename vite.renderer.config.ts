@@ -1,7 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import { resolve } from "path";
 import vue from "@vitejs/plugin-vue";
-import solid from "@solidjs/vite-plugin";
 
 /**
  * Vite plugin that captures extracted CSS and inlines it as a string export
@@ -50,14 +49,14 @@ function inlineCssPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [vue(), solid(), inlineCssPlugin()],
+  plugins: [vue(), inlineCssPlugin()],
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
     __APP_VERSION__: JSON.stringify("vendored"),
   },
   build: {
     lib: {
-      entry: resolve(__dirname, "src/features/notebook/renderer/index.tsx"),
+      entry: resolve(__dirname, "src/features/notebook/renderer/index.ts"),
       formats: ["es"],
       fileName: "sql-renderer",
     },

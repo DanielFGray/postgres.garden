@@ -282,6 +282,35 @@ What the port added to the auth panel's findings:
 
 The e2e suite passes unchanged; the account's `data-pw` hooks carried over.
 
+### Solid is gone
+
+The 2026-11-28 adoption decision removed Solid from the app. Every webview
+(panels, views, the notebook result renderer) is an Effect UI component, the
+loader boots an Effect UI shell, and the Solid runtime is out of
+`package.json` and every Vite config. The erd view never had a framework;
+pev2 stays Vue inside its Effect UI host.
+
+What the last four ports added:
+
+- **A query's own `debounce` replaces hand-rolled fibers.** The playground
+  list's search commits as the visitor types: `args` reads the live input and
+  `debounce: "300 millis"` owns the timing. The Solid version kept a debounce
+  fiber and a committed-query signal by hand.
+- **A Mount owns imperative libraries** (the d3 spike's pattern). The
+  notebook's pev2 Vue app and the table's column-resize drag each live in a
+  Mount: acquire-release for the element's life, Scope release unmounts the
+  app and drops the listeners. A Mount's inline-style writes survive
+  re-renders, which is what lets the resize drag write widths without the
+  Model owning them.
+- **`Component.lazy` keeps code-splitting.** pev2 loads when a plan first
+  renders, as the Solid `lazy` did.
+- **Each output of the notebook renderer mounts into its own Scope.** The
+  activation function keeps one boot fiber per output id and interrupts it on
+  `disposeOutputItem`, so a discarded output tears down its component, its
+  subscriptions and its Vue app.
+- **`<select>` renders its `<option>` children** — options placed as siblings
+  render nothing, which the feedback e2e caught.
+
 ## Open
 
 - `@effect/ui` is not on npm. The migration waits for it.
