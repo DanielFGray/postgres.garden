@@ -311,6 +311,26 @@ What the last four ports added:
 - **`<select>` renders its `<option>` children** — options placed as siblings
   render nothing, which the feedback e2e caught.
 
+### pev2 is at upstream-master parity
+
+The vendored pev2 (dalibo/pev2 fork, pointer `b293d4d`) is now semantically at
+upstream master 1.25.0 for both halves of the split. The parser
+(`pev2/parse/`) parses the Planning block (buffers, memory, I/O), the
+Serialization block, hash buckets/batches (Hash-node and standalone HashAgg
+shapes), Memoize cache info, grouping sets, disabled nodes, and the parser
+defaults (never-executed time=0, Async Capable, Alias, Parallel Aware). The
+renderer (`pev2/components/`) gained the upstream UI: BuffersDetail,
+BucketsDetail, SortDetail, DisabledBadge, Approximative, IoTable over
+PlanningIoTimingsRow, the planning-details dropdown and Serialization section
+in PlanStats, the unaccounted-time warning, upstream node naming (strategy /
+Async / Partial Mode / Nested-Loop join type), and the replaced-plan
+zoom-fit fix. `_.template` is gone (it compiled via `new Function` and threw
+under the webview CSP), `list()` escapes its items, and the estimate arrows
+are unicode because font-awesome never loads in the webview. Porting rule:
+port upstream fixes onto the fork; the fork is not a pristine checkout (tippy
+`appendTo: "parent"` keeps tooltips inside the shadow root, plan version reads
+`1.20.1-pev2-pg`).
+
 ## Open
 
 - `@effect/ui` is not on npm. The migration waits for it.
