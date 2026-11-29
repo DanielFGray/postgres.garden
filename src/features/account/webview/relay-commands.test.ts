@@ -45,7 +45,7 @@ const fakeApi = () => {
   const handlers: Array<Parameters<RelayChannel<unknown>["subscribe"]>[0]> = [];
   const posts: Array<unknown> = [];
   let nextReplyId = 0;
-  const bodyFor = (method: string, path: string, request: string | null) => {
+  const bodyFor = (method: string, path: string, request: string | null | undefined) => {
     if (path === "/api/me" && method === "PATCH") {
       const patch = S.decodeUnknownOption(S.fromJsonString(S.Unknown))(request ?? "{}");
       const fields = Option.map(patch, (parsed) => S.decodeUnknownOption(PatchBody)(parsed));

@@ -56,6 +56,10 @@ interface IHelpMessage {
 }
 
 export const HELP_MESSAGES: IHelpMessage = {
+  "UNACCOUNTED TIME": `A significant part of the execution time was spent outside of the plan nodes.
+    For example, waiting for locks or executor startup.`,
+  "MULTIPLE HASH BATCHES":
+    "Several batches were required to process the hash buckets with the available memory. Spilling data to temporary disk, yet generating some operation on disk (I/O).<br/> <b>Hint</b>: consider increasing <code>work_mem</code> or decreasing <code>hash_mem_multiplier</code> so that only one batch is used to possibly improve performance.",
   "MISSING EXECUTION TIME": `Execution time (or Total runtime) not available for this plan. Make sure you
     use EXPLAIN ANALYZE.`,
   "MISSING PLANNING TIME": "Planning time not available for this plan.",
@@ -285,6 +289,12 @@ export function findNodeBySubplanName(plan: IPlan, subplanName: string): Node | 
 // Returns the list of properties that have already been displayed either in
 // the main panel or in other detailed tabs.
 const notMiscProperties: string[] = [
+  NodeProp.ASYNC_CAPABLE,
+  NodeProp.DISABLED,
+  NodeProp.WORKERS_LAUNCHED_BY_GATHER,
+  NodeProp.WORKERS_PLANNED_BY_GATHER,
+  NodeProp.WORKER_NUMBER,
+
   NodeProp.NODE_TYPE,
   NodeProp.CTE_NAME,
   NodeProp.EXCLUSIVE_DURATION,

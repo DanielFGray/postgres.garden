@@ -52,7 +52,7 @@ export default defineConfig({
   plugins: [vue(), inlineCssPlugin()],
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
-    __APP_VERSION__: JSON.stringify("vendored"),
+    __APP_VERSION__: JSON.stringify("1.20.1-pev2-pg"),
   },
   build: {
     lib: {

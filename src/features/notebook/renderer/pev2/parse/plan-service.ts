@@ -1,15 +1,20 @@
 import _ from "lodash";
-import {
-  BufferLocation,
-  EstimateDirection,
-  SortGroupsProp,
-  NodeProp,
-  SortSpaceMemoryProp,
-  WorkerProp,
-} from "./enums";
+
+import { BufferLocation, EstimateDirection, NodeProp } from "./enums";
+import type {
+  IBlocksStats,
+  IOBuffers,
+  IPlan,
+  IPlanContent,
+  IPlanning,
+  IPlanStats,
+  ISerialization,
+  JIT,
+  SortGroups,
+  Worker,
+} from "./interfaces";
+import { Node } from "./interfaces";
 import { splitBalanced } from "./help-service";
-import type { IBlocksStats, IPlan, IPlanContent, IPlanStats, JIT, SortGroups } from "./interfaces";
-import { Node, Worker } from "./interfaces";
 
 interface NodeElement {
   node: Node;
@@ -55,6 +60,10 @@ export class PlanService {
     this.flat = [];
     this.processNode(planContent.Plan, plan);
 
+    if (planContent.Planning) {
+      this.calculateIoTimingsAverage(planContent.Planning);
+    }
+
     this.flat = this.flat.concat(_.flattenDeep(this.recurse([plan.content.Plan as Node])));
     _.each(plan.ctes, (cte) => {
       this.flat = this.flat.concat(_.flattenDeep(this.recurse([cte as Node])));
@@ -98,11 +107,11 @@ export class PlanService {
 
     _.remove(node[NodeProp.PLANS], (child) => this.isCTE(child));
 
-    // calculate actuals after processing child nodes so that actual duration
+    // calculate exclusives after processing child nodes so that exclusive duration
     // takes loops into account
-    this.calculateActuals(node);
     this.calculateExclusives(node);
-    this.calculateIoTimingsAverage(node);
+    this.calculateBuffersIOExclusives(node);
+    this.calculateIoTimingsAverage(node as unknown as IOBuffers);
     this.convertNodeType(node);
   }
 
@@ -201,22 +210,43 @@ export class PlanService {
     plan.content.maxEstimateFactor = highestEstimateFactor * 2 || 1;
   }
 
-  // actual duration and actual cost are calculated by subtracting child values from the total
-  public calculateActuals(node: Node) {
+  public setParentRelationship(node: Node, parent: Node | null, index: number) {
+    // Set the "Parent Relationship" field given parent and siblings
+    _.each(node[NodeProp.PLANS], (child, index) => {
+      this.setParentRelationship(child, node, index);
+    });
+    // Root node doesn't have any relationship set
+    // Also don't overwrite already set parent relationship
+    if (!parent || node[NodeProp.PARENT_RELATIONSHIP]) {
+      return;
+    }
+    const t = parent[NodeProp.NODE_TYPE];
+    let r = "Outer";
+    if (["Nested Loop", "Hash Join", "Merge Join"].includes(t)) {
+      r = index == 0 ? "Outer" : "Inner";
+    } else if (["Append", "MergeAppend", "BitmapAnd", "BitmapOr"].includes(t)) {
+      r = "Member";
+    } else if (t == "Subquery Scan") {
+      r = "Subquery";
+    }
+    node[NodeProp.PARENT_RELATIONSHIP] = r;
+  }
+
+  public calculateExclusives(node: Node) {
+    // Calculate exclusive duration and cost by subtracting child values from the total
     if (!_.isUndefined(node[NodeProp.ACTUAL_TOTAL_TIME])) {
       // since time is reported for an invidual loop, actual duration must be adjusted by number of loops
       // number of workers is also taken into account
       const workers = (node[NodeProp.WORKERS_LAUNCHED_BY_GATHER] || 0) + 1;
-      node[NodeProp.ACTUAL_TOTAL_TIME] =
+      const totalTimeRevised =
         ((node[NodeProp.ACTUAL_TOTAL_TIME] as number) * (node[NodeProp.ACTUAL_LOOPS] as number)) /
         workers;
-      node[NodeProp.ACTUAL_STARTUP_TIME] =
+      node[NodeProp.ACTUAL_STARTUP_TIME_REVISED] =
         ((node[NodeProp.ACTUAL_STARTUP_TIME] as number) * (node[NodeProp.ACTUAL_LOOPS] as number)) /
         workers;
-      node[NodeProp.EXCLUSIVE_DURATION] = node[NodeProp.ACTUAL_TOTAL_TIME];
+      node[NodeProp.ACTUAL_TOTAL_TIME_REVISED] = totalTimeRevised;
 
-      const duration =
-        (node[NodeProp.EXCLUSIVE_DURATION] as number) - this.childrenDuration(node, 0);
+      const duration = totalTimeRevised - this.childrenDuration(node, 0);
       node[NodeProp.EXCLUSIVE_DURATION] = duration > 0 ? duration : 0;
     }
 
@@ -263,7 +293,7 @@ export class PlanService {
     // Iterate over the CTEs
     _.each(plan.ctes, (cte) => {
       // Time spent in the CTE itself
-      const cteDuration = cte[NodeProp.ACTUAL_TOTAL_TIME] || 0;
+      const cteDuration = cte[NodeProp.ACTUAL_TOTAL_TIME_REVISED] || 0;
 
       // Find all nodes that are "CTE Scan" for the given CTE
       const cteScans = _.filter(
@@ -279,7 +309,7 @@ export class PlanService {
         node[NodeProp.EXCLUSIVE_DURATION] = Math.max(
           0,
           node[NodeProp.EXCLUSIVE_DURATION] -
-            (cteDuration * (node[NodeProp.ACTUAL_TOTAL_TIME] || 0)) / sumScansDuration,
+            (cteDuration * (node[NodeProp.ACTUAL_TOTAL_TIME_REVISED] || 0)) / sumScansDuration,
         );
       });
     });
@@ -306,7 +336,7 @@ export class PlanService {
         return;
       }
       const matches = /(InitPlan\s+[1-9]+)(?:\s+\(returns (\$[0-9]+)\))*/m.exec(
-        subPlan[NodeProp.SUBPLAN_NAME],
+        subPlan[NodeProp.SUBPLAN_NAME] as string,
       );
       if (!matches) {
         return;
@@ -324,11 +354,12 @@ export class PlanService {
             }
             // Value for node property should contain sub plan name (with a number
             // matching exactly)
+            // Never executed nodes (time == 0) are not taken into account
             const matches = new RegExp(`.*${name.replace(/[^a-zA-Z0-9]/g, "\\$&")}[0-9]?`).exec(
               value,
             );
-            if (matches) {
-              node[NodeProp.EXCLUSIVE_DURATION] -= subPlan[NodeProp.ACTUAL_TOTAL_TIME] || 0;
+            if (matches && node[NodeProp.EXCLUSIVE_DURATION]) {
+              node[NodeProp.EXCLUSIVE_DURATION] -= subPlan[NodeProp.ACTUAL_TOTAL_TIME_REVISED] || 0;
               // Stop iterating for this node
               return false;
             }
@@ -347,7 +378,7 @@ export class PlanService {
         child[NodeProp.PARENT_RELATIONSHIP] !== "InitPlan" ||
         (child[NodeProp.PARENT_RELATIONSHIP] == "InitPlan" && node[NodeProp.NODE_TYPE] == "Result")
       ) {
-        duration += child[NodeProp.ACTUAL_TOTAL_TIME] || 0; // Duration may not be set
+        duration += child[NodeProp.ACTUAL_TOTAL_TIME_REVISED] || 0; // Duration may not be set
       }
     });
     return duration;
@@ -376,7 +407,7 @@ export class PlanService {
     // Remove frames around, handles |, ║,
     source = source.replace(/^(\||║|│)(.*)\1\r?\n/gm, "$2\n");
     // Remove frames at the end of line, handles |, ║,
-    source = source.replace(/(.*)(\||║|│)$\r?\n/gm, "$1\n");
+    source = source.replace(/^(.*)(\||║|│)$\r?\n/gm, "$1\n");
 
     // Remove separator lines from various types of borders
     source = source.replace(/^\+-+\+\r?\n/gm, "");
@@ -496,7 +527,7 @@ export class PlanService {
         out[out.length - 1] += line;
       } else if (
         line.match(
-          /^(?:Total\s+runtime|Planning(\s+time)?|Execution\s+time|Time|Filter|Output|JIT|Trigger|Settings)/i,
+          /^(?:Total\s+runtime|Planning(\s+time)?|Execution\s+time|Time|Filter|Output|JIT|Trigger|Settings|Serialization)/i,
         )
       ) {
         out.push(line);
@@ -587,6 +618,15 @@ export class PlanService {
     );
 
     const jitRegex = /^(\s*)JIT:\s*$/;
+
+    const planningRegex = /^(\s*)Planning:$/;
+
+    enum SerializationMatch {
+      Time = 2,
+      Output = 3,
+    }
+    const serializationRegex = /^(\s*)Serialization:\s+time=(\d+\.\d+) ms.*output=(\d+).*$/;
+
     const extraRegex = /^(\s*)(\S.*\S)\s*$/;
 
     enum NodeMatch {
@@ -640,6 +680,7 @@ export class PlanService {
       "m",
     );
 
+    let workerAtDepth: [number, Worker] | undefined;
     _.each(lines, (line: string) => {
       // Remove any trailing "
       line = line.replace(/"\s*$/, "");
@@ -650,6 +691,9 @@ export class PlanService {
 
       const match = line.match(indentationRegex);
       const depth = match ? match[0].length : 0;
+      if (workerAtDepth && depth <= workerAtDepth[0]) {
+        workerAtDepth = undefined;
+      }
       // remove indentation
       line = line.replace(indentationRegex, "");
 
@@ -662,6 +706,8 @@ export class PlanService {
       const triggerMatches = triggerRegex.exec(line);
       const workerMatches = workerRegex.exec(line);
       const jitMatches = jitRegex.exec(line);
+      const planningMatches = planningRegex.exec(line);
+      const serializationMatches = serializationRegex.exec(line);
 
       const extraMatches = extraRegex.exec(line);
 
@@ -729,7 +775,8 @@ export class PlanService {
         if (neverExecuted) {
           newNode[NodeProp.ACTUAL_LOOPS] = 0;
           newNode[NodeProp.ACTUAL_ROWS] = 0;
-          newNode[NodeProp.ACTUAL_TOTAL_TIME] = undefined;
+          newNode[NodeProp.ACTUAL_TOTAL_TIME] = 0;
+          newNode[NodeProp.ACTUAL_STARTUP_TIME] = 0;
         }
         const element = {
           node: newNode,
@@ -804,9 +851,10 @@ export class PlanService {
         }
         let worker = this.getWorker(previousElement.node, workerNumber);
         if (!worker) {
-          worker = new Worker(workerNumber);
+          worker = { [NodeProp.WORKER_NUMBER]: workerNumber };
           previousElement.node[NodeProp.WORKERS]?.push(worker);
         }
+        workerAtDepth = [depth, worker];
         if (
           workerMatches[WorkerMatch.ActualTimeFirst] &&
           workerMatches[WorkerMatch.ActualTimeLast]
@@ -822,6 +870,10 @@ export class PlanService {
         }
 
         if (this.parseSort(workerMatches[WorkerMatch.Extra], worker)) {
+          return;
+        }
+
+        if (this.parseHashAggBatches(workerMatches[WorkerMatch.Extra], worker)) {
           return;
         }
 
@@ -865,6 +917,21 @@ export class PlanService {
             elementsAtDepth.push([depth, element]);
           }
         }
+      } else if (planningMatches) {
+        root.Planning = {} as IPlanning;
+        const element = {
+          node: root.Planning,
+        };
+        elementsAtDepth.push([1, element]);
+      } else if (serializationMatches) {
+        root.Serialization = {
+          Time: parseFloat(serializationMatches[SerializationMatch.Time]),
+          "Output Volume": parseInt(serializationMatches[SerializationMatch.Output]),
+        } as ISerialization;
+        const element = {
+          node: root.Serialization,
+        };
+        elementsAtDepth.push([1, element]);
       } else if (extraMatches) {
         //const prefix = extraMatches[1]
 
@@ -901,7 +968,28 @@ export class PlanService {
           return;
         }
 
+        if (this.parseGroupHashSortKey(extraMatches[2], element as Node)) {
+          return;
+        }
+
         if (this.parseBuffers(extraMatches[2], element as Node)) {
+          return;
+        }
+
+        if (this.parseBuckets(extraMatches[2], element as Node)) {
+          return;
+        }
+
+        if (this.parsePlannedPartitions(extraMatches[2], element as Node)) {
+          return;
+        }
+
+        if (
+          this.parseHashAggBatches(
+            extraMatches[2],
+            workerAtDepth ? workerAtDepth[1] : (element as Node),
+          )
+        ) {
           return;
         }
 
@@ -933,6 +1021,18 @@ export class PlanService {
           return;
         }
 
+        if (this.parseDisabled(extraMatches[2], element as Node)) {
+          return;
+        }
+
+        if (this.parseMemory(extraMatches[2], element as unknown as IPlanning)) {
+          return;
+        }
+
+        if (this.parseCache(extraMatches[2], element as Node)) {
+          return;
+        }
+
         // remove the " ms" unit in case of time
         let value: string | number = info[1].replace(/(\s*ms)$/, "");
         // try to convert to number
@@ -950,6 +1050,7 @@ export class PlanService {
     if (root == null || !root.Plan) {
       throw new Error("Unable to parse plan");
     }
+    this.setParentRelationship(root.Plan, null, 0);
     return root;
   }
 
@@ -1019,9 +1120,83 @@ export class PlanService {
     el[_.map([type, method, "blocks"], _.capitalize).join(" ")] = value;
   }
 
+  private parseBuckets(text: string, el: Node): boolean {
+    enum BucketsMatch {
+      Buckets = 1,
+      OriginalBuckets,
+      Batches,
+      OriginalBatches,
+      MemoryUsage,
+    }
+
+    const bucketsRegex =
+      /Buckets:\s+([0-9]*)(?:\s*\(originally\s+([0-9]*)\))*\s+Batches:\s+([0-9]*)(?:\s*\(originally\s+([0-9]*)\))*\s+Memory Usage:\s+([0-9]*)kB\s*$/g;
+    const bucketsMatches = bucketsRegex.exec(text);
+
+    if (bucketsMatches) {
+      el[NodeProp.HASH_BUCKETS] = parseInt(bucketsMatches[BucketsMatch.Buckets], 0);
+      el[NodeProp.HASH_BATCHES] = parseInt(bucketsMatches[BucketsMatch.Batches], 0);
+      el[NodeProp.ORIGINAL_HASH_BUCKETS] =
+        parseInt(bucketsMatches[BucketsMatch.OriginalBuckets], 0) || el[NodeProp.HASH_BUCKETS];
+      el[NodeProp.ORIGINAL_HASH_BATCHES] =
+        parseInt(bucketsMatches[BucketsMatch.OriginalBatches], 0) || el[NodeProp.HASH_BATCHES];
+      el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(bucketsMatches[BucketsMatch.MemoryUsage], 0);
+      return true;
+    }
+    return false;
+  }
+
+  private parsePlannedPartitions(text: string, el: Node): boolean {
+    enum PlannedPartitionsMatch {
+      Partitions = 1,
+      Batches,
+      MemoryUsage,
+      DiskUsage,
+    }
+
+    const plannedPartitionsRegex =
+      /Planned Partitions:\s+([0-9]*)(?:\s+Batches:\s+([0-9]*))*(?:\s+Memory Usage:\s+([0-9]*)kB)*(?:\s*Disk Usage:\s+([0-9]*)kB)*\s*$/g;
+    const plannedPartitionsMatches = plannedPartitionsRegex.exec(text);
+
+    if (plannedPartitionsMatches) {
+      el[NodeProp.PLANNED_PARTITIONS] = parseInt(
+        plannedPartitionsMatches[PlannedPartitionsMatch.Partitions],
+        0,
+      );
+      const batches = plannedPartitionsMatches[PlannedPartitionsMatch.Batches];
+      if (batches) {
+        el[NodeProp.HASHAGG_BATCHES] = parseInt(batches, 0);
+      }
+      const memoryUsage = plannedPartitionsMatches[PlannedPartitionsMatch.MemoryUsage];
+      if (memoryUsage) {
+        el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(memoryUsage);
+      }
+      const diskUsage = plannedPartitionsMatches[PlannedPartitionsMatch.DiskUsage];
+      if (diskUsage) {
+        el[NodeProp.DISK_USAGE] = parseInt(diskUsage);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  private parseHashAggBatches(text: string, el: Node | Worker): boolean {
+    const matches =
+      /^\s*Batches:\s+(\d+)\s+Memory Usage:\s+(\d+)kB(?:\s+Disk Usage:\s+(\d+)kB)?\s*$/.exec(text);
+    if (!matches) {
+      return false;
+    }
+    el[NodeProp.HASHAGG_BATCHES] = parseInt(matches[1]);
+    el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(matches[2]);
+    if (matches[3]) {
+      el[NodeProp.DISK_USAGE] = parseInt(matches[3]);
+    }
+    return true;
+  }
+
   private getWorker(node: Node, workerNumber: number): Worker | undefined {
     return _.find(node[NodeProp.WORKERS], (worker) => {
-      return worker[WorkerProp.WORKER_NUMBER] === workerNumber;
+      return worker[NodeProp.WORKER_NUMBER] === workerNumber;
     });
   }
 
@@ -1130,8 +1305,8 @@ export class PlanService {
         if (result.scope && result.scope != "shared/local") {
           prop = (_.upperCase(result.scope) + "_" + prop) as keyof typeof NodeProp;
         }
-        const nodeProp = NodeProp[prop] as unknown as keyof typeof Node;
-        el[nodeProp] = result[operation as "read" | "write"];
+        const property = NodeProp[prop] as unknown as keyof typeof Node;
+        el[property] = result[operation as "read" | "write"];
       });
     });
 
@@ -1226,11 +1401,11 @@ export class PlanService {
 
     if (matches) {
       const groups: SortGroups = {
-        [SortGroupsProp.GROUP_COUNT]: parseInt(matches[2], 0),
-        [SortGroupsProp.SORT_METHODS_USED]: _.map(matches[3].split(","), _.trim),
-        [SortGroupsProp.SORT_SPACE_MEMORY]: {
-          [SortSpaceMemoryProp.AVERAGE_SORT_SPACE_USED]: parseInt(matches[4], 0),
-          [SortSpaceMemoryProp.PEAK_SORT_SPACE_USED]: parseInt(matches[5], 0),
+        [NodeProp.GROUP_COUNT]: parseInt(matches[2], 0),
+        [NodeProp.SORT_METHODS_USED]: _.map(matches[3].split(","), _.trim),
+        [NodeProp.SORT_SPACE_MEMORY]: {
+          [NodeProp.AVERAGE_SORT_SPACE_USED]: parseInt(matches[4], 0),
+          [NodeProp.PEAK_SORT_SPACE_USED]: parseInt(matches[5], 0),
         },
       };
 
@@ -1246,7 +1421,125 @@ export class PlanService {
     return false;
   }
 
-  private calculateExclusives(node: Node) {
+  private parseDisabled(text: string, el: Node): boolean {
+    // Parse Disabled value into boolean
+    const booleanRegex = /^\s*(Disabled)\s*:\s*(true)$/;
+    const matches = booleanRegex.test(text);
+
+    if (matches) {
+      el[NodeProp.DISABLED] = true;
+      return true;
+    }
+    return false;
+  }
+
+  private parseCache(text: string, el: Node): boolean {
+    // Parses a cache block (usually for a Memoize node)
+    // eg. Hits: 998  Misses: 2  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+    enum CacheMatch {
+      Hits = 2,
+      Misses,
+      Evictions,
+      Overflows,
+      MemoryUsage,
+    }
+    const cacheRegex =
+      /^(\s*)Hits:\s+(\d+)\s+Misses:\s+(\d+)\s+Evictions:\s+(\d+)\s+Overflows:\s+(\d+)\s+Memory Usage:\s+(\d+)kB\s*$/;
+    const cacheMatches = cacheRegex.exec(text);
+
+    if (cacheMatches) {
+      el[NodeProp.CACHE_HITS] = parseInt(cacheMatches[CacheMatch.Hits], 0);
+      el[NodeProp.CACHE_MISSES] = parseInt(cacheMatches[CacheMatch.Misses], 0);
+      el[NodeProp.CACHE_EVICTIONS] = parseInt(cacheMatches[CacheMatch.Evictions], 0);
+      el[NodeProp.CACHE_OVERFLOWS] = parseInt(cacheMatches[CacheMatch.Overflows], 0);
+      el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(cacheMatches[CacheMatch.MemoryUsage], 0);
+      return true;
+    }
+    return false;
+  }
+
+  private parseMemory(text: string, el: IPlanning): boolean {
+    // Parses a memory block (for example in Planning block)
+    // eg. Memory: used=6kB  allocated=8kB
+    enum MemoryMatch {
+      Used = 2,
+      Allocated = 3,
+    }
+    const memoryRegex = /^(\s*)Memory:\s+used=(\d+)kB.*allocated=(\d+)kB.*$/;
+    const memoryMatches = memoryRegex.exec(text);
+
+    if (memoryMatches) {
+      el[NodeProp.MEMORY_USED] = parseInt(memoryMatches[MemoryMatch.Used], 0);
+      el[NodeProp.MEMORY_ALLOCATED] = parseInt(memoryMatches[MemoryMatch.Allocated], 0);
+      return true;
+    }
+    return false;
+  }
+
+  private parseGroupHashSortKey(text: string, el: Node): boolean {
+    // Parses a Group, Hash or Sort Key line, e.g.:
+    //   Group Key: customer_id, status
+    //   Hash Key: customer_id, status
+    //   Sort Key: status
+    // Possibly converted to Grouping Sets / Group Keys of multiple values
+
+    const match = /^\s*(Group|Hash|Sort) Key:\s+(.*)$/.exec(text);
+    if (!match) {
+      return false;
+    }
+
+    const [, keyType, rawValue] = match;
+    const values = rawValue === "()" ? [] : rawValue.split(/\s*,\s*/);
+
+    switch (keyType) {
+      case "Hash": {
+        el[NodeProp.GROUPING_SETS] = el[NodeProp.GROUPING_SETS] || [];
+        el[NodeProp.GROUPING_SETS].push({ [NodeProp.HASH_KEYS]: [values] });
+        return true;
+      }
+
+      case "Sort": {
+        // Only handle here when already inside a Grouping Sets block;
+        // otherwise the simple case is handled elsewhere (parseSortKey).
+        if (!el[NodeProp.GROUPING_SETS]) {
+          return false;
+        }
+        el[NodeProp.GROUPING_SETS].push({ [NodeProp.SORT_KEY]: values });
+        return true;
+      }
+
+      case "Group": {
+        const lastSet = el[NodeProp.GROUPING_SETS] && _.last(el[NodeProp.GROUPING_SETS]);
+
+        if (lastSet && NodeProp.SORT_KEY in lastSet) {
+          // Group Key attached to a Sort Key in the same Grouping Set
+          lastSet[NodeProp.GROUP_KEYS] = [values];
+        } else if (lastSet && NodeProp.HASH_KEYS in lastSet) {
+          // Last set was Hash Keys: start a new Grouping Set
+          el[NodeProp.GROUPING_SETS]!.push({ [NodeProp.GROUP_KEYS]: [values] });
+        } else if (lastSet) {
+          // Append to the current set's existing Group Keys
+          lastSet[NodeProp.GROUP_KEYS]?.push(values);
+        } else if (el[NodeProp.GROUP_KEY]) {
+          // No Grouping Sets yet, but a Group Key already exists:
+          // convert it into a Grouping Set holding both keys
+          el[NodeProp.GROUPING_SETS] = [
+            {
+              [NodeProp.GROUP_KEYS]: [el[NodeProp.GROUP_KEY], values],
+            },
+          ];
+        } else {
+          el[NodeProp.GROUP_KEY] = values;
+        }
+        return true;
+      }
+
+      default:
+        return false;
+    }
+  }
+
+  private calculateBuffersIOExclusives(node: Node) {
     // Caculate inclusive value for the current node for the given property
     const properties: Array<keyof typeof NodeProp> = [
       "SHARED_HIT_BLOCKS",
@@ -1268,23 +1561,23 @@ export class PlanService {
       "TEMP_IO_READ_TIME",
       "TEMP_IO_WRITE_TIME",
     ];
-    _.each(properties, (property) => {
+    _.each(properties, (p) => {
       const sum = Number(
         _.sumBy(
           // Don't take subplans into account (InitPlan)
           _.filter(node[NodeProp.PLANS], (child: Node) => !child[NodeProp.SUBPLAN_NAME]),
           (child: Node) => {
-            return (child[NodeProp[property]] as number) || 0;
+            return (child[NodeProp[p]] as number) || 0;
           },
         ).toFixed(3),
       );
-      const exclusivePropertyString = ("EXCLUSIVE_" + property) as keyof typeof NodeProp;
-      const nodeProp = NodeProp[exclusivePropertyString] as unknown as keyof typeof Node;
-      node[nodeProp] = Number(((node[NodeProp[property]] as number) - sum).toFixed(3));
+      const exclusivePropertyString = ("EXCLUSIVE_" + p) as keyof typeof NodeProp;
+      const property = NodeProp[exclusivePropertyString] as unknown as keyof typeof Node;
+      node[property] = Number(((node[NodeProp[p]] as number) - sum).toFixed(3));
     });
   }
 
-  private calculateIoTimingsAverage(node: Node) {
+  private calculateIoTimingsAverage(node: IOBuffers) {
     // The matrix to match I/O Timings with Buffers
     let scopesMatrix;
     if (_.isUndefined(node[NodeProp.TEMP_IO_READ_TIME])) {
@@ -1316,18 +1609,18 @@ export class PlanService {
             `${prefix}${timingScope ? timingScope + "_" : ""}io_${operation}_time`.toUpperCase() as keyof typeof NodeProp;
           const speedProp =
             `${prefix}average_${timingScope ? timingScope + "_" : ""}io_${operation}_speed`.toUpperCase() as keyof typeof NodeProp;
-          const time = (node[NodeProp[timeProp]] as number) || 0;
+          const time = node[NodeProp[timeProp] as keyof IOBuffers] || 0;
           const buffersOperation = buffersOperations[index];
           const buffers = _.sumBy(buffersScopes, (bufferScope) => {
             const bufferProp =
               `${prefix}${bufferScope}_${buffersOperation}_blocks`.toUpperCase() as keyof typeof NodeProp;
-            return (node[NodeProp[bufferProp]] as number) || 0;
+            return node[NodeProp[bufferProp] as keyof IOBuffers] || 0;
           });
           const buffersProp =
             `${prefix}${buffersOperation}_blocks`.toUpperCase() as keyof typeof NodeProp;
-          node[NodeProp[buffersProp] as unknown as keyof typeof Node] = buffers;
+          node[NodeProp[buffersProp] as keyof IOBuffers] = buffers;
           if (time) {
-            node[NodeProp[speedProp] as unknown as keyof typeof Node] = Number(
+            node[NodeProp[speedProp] as keyof IOBuffers] = Number(
               (buffers / (time / 1000)).toFixed(3),
             );
           }
@@ -1347,17 +1640,17 @@ export class PlanService {
         _.forEach(scopesMatrix, (buffersScopes, timingScope) => {
           const timeProp =
             `${prefix}${timingScope ? timingScope + "_" : ""}io_${operation}_time`.toUpperCase() as keyof typeof NodeProp;
-          time += (node[NodeProp[timeProp]] as number) || 0;
+          time += (node[NodeProp[timeProp] as keyof IOBuffers] as number) || 0;
           const buffersOperation = buffersOperations[index];
           buffers += _.sumBy(buffersScopes, (bufferScope) => {
             const bufferProp =
               `${prefix}${bufferScope}_${buffersOperation}_blocks`.toUpperCase() as keyof typeof NodeProp;
-            return (node[NodeProp[bufferProp]] as number) || 0;
+            return (node[NodeProp[bufferProp] as keyof IOBuffers] as number) || 0;
           });
         });
-        node[NodeProp[sumTimeProp] as unknown as keyof typeof Node] = Number(time.toFixed(3));
+        node[NodeProp[sumTimeProp] as keyof IOBuffers] = Number(time.toFixed(3));
         if (time) {
-          node[NodeProp[speedProp] as unknown as keyof typeof Node] = Number(
+          node[NodeProp[speedProp] as keyof IOBuffers] = Number(
             (buffers / (time / 1000)).toFixed(3),
           );
         }
@@ -1377,25 +1670,6 @@ export class PlanService {
   }
 
   private convertNodeType(node: Node): void {
-    // Convert some node type (possibly from JSON source) to match the TEXT format
-    if (node[NodeProp.NODE_TYPE] == "Aggregate" && node[NodeProp.STRATEGY]) {
-      let prefix = "";
-      switch (node[NodeProp.STRATEGY]) {
-        case "Sorted":
-          prefix = "Group";
-          break;
-        case "Hashed":
-          prefix = "Hash";
-          break;
-        case "Plain":
-          prefix = "";
-          break;
-        default:
-          console.error("Unsupported Aggregate Strategy");
-      }
-      node[NodeProp.NODE_TYPE] = prefix + "Aggregate";
-    }
-
     if (node[NodeProp.NODE_TYPE] == "ModifyTable") {
       node[NodeProp.NODE_TYPE] = node[NodeProp.OPERATION] as string;
     }

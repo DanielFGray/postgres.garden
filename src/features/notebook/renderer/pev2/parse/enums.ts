@@ -20,6 +20,11 @@ export enum BufferType {
   dirtied = "Dirtied",
 }
 
+export enum SortSpaceType {
+  memory = "Memory",
+  disk = "Disk",
+}
+
 export class HighlightType {
   public static NONE = "none";
   public static DURATION = "duration";
@@ -183,6 +188,37 @@ export enum NodeProp {
 
   PEV_PLAN_TAG = "plan_",
   JIT = "JIT",
+  ACTUAL_STARTUP_TIME_REVISED = "*Actual Startup Time Revised",
+  ACTUAL_TOTAL_TIME_REVISED = "*Actual Total Time Revised",
+  ASYNC_CAPABLE = "Async Capable",
+  AVERAGE_SORT_SPACE_USED = "Average Sort Space Used",
+  CACHE_EVICTIONS = "Cache Evictions",
+  CACHE_HITS = "Cache Hits",
+  CACHE_KEY = "Cache Key",
+  CACHE_MISSES = "Cache Misses",
+  CACHE_MODE = "Cache Mode",
+  CACHE_OVERFLOWS = "Cache Overflows",
+  DISABLED = "Disabled",
+  DISK_USAGE = "Disk Usage",
+  GROUP_COUNT = "Group Count",
+  GROUP_KEYS = "Group Keys",
+  GROUPING_SETS = "Grouping Sets",
+  HASHAGG_BATCHES = "HashAgg Batches",
+  HASH_BATCHES = "Hash Batches",
+  HASH_BUCKETS = "Hash Buckets",
+  HASH_KEY = "Hash Key",
+  HASH_KEYS = "Hash Keys",
+  MEMORY_ALLOCATED = "Memory Allocated",
+  MEMORY_USED = "Memory Used",
+  ORIGINAL_HASH_BATCHES = "Original Hash Batches",
+  ORIGINAL_HASH_BUCKETS = "Original Hash Buckets",
+  PEAK_MEMORY_USAGE = "Peak Memory Usage",
+  PEAK_SORT_SPACE_USED = "Peak Sort Space Used",
+  PLANNED_PARTITIONS = "Planned Partitions",
+  SERIALIZATION = "Serialization",
+  SORT_METHODS_USED = "Sort Methods Used",
+  SORT_SPACE_MEMORY = "Sort Space Memory",
+  WORKER_NUMBER = "Worker Number",
 }
 
 export enum PropType {
