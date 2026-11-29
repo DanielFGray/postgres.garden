@@ -48,6 +48,7 @@ const selectedNode = ref<Node | undefined>(undefined);
 const highlightedNodeId = ref<number>(NaN);
 const gridIsNotNew = localStorage.getItem("gridIsNotNew");
 const ready = ref(false);
+const pendingZoom = ref(false);
 
 const viewOptions = reactive({
   showHighlightBar: false,
@@ -99,6 +100,7 @@ onMounted(() => {
 
 function parseAndShow() {
   ready.value = false;
+  pendingZoom.value = false;
   store.parse(props.planSource, props.planQuery);
   const savedOptions = localStorage.getItem("viewOptions");
   if (savedOptions) {
@@ -119,10 +121,21 @@ function parseAndShow() {
     ctes.value.push(tree);
   });
   nextTick(() => {
-    initZoom();
+    pendingZoom.value = true;
     ready.value = true;
   });
 }
+
+// Zoom-fit only when the plan tree is actually visible: a replaced plan parsed
+// while another tab is active has no measurable extent to fit.
+watch([pendingZoom, activeTab], ([pending, tab]) => {
+  if (pending && tab === "plan") {
+    nextTick(() => {
+      initZoom();
+      pendingZoom.value = false;
+    });
+  }
+});
 
 function doLayout() {
   layoutRootNode.value = layout(tree.value);
