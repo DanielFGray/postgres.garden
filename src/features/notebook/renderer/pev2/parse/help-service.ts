@@ -1,7 +1,7 @@
 import _ from "lodash";
-import type { IPlan, Node } from "@/interfaces";
-import { NodeProp } from "@/enums";
-import { nodePropTypes, PropType } from "@/enums";
+import type { IPlan, Node } from "./interfaces";
+import { NodeProp } from "./enums";
+import { nodePropTypes, PropType } from "./enums";
 
 export class HelpService {
   public nodeId = 0;

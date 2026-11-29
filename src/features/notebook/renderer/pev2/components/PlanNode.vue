@@ -2,11 +2,11 @@
 import { inject, nextTick, onMounted, provide, reactive, ref, watch } from "vue";
 import PlanNodeDetail from "@/components/PlanNodeDetail.vue";
 import NodeBadges from "@/components/NodeBadges.vue";
-import type { IPlan, Node, ViewOptions } from "@/interfaces";
+import type { IPlan, Node, ViewOptions } from "@/parse/interfaces";
 import { HighlightedNodeIdKey, SelectedNodeIdKey, SelectNodeKey, ViewOptionsKey } from "@/symbols";
-import { keysToString, sortKeys } from "@/filters";
-import { HighlightType, NodeProp } from "@/enums";
-import { findNodeBySubplanName } from "@/services/help-service";
+import { keysToString, sortKeys } from "@/parse/formatters";
+import { HighlightType, NodeProp } from "@/parse/enums";
+import { findNodeBySubplanName } from "@/parse/help-service";
 import useNode from "@/node";
 import { store } from "@/store";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";

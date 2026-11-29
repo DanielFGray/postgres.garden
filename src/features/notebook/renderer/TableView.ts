@@ -67,7 +67,7 @@ const PG_TYPES = {
   3802: "jsonb",
   25: "text",
   1700: "numeric",
-} satisfies Record<number, string>;
+} satisfies { readonly [oid: number]: string };
 
 function cellContent(
   h: Html.H<TableViewMessage>,
@@ -77,7 +77,10 @@ function cellContent(
   if (value === null) {
     return h.i.class("null").children("null");
   }
-  const typeName = typeId === undefined ? null : (PG_TYPES[typeId] ?? null);
+  const typeName =
+    typeId === undefined
+      ? null
+      : (Object.entries(PG_TYPES).find(([oid]) => Number(oid) === typeId)?.[1] ?? null);
   switch (typeName) {
     case "boolean":
       return h.span.class("boolean").children(value ? "true" : "false");

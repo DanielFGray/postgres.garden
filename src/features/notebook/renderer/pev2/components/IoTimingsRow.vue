@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import { inject, reactive } from "vue";
 import * as _ from "lodash";
-import type { Node, ViewOptions } from "@/interfaces";
-import { NodeProp, Scope } from "@/enums";
+import type { Node, ViewOptions } from "@/parse/interfaces";
+import { NodeProp, Scope } from "@/parse/enums";
 import { ViewOptionsKey } from "@/symbols";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { directive as vTippy } from "vue-tippy";
-import { HelpService } from "@/services/help-service";
+import { HelpService } from "@/parse/help-service";
 import { faInfoCircle } from "@fortawesome/free-solid-svg-icons";
-import { blocksAsBytes } from "@/filters";
+import { blocksAsBytes } from "@/parse/formatters";
 import useNode from "@/node";
 
 interface Props {

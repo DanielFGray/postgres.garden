@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { computed, inject, onBeforeMount, reactive, ref, watch } from "vue";
 import { directive as vTippy } from "vue-tippy";
-import type { Node, ViewOptions } from "@/interfaces";
-import { HelpService } from "@/services/help-service";
-import { EstimateDirection, NodeProp } from "@/enums";
+import type { Node, ViewOptions } from "@/parse/interfaces";
+import { HelpService } from "@/parse/help-service";
+import { EstimateDirection, NodeProp } from "@/parse/enums";
 import useNode from "@/node";
 import { store } from "@/store";
 import IoTooltip from "@/components/tooltip/IoTooltip.vue";

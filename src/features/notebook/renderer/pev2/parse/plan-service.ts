@@ -6,10 +6,10 @@ import {
   NodeProp,
   SortSpaceMemoryProp,
   WorkerProp,
-} from "@/enums";
-import { splitBalanced } from "@/services/help-service";
-import type { IBlocksStats, IPlan, IPlanContent, IPlanStats, JIT, SortGroups } from "@/interfaces";
-import { Node, Worker } from "@/interfaces";
+} from "./enums";
+import { splitBalanced } from "./help-service";
+import type { IBlocksStats, IPlan, IPlanContent, IPlanStats, JIT, SortGroups } from "./interfaces";
+import { Node, Worker } from "./interfaces";
 
 interface NodeElement {
   node: Node;

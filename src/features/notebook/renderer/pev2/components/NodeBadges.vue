@@ -10,7 +10,7 @@ import {
   faExchangeAlt,
 } from "@fortawesome/free-solid-svg-icons";
 import useNode from "@/node";
-import type { Node, ViewOptions } from "@/interfaces";
+import type { Node, ViewOptions } from "@/parse/interfaces";
 import { ViewOptionsKey } from "@/symbols";
 interface Props {
   node: Node;

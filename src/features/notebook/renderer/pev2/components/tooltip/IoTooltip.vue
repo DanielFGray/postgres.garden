@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, reactive } from "vue";
-import type { Node } from "@/interfaces";
-import { NodeProp, Scope } from "@/enums";
+import type { Node } from "@/parse/interfaces";
+import { NodeProp, Scope } from "@/parse/enums";
 import IoTimingsRow from "@/components/IoTimingsRow.vue";
 
 interface Props {

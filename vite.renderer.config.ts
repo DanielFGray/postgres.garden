@@ -75,6 +75,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "src/features/notebook/renderer/pev2"),
+      "@parse": resolve(__dirname, "src/features/notebook/renderer/pev2/parse"),
     },
   },
 });

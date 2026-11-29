@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import type { Node } from "@/interfaces";
-import { NodeProp } from "@/enums";
-import { duration } from "@/filters";
+import type { Node } from "@/parse/interfaces";
+import { NodeProp } from "@/parse/enums";
+import { duration } from "@/parse/formatters";
 interface Props {
   node: Node;
 }

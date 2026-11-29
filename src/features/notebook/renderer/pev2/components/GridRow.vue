@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, inject, ref } from "vue";
-import type { ViewOptions } from "@/interfaces";
-import { EstimateDirection, NodeProp } from "@/enums";
+import type { ViewOptions } from "@/parse/interfaces";
+import { EstimateDirection, NodeProp } from "@/parse/enums";
 import { HighlightedNodeIdKey, ViewOptionsKey } from "@/symbols";
 import {
   blocks,
@@ -12,7 +12,7 @@ import {
   keysToString,
   sortKeys,
   transferRate,
-} from "@/filters";
+} from "@/parse/formatters";
 import LevelDivider from "@/components/LevelDivider.vue";
 import GridProgressBar from "@/components/GridProgressBar.vue";
 import WorkersDetail from "@/components/WorkersDetail.vue";
@@ -22,7 +22,7 @@ import IoTooltip from "@/components/tooltip/IoTooltip.vue";
 import TimeTooltip from "@/components/tooltip/TimeTooltip.vue";
 import useNode from "@/node";
 import { Tippy, directive as vTippy } from "vue-tippy";
-import { HelpService } from "@/services/help-service";
+import { HelpService } from "@/parse/help-service";
 import { store } from "@/store";
 import type { FlattenedPlanNode } from "@/store";
 const helpService = new HelpService();

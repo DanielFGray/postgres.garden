@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import _ from "lodash";
 import { computed, ref } from "vue";
-import type { ITrigger, Node } from "@/interfaces";
-import { HelpService } from "@/services/help-service";
-import { duration, durationClass } from "@/filters";
+import type { ITrigger, Node } from "@/parse/interfaces";
+import { HelpService } from "@/parse/help-service";
+import { duration, durationClass } from "@/parse/formatters";
 import { directive as vTippy } from "vue-tippy";
-import { NodeProp } from "../enums";
+import { NodeProp } from "@/parse/enums";
 import { formatNodeProp } from "@/filters";
 import JitDetails from "@/components/JitDetails.vue";
 import IoTooltip from "@/components/tooltip/IoTooltip.vue";

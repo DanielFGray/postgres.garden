@@ -1,10 +1,11 @@
 // Composable for PlanNode and PlanNodeDetail components
 import _ from "lodash";
 import { computed, onBeforeMount, ref, watch } from "vue";
-import type { Node, Worker, ViewOptions } from "@/interfaces";
-import { BufferLocation, NodeProp, EstimateDirection, HighlightType } from "@/enums";
-import { blocks, cost, duration, factor, formatNodeProp, rows } from "@/filters";
-import { numberToColorHsl } from "@/services/color-service";
+import type { Node, Worker, ViewOptions } from "@parse/interfaces";
+import { BufferLocation, NodeProp, EstimateDirection, HighlightType } from "@parse/enums";
+import { blocks, cost, duration, factor, rows } from "@parse/formatters";
+import { formatNodeProp } from "@/filters";
+import { numberToColorHsl } from "@parse/color-service";
 import { store } from "@/store";
 
 export default function useNode(node: Node, viewOptions: ViewOptions) {

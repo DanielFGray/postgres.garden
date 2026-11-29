@@ -1,4 +1,4 @@
-import type { BufferLocation, HighlightType, SortGroupsProp, SortSpaceMemoryProp } from "@/enums";
+import type { BufferLocation, HighlightType, SortGroupsProp, SortSpaceMemoryProp } from "./enums";
 
 export interface IPlan {
   id: string;
@@ -53,7 +53,7 @@ export type IBlocksStats = {
   [key in BufferLocation]: number;
 };
 
-import { EstimateDirection, NodeProp } from "@/enums";
+import { EstimateDirection, NodeProp } from "./enums";
 
 // Class to create nodes when parsing text
 export class Node {
@@ -261,7 +261,7 @@ export class Node {
   }
 }
 
-import { WorkerProp } from "@/enums";
+import { WorkerProp } from "./enums";
 // Class to create workers when parsing text
 export class Worker {
   [k: string]: string | number | object;
