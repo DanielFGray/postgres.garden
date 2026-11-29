@@ -7,7 +7,7 @@ import type { ViewOptions } from "@/parse/interfaces";
 import { EstimateDirection, BufferLocation, NodeProp, Metric } from "@/parse/enums";
 import LevelDivider from "@/components/LevelDivider.vue";
 import TimeTooltip from "@/components/tooltip/TimeTooltip.vue";
-import IoTooltip from "@/components/tooltip/IoTooltip.vue";
+import IoTable from "@/components/IoTable.vue";
 import useNode from "@/node";
 import { store } from "@/store";
 import type { FlattenedPlanNode } from "@/store";
@@ -82,8 +82,8 @@ const isHighlighted = computed(
         </div>
       </template>
       <TimeTooltip :node="node" v-if="diagramViewOptions.metric == Metric.time" />
-      <IoTooltip
-        :node="node"
+      <IoTable
+        :object="node"
         v-else-if="diagramViewOptions.metric == Metric.io"
         exclusive
         class="mb-0"

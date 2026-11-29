@@ -18,7 +18,8 @@ import GridProgressBar from "@/components/GridProgressBar.vue";
 import WorkersDetail from "@/components/WorkersDetail.vue";
 import MiscDetail from "@/components/MiscDetail.vue";
 import SeverityBullet from "@/components/SeverityBullet.vue";
-import IoTooltip from "@/components/tooltip/IoTooltip.vue";
+import IoTable from "@/components/IoTable.vue";
+import DisabledBadge from "@/components/DisabledBadge.vue";
 import TimeTooltip from "@/components/tooltip/TimeTooltip.vue";
 import useNode from "@/node";
 import { Tippy, directive as vTippy } from "vue-tippy";
@@ -140,7 +141,7 @@ const isHighlighted = computed(
       v-if="columns.includes('ioread')"
     >
       <template #content>
-        <IoTooltip :node="node" class="mb-0" exclusive />
+        <IoTable :object="node" class="mb-0" exclusive />
       </template>
       <template v-if="node[NodeProp.EXCLUSIVE_SUM_IO_READ_TIME]">
         <GridProgressBar
@@ -169,7 +170,7 @@ const isHighlighted = computed(
       v-if="columns.includes('iowrite')"
     >
       <template #content>
-        <IoTooltip :node="node" class="mb-0" exclusive />
+        <IoTable :object="node" class="mb-0" exclusive />
       </template>
       <template v-if="node[NodeProp.EXCLUSIVE_SUM_IO_WRITE_TIME]">
         <GridProgressBar
@@ -295,6 +296,7 @@ const isHighlighted = computed(
         >
           {{ nodeName }}
         </b>
+        <DisabledBadge :node="node" />
 
         <span class="text-body-secondary">
           <template v-if="node[NodeProp.RELATION_NAME] || node[NodeProp.FUNCTION_NAME]">

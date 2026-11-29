@@ -356,3 +356,12 @@ export enum Scope {
   LOCAL = "local",
   TEMP = "temp",
 }
+
+// Resolves a property name built at runtime (e.g. "EXCLUSIVE_SHARED_IO_READ_TIME")
+// to its NodeProp value; the I/O tables assemble prop names from prefixes.
+export function toProperty(key: string): (typeof NodeProp)[keyof typeof NodeProp] {
+  if (!(key in NodeProp)) {
+    throw new Error(`"${key}" is not a valid NodeProp key`);
+  }
+  return NodeProp[key as keyof typeof NodeProp];
+}

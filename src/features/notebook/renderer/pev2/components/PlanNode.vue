@@ -2,6 +2,7 @@
 import { inject, nextTick, onMounted, provide, reactive, ref, watch } from "vue";
 import PlanNodeDetail from "@/components/PlanNodeDetail.vue";
 import NodeBadges from "@/components/NodeBadges.vue";
+import DisabledBadge from "@/components/DisabledBadge.vue";
 import type { IPlan, Node, ViewOptions } from "@/parse/interfaces";
 import { HighlightedNodeIdKey, SelectedNodeIdKey, SelectNodeKey, ViewOptionsKey } from "@/symbols";
 import { keysToString, sortKeys } from "@/parse/formatters";
@@ -141,6 +142,7 @@ function centerCte() {
                 <FontAwesomeIcon fixed-width :icon="faChevronDown" v-else></FontAwesomeIcon>
               </span>
               {{ nodeName }}
+              <DisabledBadge :node="node" />
             </h4>
             <div class="text-nowrap">
               <NodeBadges :node="node" />
