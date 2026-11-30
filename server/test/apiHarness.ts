@@ -41,7 +41,7 @@ export const makeTestApi = ({
     Layer.provideMerge(AppLayer),
     Layer.provideMerge(TestValkeyLive),
     Layer.provideMerge(overrides),
-    // TestServer also gives the file system the ethereal Mailer reads.
+    // TestServer also supplies the FileSystem/Path the ethereal Mailer reads.
     Layer.provideMerge(TestServer),
   );
 

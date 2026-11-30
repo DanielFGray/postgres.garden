@@ -43,6 +43,12 @@ type FieldDefs = Record<string, FieldDef>;
 const fieldDefs: FieldDefs = {
   NODE_ENV: { derive: () => "development" },
 
+  // Development keeps mail in memory. The worker sends a message for every
+  // registration, reset and email change, and a shared Ethereal account that
+  // receives them gets rate-limited, which fails the e2e suite. Set
+  // MAIL_PROVIDER=ethereal to preview a message at ethereal.email instead.
+  MAIL_PROVIDER: { derive: () => "capture" },
+
   // Host/port are informational; `ops dev db up` writes the managed URLs.
   DATABASE_HOST: {
     prompt: { message: "database host:" },
@@ -153,7 +159,17 @@ const program = Effect.gen(function* () {
 
   const existing = yield* readDotenv;
 
-  if (fieldOrder.every((key) => existing[key] !== undefined)) {
+  // A .env left pointing at the shared Ethereal account gets its mail
+  // rate-limited and fails the mail-dependent e2e tests; flip it back to the
+  // capture default the generated .env carries.
+  const mailProviderReset =
+    existing.MAIL_PROVIDER !== undefined && existing.MAIL_PROVIDER !== "capture";
+  if (mailProviderReset) {
+    yield* Effect.logInfo(`MAIL_PROVIDER was ${existing.MAIL_PROVIDER}; reset to capture`);
+    existing.MAIL_PROVIDER = "capture";
+  }
+
+  if (fieldOrder.every((key) => existing[key] !== undefined) && !mailProviderReset) {
     yield* Effect.logInfo(".env already complete");
     return;
   }

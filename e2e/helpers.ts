@@ -6,6 +6,7 @@ import {
   type Page,
 } from "@playwright/test";
 import { loadEnv } from "vite";
+import type { MailProvider } from "@danielfgray/stompbox/mail";
 
 type User = {
   id: string;
@@ -39,6 +40,7 @@ type ServerCommandMap = {
   clearRateLimits: { success: true };
   clearTestOrganizations: { success: true };
   createUser: { user: User };
+  mailProvider: { provider: MailProvider };
   mailTo: Array<{ to: string[]; subject: string; html: string; text: string }>;
   verifyUser: { success: true };
 };
@@ -57,8 +59,9 @@ export async function serverCommand<K extends keyof ServerCommandMap>(
  * The link to `path` in the newest mail sent to `to` that has one, as a user
  * finds it in their inbox. The database keeps only a hash of each emailed
  * token, so the mail is the one place a test can read it: the server under
- * test must run with MAIL_PROVIDER=capture. The worker sends the mail a moment
- * after the request that queued it, so this waits for it.
+ * test must run with MAIL_PROVIDER=capture (the generated `.env` sets it). The
+ * worker sends the mail a moment after the request that queued it, so this
+ * waits for it.
  */
 export async function mailedLink(
   request: APIRequestContext,

@@ -19,7 +19,7 @@ import { rateLimitKeyPrefix } from "./services/rateLimiter.js";
 import { Cookies } from "./services/cookies.js";
 import { PgRootDB, queriesOn, type DB } from "./db.js";
 import { UserRow } from "./rows.js";
-import { MailCapture, MailMessage } from "@danielfgray/stompbox/mail";
+import { MailCapture, MailMessage, mailProvider, MailProvider } from "@danielfgray/stompbox/mail";
 
 const UserQuery = S.Struct({
   username: S.optional(S.String),
@@ -59,6 +59,7 @@ class Testing extends Context.Service<Testing>()("postgres-garden/testing", {
     const sessionKey = yield* sessionKeyOf;
     const rateLimitPrefix = yield* rateLimitKeyPrefix();
     const capture = yield* MailCapture;
+    const provider = yield* mailProvider;
 
     /**
      * Creates a user through `really_create_user`, then opens a session for it.
@@ -161,6 +162,13 @@ class Testing extends Context.Service<Testing>()("postgres-garden/testing", {
       }),
 
       /**
+       * The adapter the server sends through. The e2e suite refuses to run
+       * against anything but `capture`, because its mail would leave the
+       * machine and a shared account would be rate-limited.
+       */
+      mailProvider: Effect.succeed({ provider }),
+
+      /**
        * The mail the capture provider took for `to`, oldest first. The emailed
        * tokens exist only in the mail, so a test reads its link from here, as a
        * user reads it. The list is empty until the worker sends the mail, and
@@ -202,6 +210,7 @@ const LoginQuerySchema = S.Struct({
   redirectTo: S.optionalKey(S.String),
 });
 const MailQuerySchema = S.Struct({ to: S.String });
+const MailProviderSchema = S.Struct({ provider: MailProvider });
 const UsernameQuerySchema = S.Struct({ username: S.optionalKey(S.String) });
 const RegisterBodySchema = S.Struct({
   username: S.String,
@@ -247,6 +256,12 @@ const TestingApiGroup = HttpApiGroup.make("TestingApi")
     HttpApiEndpoint.get("createUser", "/createUser", {
       query: UserQuerySchema,
       success: CreatedUserSchema,
+      error: apiErrors,
+    }),
+  )
+  .add(
+    HttpApiEndpoint.get("mailProvider", "/mailProvider", {
+      success: MailProviderSchema,
       error: apiErrors,
     }),
   )
@@ -301,6 +316,7 @@ export const TestingApiGroupLive = HttpApiBuilder.group(TestingApi, "TestingApi"
       .handle("clearTestUsers", () => testing.clearTestUsers.pipe(Effect.orDie))
       .handle("clearRateLimits", () => testing.clearRateLimits.pipe(Effect.orDie))
       .handle("createUser", ({ query }) => testing.createUser(query).pipe(Effect.orDie))
+      .handle("mailProvider", () => testing.mailProvider)
       .handle("mailTo", ({ query: { to } }) => testing.mailTo(to))
       .handle("verifyUser", ({ query }) =>
         testing.verifyUser(query.username ?? "testuser").pipe(Effect.orDie),

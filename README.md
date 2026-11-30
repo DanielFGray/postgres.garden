@@ -41,6 +41,8 @@ bun run dev
 
 The dev server starts at `http://localhost:3010`, the `PORT` that `bun run init` writes to `.env`.
 
+Mail stays in memory on the dev server (`MAIL_PROVIDER=capture` in the generated `.env`): no message leaves the machine, and `GET /api/testing/mailTo?to=<address>` returns what was sent, links included. Set `MAIL_PROVIDER=ethereal` to preview rendered mail at ethereal.email instead; the e2e suite refuses to run against it.
+
 ### What `bun run init` does
 
 1. **`env:init`** — generates a `.env` file with random passwords and sensible defaults

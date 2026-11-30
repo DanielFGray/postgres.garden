@@ -243,8 +243,6 @@ tests that run in seconds.
   (`Effect.withSpan` in `ApiCaller.call`, carried on the relayed request as
   `traceparent`) go nowhere yet. Wiring a webview telemetry bootstrap is its
   own task after adoption.
-- `MAIL_PROVIDER=capture` must be set on the dev server for the mail-dependent
-  e2e tests; without it five of them fail while hunting for captured mail.
 
 ### The account settings
 
