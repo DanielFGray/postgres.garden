@@ -26,6 +26,14 @@ interface JitElement {
   node: object;
 }
 
+// Upstream assumes every capture group a regex declares is present once exec
+// matched; the index signature drops the undefined that
+// noUncheckedIndexedAccess adds to plain RegExpExecArray indexing.
+type MatchGroups = RegExpExecArray & { readonly [index: number]: string };
+function execGroups(re: RegExp, text: string): MatchGroups | null {
+  return re.exec(text) as MatchGroups | null;
+}
+
 type recurseItemType = Array<[Node, recurseItemType]>;
 
 export class PlanService {
@@ -95,9 +103,9 @@ export class PlanService {
         child[NodeProp.PARENT_RELATIONSHIP] !== "SubPlan"
       ) {
         child[NodeProp.WORKERS_PLANNED_BY_GATHER] =
-          node[NodeProp.WORKERS_PLANNED] || node[NodeProp.WORKERS_PLANNED_BY_GATHER];
+          (node[NodeProp.WORKERS_PLANNED] || node[NodeProp.WORKERS_PLANNED_BY_GATHER]) ?? 0;
         child[NodeProp.WORKERS_LAUNCHED_BY_GATHER] =
-          node[NodeProp.WORKERS_LAUNCHED] || node[NodeProp.WORKERS_LAUNCHED_BY_GATHER];
+          (node[NodeProp.WORKERS_LAUNCHED] || node[NodeProp.WORKERS_LAUNCHED_BY_GATHER]) ?? 0;
       }
       if (this.isCTE(child)) {
         plan.ctes.push(child);
@@ -205,6 +213,7 @@ export class PlanService {
         if (f !== Infinity) {
           return f;
         }
+        return undefined;
       }),
     ) as number;
     plan.content.maxEstimateFactor = highestEstimateFactor * 2 || 1;
@@ -335,27 +344,29 @@ export class PlanService {
       if (!subPlan[NodeProp.SUBPLAN_NAME]) {
         return;
       }
-      const matches = /(InitPlan\s+[1-9]+)(?:\s+\(returns (\$[0-9]+)\))*/m.exec(
+      const matches = execGroups(
+        /(InitPlan\s+[1-9]+)(?:\s+\(returns (\$[0-9]+)\))*/m,
         subPlan[NodeProp.SUBPLAN_NAME] as string,
       );
       if (!matches) {
         return;
       }
-      const name = matches[2] || matches[1];
+      const name = matches[2]! || matches[1]!;
 
       // Find all nodes that are using data from this InitPlan
       // There should be the name of the sub plan somewhere in the extra info
       _.each(
         _.filter(this.flat, (node) => node[NodeProp.PARENT_RELATIONSHIP] != "InitPlan"),
         (node) => {
-          _.each(node, (value) => {
+          _.each(node, (value): boolean | void => {
             if (typeof value != "string") {
               return;
             }
             // Value for node property should contain sub plan name (with a number
             // matching exactly)
             // Never executed nodes (time == 0) are not taken into account
-            const matches = new RegExp(`.*${name.replace(/[^a-zA-Z0-9]/g, "\\$&")}[0-9]?`).exec(
+            const matches = execGroups(
+              new RegExp(`.*${name.replace(/[^a-zA-Z0-9]/g, "\\$&")}[0-9]?`),
               value,
             );
             if (matches && node[NodeProp.EXCLUSIVE_DURATION]) {
@@ -449,7 +460,7 @@ export class PlanService {
       const data = JSON.parse(source);
       return this.getPlanContent(data);
     } catch {
-      if (/^(\s*)(\[|\{)\s*\n.*?\1(\]|\})\s*/gms.exec(source)) {
+      if (execGroups(/^(\s*)(\[|\{)\s*\n.*?\1(\]|\})\s*/gms, source)) {
         return this.fromJson(source);
       }
       return this.fromText(source);
@@ -464,18 +475,18 @@ export class PlanService {
     // Now, find first line of explain, and cache it's prefix (some spaces ...)
     let prefix = "";
     let firstLineIndex = 0;
-    _.each(sourceLines, (l: string, index: number) => {
-      const matches = /^(\s*)(\[|\{)\s*$/.exec(l);
+    _.each(sourceLines, (l: string, index: number): boolean | void => {
+      const matches = execGroups(/^(\s*)(\[|\{)\s*$/, l);
       if (matches) {
-        prefix = matches[1];
+        prefix = matches[1]!;
         firstLineIndex = index;
         return false;
       }
     });
     // now find last line
     let lastLineIndex = 0;
-    _.each(sourceLines, (l: string, index: number) => {
-      const matches = new RegExp("^" + prefix + "(]|})s*$").exec(l);
+    _.each(sourceLines, (l: string, index: number): boolean | void => {
+      const matches = execGroups(new RegExp("^" + prefix + "(]|})s*$"), l);
       if (matches) {
         lastLineIndex = index;
         return false;
@@ -543,8 +554,8 @@ export class PlanService {
         }
       } else if (
         0 < out.length &&
-        previousLine.match(/^.*,\s*$/) &&
-        !sameIndent(previousLine, line) &&
+        previousLine!.match(/^.*,\s*$/) &&
+        !sameIndent(previousLine!, line) &&
         !line.match(/^\s*->/i)
       ) {
         // If previous line was an info line (Output, Sort Key, … with a list
@@ -697,79 +708,79 @@ export class PlanService {
       // remove indentation
       line = line.replace(indentationRegex, "");
 
-      const emptyLineMatches = emptyLineRegex.exec(line);
-      const headerMatches = headerRegex.exec(line);
-      const nodeMatches = nodeRegex.exec(line);
-      const subMatches = subRegex.exec(line);
+      const emptyLineMatches = execGroups(emptyLineRegex, line);
+      const headerMatches = execGroups(headerRegex, line);
+      const nodeMatches = execGroups(nodeRegex, line);
+      const subMatches = execGroups(subRegex, line);
 
-      const cteMatches = cteRegex.exec(line);
-      const triggerMatches = triggerRegex.exec(line);
-      const workerMatches = workerRegex.exec(line);
-      const jitMatches = jitRegex.exec(line);
-      const planningMatches = planningRegex.exec(line);
-      const serializationMatches = serializationRegex.exec(line);
+      const cteMatches = execGroups(cteRegex, line);
+      const triggerMatches = execGroups(triggerRegex, line);
+      const workerMatches = execGroups(workerRegex, line);
+      const jitMatches = execGroups(jitRegex, line);
+      const planningMatches = execGroups(planningRegex, line);
+      const serializationMatches = execGroups(serializationRegex, line);
 
-      const extraMatches = extraRegex.exec(line);
+      const extraMatches = execGroups(extraRegex, line);
 
       if (emptyLineMatches || headerMatches) {
         return;
       } else if (nodeMatches && !cteMatches && !subMatches) {
-        //const prefix = nodeMatches[NodeMatch.Prefix]
-        const neverExecuted = nodeMatches[NodeMatch.NeverExecuted];
-        const newNode: Node = new Node(nodeMatches[NodeMatch.Type]);
+        //const prefix = nodeMatches[NodeMatch.Prefix]!
+        const neverExecuted = nodeMatches[NodeMatch.NeverExecuted]!;
+        const newNode: Node = new Node(nodeMatches[NodeMatch.Type]!);
         if (
-          (nodeMatches[NodeMatch.EstimatedStartupCost1] &&
-            nodeMatches[NodeMatch.EstimatedTotalCost1]) ||
-          (nodeMatches[NodeMatch.EstimatedStartupCost2] &&
-            nodeMatches[NodeMatch.EstimatedTotalCost2])
+          (nodeMatches[NodeMatch.EstimatedStartupCost1]! &&
+            nodeMatches[NodeMatch.EstimatedTotalCost1]!) ||
+          (nodeMatches[NodeMatch.EstimatedStartupCost2]! &&
+            nodeMatches[NodeMatch.EstimatedTotalCost2]!)
         ) {
           newNode[NodeProp.STARTUP_COST] = parseFloat(
-            nodeMatches[NodeMatch.EstimatedStartupCost1] ||
-              nodeMatches[NodeMatch.EstimatedStartupCost2],
+            nodeMatches[NodeMatch.EstimatedStartupCost1]! ||
+              nodeMatches[NodeMatch.EstimatedStartupCost2]!,
           );
           newNode[NodeProp.TOTAL_COST] = parseFloat(
-            nodeMatches[NodeMatch.EstimatedTotalCost1] ||
-              nodeMatches[NodeMatch.EstimatedTotalCost2],
+            nodeMatches[NodeMatch.EstimatedTotalCost1]! ||
+              nodeMatches[NodeMatch.EstimatedTotalCost2]!,
           );
           newNode[NodeProp.PLAN_ROWS] = parseInt(
-            nodeMatches[NodeMatch.EstimatedRows] || nodeMatches[NodeMatch.EstimatedRows2],
+            nodeMatches[NodeMatch.EstimatedRows]! || nodeMatches[NodeMatch.EstimatedRows2]!,
             0,
           );
           newNode[NodeProp.PLAN_WIDTH] = parseInt(
-            nodeMatches[NodeMatch.EstimatedRowWidth] || nodeMatches[NodeMatch.EstimatedRowWidth2],
+            nodeMatches[NodeMatch.EstimatedRowWidth]! || nodeMatches[NodeMatch.EstimatedRowWidth2]!,
             0,
           );
         }
         if (
-          (nodeMatches[NodeMatch.ActualTimeFirst1] && nodeMatches[NodeMatch.ActualTimeLast1]) ||
-          (nodeMatches[NodeMatch.ActualTimeFirst2] && nodeMatches[NodeMatch.ActualTimeLast2])
+          (nodeMatches[NodeMatch.ActualTimeFirst1]! && nodeMatches[NodeMatch.ActualTimeLast1]!) ||
+          (nodeMatches[NodeMatch.ActualTimeFirst2]! && nodeMatches[NodeMatch.ActualTimeLast2]!)
         ) {
           newNode[NodeProp.ACTUAL_STARTUP_TIME] = parseFloat(
-            nodeMatches[NodeMatch.ActualTimeFirst1] || nodeMatches[NodeMatch.ActualTimeFirst2],
+            nodeMatches[NodeMatch.ActualTimeFirst1]! || nodeMatches[NodeMatch.ActualTimeFirst2]!,
           );
           newNode[NodeProp.ACTUAL_TOTAL_TIME] = parseFloat(
-            nodeMatches[NodeMatch.ActualTimeLast1] || nodeMatches[NodeMatch.ActualTimeLast2],
+            nodeMatches[NodeMatch.ActualTimeLast1]! || nodeMatches[NodeMatch.ActualTimeLast2]!,
           );
         }
 
         if (
-          (nodeMatches[NodeMatch.ActualRows1] && nodeMatches[NodeMatch.ActualLoops1]) ||
-          (nodeMatches[NodeMatch.ActualRows2] && nodeMatches[NodeMatch.ActualLoops2])
+          (nodeMatches[NodeMatch.ActualRows1]! && nodeMatches[NodeMatch.ActualLoops1]!) ||
+          (nodeMatches[NodeMatch.ActualRows2]! && nodeMatches[NodeMatch.ActualLoops2]!)
         ) {
           const actual_rows =
-            nodeMatches[NodeMatch.ActualRows1] || nodeMatches[NodeMatch.ActualRows2];
+            nodeMatches[NodeMatch.ActualRows1]! || nodeMatches[NodeMatch.ActualRows2]!;
           if (actual_rows.indexOf(".") != -1) {
             newNode[NodeProp.ACTUAL_ROWS_FRACTIONAL] = true;
           }
           newNode[NodeProp.ACTUAL_ROWS] = parseFloat(actual_rows);
           newNode[NodeProp.ACTUAL_LOOPS] = parseInt(
-            nodeMatches[NodeMatch.ActualLoops1] || nodeMatches[NodeMatch.ActualLoops2],
+            nodeMatches[NodeMatch.ActualLoops1]! || nodeMatches[NodeMatch.ActualLoops2]!,
             0,
           );
         }
 
-        if (nodeMatches[NodeMatch.PartialMode]) {
-          newNode[NodeProp.PARTIAL_MODE] = nodeMatches[NodeMatch.PartialMode];
+        if (nodeMatches[NodeMatch.PartialMode]!) {
+          newNode[NodeProp.PARTIAL_MODE] = nodeMatches[NodeMatch.PartialMode]!;
         }
 
         if (neverExecuted) {
@@ -816,20 +827,20 @@ export class PlanService {
         }
         previousElement.node.Plans?.push(newNode);
       } else if (subMatches) {
-        //const prefix = subMatches[1]
-        const type = subMatches[2];
+        //const prefix = subMatches[1]!
+        const type = subMatches[2]!;
         // Remove elements from elementsAtDepth for deeper levels
         _.remove(elementsAtDepth, (e) => e[0] >= depth);
         const previousElement = _.last(elementsAtDepth)?.[1];
         const element = {
           node: previousElement?.node as Node,
           subelementType: type.toLowerCase(),
-          name: subMatches[0],
+          name: subMatches[0]!,
         };
         elementsAtDepth.push([depth, element]);
       } else if (cteMatches) {
-        //const prefix = cteMatches[1]
-        const cteName = cteMatches[2];
+        //const prefix = cteMatches[1]!
+        const cteName = cteMatches[2]!;
         // Remove elements from elementsAtDepth for deeper levels
         _.remove(elementsAtDepth, (e) => e[0] >= depth);
         const previousElement = _.last(elementsAtDepth)?.[1];
@@ -840,8 +851,8 @@ export class PlanService {
         };
         elementsAtDepth.push([depth, element]);
       } else if (workerMatches) {
-        //const prefix = workerMatches[1]
-        const workerNumber = parseInt(workerMatches[WorkerMatch.Number], 0);
+        //const prefix = workerMatches[1]!
+        const workerNumber = parseInt(workerMatches[WorkerMatch.Number]!, 0);
         const previousElement = _.last(elementsAtDepth)?.[1] as NodeElement;
         if (!previousElement) {
           return;
@@ -856,30 +867,30 @@ export class PlanService {
         }
         workerAtDepth = [depth, worker];
         if (
-          workerMatches[WorkerMatch.ActualTimeFirst] &&
-          workerMatches[WorkerMatch.ActualTimeLast]
+          workerMatches[WorkerMatch.ActualTimeFirst]! &&
+          workerMatches[WorkerMatch.ActualTimeLast]!
         ) {
           worker[NodeProp.ACTUAL_STARTUP_TIME] = parseFloat(
-            workerMatches[WorkerMatch.ActualTimeFirst],
+            workerMatches[WorkerMatch.ActualTimeFirst]!,
           );
           worker[NodeProp.ACTUAL_TOTAL_TIME] = parseFloat(
-            workerMatches[WorkerMatch.ActualTimeLast],
+            workerMatches[WorkerMatch.ActualTimeLast]!,
           );
-          worker[NodeProp.ACTUAL_ROWS] = parseInt(workerMatches[WorkerMatch.ActualRows], 0);
-          worker[NodeProp.ACTUAL_LOOPS] = parseInt(workerMatches[WorkerMatch.ActualLoops], 0);
+          worker[NodeProp.ACTUAL_ROWS] = parseInt(workerMatches[WorkerMatch.ActualRows]!, 0);
+          worker[NodeProp.ACTUAL_LOOPS] = parseInt(workerMatches[WorkerMatch.ActualLoops]!, 0);
         }
 
-        if (this.parseSort(workerMatches[WorkerMatch.Extra], worker)) {
+        if (this.parseSort(workerMatches[WorkerMatch.Extra]!, worker)) {
           return;
         }
 
-        if (this.parseHashAggBatches(workerMatches[WorkerMatch.Extra], worker)) {
+        if (this.parseHashAggBatches(workerMatches[WorkerMatch.Extra]!, worker)) {
           return;
         }
 
         // extra info
-        const info = workerMatches[WorkerMatch.Extra].split(/: (.+)/).filter((x) => x);
-        if (workerMatches[WorkerMatch.Extra]) {
+        const info = workerMatches[WorkerMatch.Extra]!.split(/: (.+)/).filter((x) => x);
+        if (workerMatches[WorkerMatch.Extra]!) {
           if (!info[1]) {
             return;
           }
@@ -891,9 +902,9 @@ export class PlanService {
         _.remove(elementsAtDepth, (e) => e[0] >= depth);
         root.Triggers = root.Triggers || [];
         root.Triggers.push({
-          "Trigger Name": triggerMatches[TriggerMatch.Name],
-          Time: this.parseTime(triggerMatches[TriggerMatch.Time]),
-          Calls: triggerMatches[TriggerMatch.Calls],
+          "Trigger Name": triggerMatches[TriggerMatch.Name]!,
+          Time: this.parseTime(triggerMatches[TriggerMatch.Time]!),
+          Calls: triggerMatches[TriggerMatch.Calls]!,
         });
       } else if (jitMatches) {
         let element;
@@ -925,15 +936,15 @@ export class PlanService {
         elementsAtDepth.push([1, element]);
       } else if (serializationMatches) {
         root.Serialization = {
-          Time: parseFloat(serializationMatches[SerializationMatch.Time]),
-          "Output Volume": parseInt(serializationMatches[SerializationMatch.Output]),
+          Time: parseFloat(serializationMatches[SerializationMatch.Time]!),
+          "Output Volume": parseInt(serializationMatches[SerializationMatch.Output]!),
         } as ISerialization;
         const element = {
           node: root.Serialization,
         };
         elementsAtDepth.push([1, element]);
       } else if (extraMatches) {
-        //const prefix = extraMatches[1]
+        //const prefix = extraMatches[1]!
 
         // Remove elements from elementsAtDepth for deeper levels
         // Depth == 1 is a special case here. Global info (for example
@@ -955,7 +966,7 @@ export class PlanService {
           return;
         }
 
-        const info = extraMatches[2].split(/: (.+)/).filter((x) => x);
+        const info = extraMatches[2]!.split(/: (.+)/).filter((x) => x);
         if (!info[1]) {
           return;
         }
@@ -964,83 +975,83 @@ export class PlanService {
           return;
         }
 
-        if (this.parseSort(extraMatches[2], element as Node)) {
+        if (this.parseSort(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseGroupHashSortKey(extraMatches[2], element as Node)) {
+        if (this.parseGroupHashSortKey(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseBuffers(extraMatches[2], element as Node)) {
+        if (this.parseBuffers(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseBuckets(extraMatches[2], element as Node)) {
+        if (this.parseBuckets(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parsePlannedPartitions(extraMatches[2], element as Node)) {
+        if (this.parsePlannedPartitions(extraMatches[2]!, element as Node)) {
           return;
         }
 
         if (
           this.parseHashAggBatches(
-            extraMatches[2],
+            extraMatches[2]!,
             workerAtDepth ? workerAtDepth[1] : (element as Node),
           )
         ) {
           return;
         }
 
-        if (this.parseWAL(extraMatches[2], element as Node)) {
+        if (this.parseWAL(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseIOTimings(extraMatches[2], element as Node)) {
+        if (this.parseIOTimings(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseOptions(extraMatches[2], element as Node)) {
+        if (this.parseOptions(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseTiming(extraMatches[2], element as Node)) {
+        if (this.parseTiming(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseSettings(extraMatches[2], element as Node)) {
+        if (this.parseSettings(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseSortGroups(extraMatches[2], element as Node)) {
+        if (this.parseSortGroups(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseSortKey(extraMatches[2], element as Node)) {
+        if (this.parseSortKey(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseDisabled(extraMatches[2], element as Node)) {
+        if (this.parseDisabled(extraMatches[2]!, element as Node)) {
           return;
         }
 
-        if (this.parseMemory(extraMatches[2], element as unknown as IPlanning)) {
+        if (this.parseMemory(extraMatches[2]!, element as unknown as IPlanning)) {
           return;
         }
 
-        if (this.parseCache(extraMatches[2], element as Node)) {
+        if (this.parseCache(extraMatches[2]!, element as Node)) {
           return;
         }
 
         // remove the " ms" unit in case of time
-        let value: string | number = info[1].replace(/(\s*ms)$/, "");
+        let value: string | number = info[1]!.replace(/(\s*ms)$/, "");
         // try to convert to number
         if (parseFloat(value)) {
           value = parseFloat(value);
         }
 
-        let property = info[0];
+        let property = info[0]!;
         if (property.indexOf(" runtime") !== -1 || property.indexOf(" time") !== -1) {
           property = _.startCase(property);
         }
@@ -1056,9 +1067,9 @@ export class PlanService {
 
   private parseSortKey(text: string, el: Node): boolean {
     const sortRegex = /^\s*((?:Sort|Presorted) Key):\s+(.*)/g;
-    const sortMatches = sortRegex.exec(text);
+    const sortMatches = execGroups(sortRegex, text);
     if (sortMatches) {
-      el[sortMatches[1]] = _.map(splitBalanced(sortMatches[2], ","), _.trim);
+      el[sortMatches[1]!] = _.map(splitBalanced(sortMatches[2]!, ","), _.trim);
       return true;
     }
     return false;
@@ -1071,11 +1082,11 @@ export class PlanService {
       SpaceUsed,
     }
     const sortRegex = /^(\s*)Sort Method:\s+(.*)\s+(Memory|Disk):\s+(?:(\S*)kB)\s*$/g;
-    const sortMatches = sortRegex.exec(text);
+    const sortMatches = execGroups(sortRegex, text);
     if (sortMatches) {
-      el[NodeProp.SORT_METHOD] = sortMatches[SortMatch.Method].trim();
-      el[NodeProp.SORT_SPACE_USED] = sortMatches[SortMatch.SpaceUsed];
-      el[NodeProp.SORT_SPACE_TYPE] = sortMatches[SortMatch.SpaceType];
+      el[NodeProp.SORT_METHOD] = sortMatches[SortMatch.Method]!.trim();
+      el[NodeProp.SORT_SPACE_USED] = sortMatches[SortMatch.SpaceUsed]!;
+      el[NodeProp.SORT_SPACE_TYPE] = sortMatches[SortMatch.SpaceType]!;
       return true;
     }
     return false;
@@ -1086,7 +1097,7 @@ export class PlanService {
      * Groups
      */
     const buffersRegex = /Buffers:\s+(.*)\s*$/g;
-    const buffersMatches = buffersRegex.exec(text);
+    const buffersMatches = execGroups(buffersRegex, text);
 
     /*
      * Groups:
@@ -1094,16 +1105,16 @@ export class PlanService {
      * 2: info
      */
     if (buffersMatches) {
-      _.each(buffersMatches[1].split(/,\s+/), (infos) => {
+      _.each(buffersMatches[1]!.split(/,\s+/), (infos) => {
         const bufferInfoRegex = /(shared|temp|local)\s+(.*)$/g;
-        const m = bufferInfoRegex.exec(infos);
+        const m = execGroups(bufferInfoRegex, infos);
         if (m) {
-          const type = m[1];
+          const type = m[1]!;
           // Initiate with default value
           _.each(["hit", "read", "written", "dirtied"], (method) => {
             el[_.map([type, method, "blocks"], _.capitalize).join(" ")] = 0;
           });
-          _.each(m[2].split(/\s+/), (buffer) => {
+          _.each(m[2]!.split(/\s+/), (buffer) => {
             this.parseBuffer(buffer, type, el);
           });
         }
@@ -1115,8 +1126,8 @@ export class PlanService {
 
   private parseBuffer(text: string, type: string, el: Node): void {
     const s = text.split(/=/);
-    const method = s[0];
-    const value = parseInt(s[1], 0);
+    const method = s[0]!;
+    const value = parseInt(s[1]!, 0);
     el[_.map([type, method, "blocks"], _.capitalize).join(" ")] = value;
   }
 
@@ -1131,16 +1142,16 @@ export class PlanService {
 
     const bucketsRegex =
       /Buckets:\s+([0-9]*)(?:\s*\(originally\s+([0-9]*)\))*\s+Batches:\s+([0-9]*)(?:\s*\(originally\s+([0-9]*)\))*\s+Memory Usage:\s+([0-9]*)kB\s*$/g;
-    const bucketsMatches = bucketsRegex.exec(text);
+    const bucketsMatches = execGroups(bucketsRegex, text);
 
     if (bucketsMatches) {
-      el[NodeProp.HASH_BUCKETS] = parseInt(bucketsMatches[BucketsMatch.Buckets], 0);
-      el[NodeProp.HASH_BATCHES] = parseInt(bucketsMatches[BucketsMatch.Batches], 0);
+      el[NodeProp.HASH_BUCKETS] = parseInt(bucketsMatches[BucketsMatch.Buckets]!, 0);
+      el[NodeProp.HASH_BATCHES] = parseInt(bucketsMatches[BucketsMatch.Batches]!, 0);
       el[NodeProp.ORIGINAL_HASH_BUCKETS] =
-        parseInt(bucketsMatches[BucketsMatch.OriginalBuckets], 0) || el[NodeProp.HASH_BUCKETS];
+        parseInt(bucketsMatches[BucketsMatch.OriginalBuckets]!, 0) || el[NodeProp.HASH_BUCKETS];
       el[NodeProp.ORIGINAL_HASH_BATCHES] =
-        parseInt(bucketsMatches[BucketsMatch.OriginalBatches], 0) || el[NodeProp.HASH_BATCHES];
-      el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(bucketsMatches[BucketsMatch.MemoryUsage], 0);
+        parseInt(bucketsMatches[BucketsMatch.OriginalBatches]!, 0) || el[NodeProp.HASH_BATCHES];
+      el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(bucketsMatches[BucketsMatch.MemoryUsage]!, 0);
       return true;
     }
     return false;
@@ -1156,22 +1167,22 @@ export class PlanService {
 
     const plannedPartitionsRegex =
       /Planned Partitions:\s+([0-9]*)(?:\s+Batches:\s+([0-9]*))*(?:\s+Memory Usage:\s+([0-9]*)kB)*(?:\s*Disk Usage:\s+([0-9]*)kB)*\s*$/g;
-    const plannedPartitionsMatches = plannedPartitionsRegex.exec(text);
+    const plannedPartitionsMatches = execGroups(plannedPartitionsRegex, text);
 
     if (plannedPartitionsMatches) {
       el[NodeProp.PLANNED_PARTITIONS] = parseInt(
-        plannedPartitionsMatches[PlannedPartitionsMatch.Partitions],
+        plannedPartitionsMatches[PlannedPartitionsMatch.Partitions]!,
         0,
       );
-      const batches = plannedPartitionsMatches[PlannedPartitionsMatch.Batches];
+      const batches = plannedPartitionsMatches[PlannedPartitionsMatch.Batches]!;
       if (batches) {
         el[NodeProp.HASHAGG_BATCHES] = parseInt(batches, 0);
       }
-      const memoryUsage = plannedPartitionsMatches[PlannedPartitionsMatch.MemoryUsage];
+      const memoryUsage = plannedPartitionsMatches[PlannedPartitionsMatch.MemoryUsage]!;
       if (memoryUsage) {
         el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(memoryUsage);
       }
-      const diskUsage = plannedPartitionsMatches[PlannedPartitionsMatch.DiskUsage];
+      const diskUsage = plannedPartitionsMatches[PlannedPartitionsMatch.DiskUsage]!;
       if (diskUsage) {
         el[NodeProp.DISK_USAGE] = parseInt(diskUsage);
       }
@@ -1182,14 +1193,14 @@ export class PlanService {
 
   private parseHashAggBatches(text: string, el: Node | Worker): boolean {
     const matches =
-      /^\s*Batches:\s+(\d+)\s+Memory Usage:\s+(\d+)kB(?:\s+Disk Usage:\s+(\d+)kB)?\s*$/.exec(text);
+      execGroups(/^\s*Batches:\s+(\d+)\s+Memory Usage:\s+(\d+)kB(?:\s+Disk Usage:\s+(\d+)kB)?\s*$/, text);
     if (!matches) {
       return false;
     }
-    el[NodeProp.HASHAGG_BATCHES] = parseInt(matches[1]);
-    el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(matches[2]);
-    if (matches[3]) {
-      el[NodeProp.DISK_USAGE] = parseInt(matches[3]);
+    el[NodeProp.HASHAGG_BATCHES] = parseInt(matches[1]!);
+    el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(matches[2]!);
+    if (matches[3]!) {
+      el[NodeProp.DISK_USAGE] = parseInt(matches[3]!);
     }
     return true;
   }
@@ -1202,17 +1213,17 @@ export class PlanService {
 
   private parseWAL(text: string, el: Node): boolean {
     const WALRegex = /WAL:\s+(.*)\s*$/g;
-    const WALMatches = WALRegex.exec(text);
+    const WALMatches = execGroups(WALRegex, text);
 
     if (WALMatches) {
       // Initiate with default value
       _.each(["Records", "Bytes", "FPI"], (type) => {
         el["WAL " + type] = 0;
       });
-      _.each(WALMatches[1].split(/\s+/), (t) => {
+      _.each(WALMatches[1]!.split(/\s+/), (t) => {
         const s = t.split(/=/);
-        const type = s[0];
-        const value = parseInt(s[1], 0);
+        const type = s[0]!;
+        const value = parseInt(s[1]!, 0);
         let typeCaps;
         switch (type) {
           case "fpi":
@@ -1234,7 +1245,7 @@ export class PlanService {
      * Groups
      */
     const iotimingsRegex = /I\/O Timings:\s+(.*)\s*$/g;
-    const iotimingsMatches = iotimingsRegex.exec(text);
+    const iotimingsMatches = execGroups(iotimingsRegex, text);
 
     if (!iotimingsMatches) {
       return false;
@@ -1248,14 +1259,14 @@ export class PlanService {
     let operationMatch;
 
     // 1. Handle scoped timings like "local read=10 write=20"
-    while ((scopeMatch = scopeRegex.exec(text)) !== null) {
-      const scope = scopeMatch[1];
-      const operationsString = scopeMatch[2];
+    while ((scopeMatch = execGroups(scopeRegex, text)) !== null) {
+      const scope = scopeMatch[1]!;
+      const operationsString = scopeMatch[2]!;
 
       const entry = { scope, read: 0, write: 0 };
 
-      while ((operationMatch = operationRegex.exec(operationsString)) !== null) {
-        entry[operationMatch[1] as "read" | "write"] = parseFloat(operationMatch[2]);
+      while ((operationMatch = execGroups(operationRegex, operationsString)) !== null) {
+        entry[operationMatch[1]! as "read" | "write"] = parseFloat(operationMatch[2]!);
       }
 
       results.push(entry);
@@ -1266,8 +1277,8 @@ export class PlanService {
     const unscoped = { scope: undefined, read: 0, write: 0 };
     let found = false;
 
-    while ((operationMatch = operationRegex.exec(rest)) !== null) {
-      unscoped[operationMatch[1] as "read" | "write"] = parseFloat(operationMatch[2]);
+    while ((operationMatch = execGroups(operationRegex, rest)) !== null) {
+      unscoped[operationMatch[1]! as "read" | "write"] = parseFloat(operationMatch[2]!);
       found = true;
     }
 
@@ -1321,17 +1332,17 @@ export class PlanService {
      * Groups
      */
     const optionsRegex = /^(\s*)Options:\s+(.*)$/g;
-    const optionsMatches = optionsRegex.exec(text);
+    const optionsMatches = execGroups(optionsRegex, text);
 
     if (optionsMatches) {
       el.Options = {};
-      const options = optionsMatches[2].split(/\s*,\s*/);
+      const options = optionsMatches[2]!.split(/\s*,\s*/);
       let matches;
       _.each(options, (option) => {
         const reg = /^(\S*)\s+(.*)$/g;
-        matches = reg.exec(option);
+        matches = execGroups(reg, option);
         if (matches && el.Options) {
-          el.Options[matches[1]] = JSON.parse(matches[2]);
+          el.Options[matches[1]!] = JSON.parse(matches[2]!);
         }
       });
       return true;
@@ -1347,17 +1358,17 @@ export class PlanService {
      * Groups
      */
     const timingRegex = /^(\s*)Timing:\s+(.*)$/g;
-    const timingMatches = timingRegex.exec(text);
+    const timingMatches = execGroups(timingRegex, text);
 
     if (timingMatches) {
       el.Timing = {};
-      const timings = timingMatches[2].split(/\s*,\s*/);
+      const timings = timingMatches[2]!.split(/\s*,\s*/);
       let matches;
       _.each(timings, (option) => {
         const reg = /^(\S*)\s+(.*)$/g;
-        matches = reg.exec(option);
+        matches = execGroups(reg, option);
         if (matches && el.Timing) {
-          el.Timing[matches[1]] = this.parseTime(matches[2]);
+          el.Timing[matches[1]!] = this.parseTime(matches[2]!);
         }
       });
       return true;
@@ -1374,17 +1385,17 @@ export class PlanService {
     // eg. Settings: constraint_exclusion = 'on', effective_cache_size = '30GB'
 
     const settingsRegex = /^(\s*)Settings:\s*(.*)$/g;
-    const settingsMatches = settingsRegex.exec(text);
+    const settingsMatches = execGroups(settingsRegex, text);
 
     if (settingsMatches) {
       el.Settings = {};
-      const settings = splitBalanced(settingsMatches[2], ",");
+      const settings = splitBalanced(settingsMatches[2]!, ",");
       let matches;
       _.each(settings, (option) => {
         const reg = /^(\S*)\s+=\s+(.*)$/g;
-        matches = reg.exec(_.trim(option));
+        matches = execGroups(reg, _.trim(option));
         if (matches && el.Settings) {
-          el.Settings[matches[1]] = matches[2].replace(/'/g, "");
+          el.Settings[matches[1]!] = matches[2]!.replace(/'/g, "");
         }
       });
       return true;
@@ -1397,21 +1408,21 @@ export class PlanService {
     // eg. Full-sort Groups: 312500  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
     const sortGroupsRegex =
       /^\s*(Full-sort|Pre-sorted) Groups:\s+([0-9]*)\s+Sort Method[s]*:\s+(.*)\s+Average Memory:\s+(\S*)kB\s+Peak Memory:\s+(\S*)kB.*$/g;
-    const matches = sortGroupsRegex.exec(text);
+    const matches = execGroups(sortGroupsRegex, text);
 
     if (matches) {
       const groups: SortGroups = {
-        [NodeProp.GROUP_COUNT]: parseInt(matches[2], 0),
-        [NodeProp.SORT_METHODS_USED]: _.map(matches[3].split(","), _.trim),
+        [NodeProp.GROUP_COUNT]: parseInt(matches[2]!, 0),
+        [NodeProp.SORT_METHODS_USED]: _.map(matches[3]!.split(","), _.trim),
         [NodeProp.SORT_SPACE_MEMORY]: {
-          [NodeProp.AVERAGE_SORT_SPACE_USED]: parseInt(matches[4], 0),
-          [NodeProp.PEAK_SORT_SPACE_USED]: parseInt(matches[5], 0),
+          [NodeProp.AVERAGE_SORT_SPACE_USED]: parseInt(matches[4]!, 0),
+          [NodeProp.PEAK_SORT_SPACE_USED]: parseInt(matches[5]!, 0),
         },
       };
 
-      if (matches[1] === "Full-sort") {
+      if (matches[1]! === "Full-sort") {
         el[NodeProp.FULL_SORT_GROUPS] = groups;
-      } else if (matches[1] === "Pre-sorted") {
+      } else if (matches[1]! === "Pre-sorted") {
         el[NodeProp.PRE_SORTED_GROUPS] = groups;
       } else {
         throw new Error("Unsupported sort groups method");
@@ -1445,14 +1456,14 @@ export class PlanService {
     }
     const cacheRegex =
       /^(\s*)Hits:\s+(\d+)\s+Misses:\s+(\d+)\s+Evictions:\s+(\d+)\s+Overflows:\s+(\d+)\s+Memory Usage:\s+(\d+)kB\s*$/;
-    const cacheMatches = cacheRegex.exec(text);
+    const cacheMatches = execGroups(cacheRegex, text);
 
     if (cacheMatches) {
-      el[NodeProp.CACHE_HITS] = parseInt(cacheMatches[CacheMatch.Hits], 0);
-      el[NodeProp.CACHE_MISSES] = parseInt(cacheMatches[CacheMatch.Misses], 0);
-      el[NodeProp.CACHE_EVICTIONS] = parseInt(cacheMatches[CacheMatch.Evictions], 0);
-      el[NodeProp.CACHE_OVERFLOWS] = parseInt(cacheMatches[CacheMatch.Overflows], 0);
-      el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(cacheMatches[CacheMatch.MemoryUsage], 0);
+      el[NodeProp.CACHE_HITS] = parseInt(cacheMatches[CacheMatch.Hits]!, 0);
+      el[NodeProp.CACHE_MISSES] = parseInt(cacheMatches[CacheMatch.Misses]!, 0);
+      el[NodeProp.CACHE_EVICTIONS] = parseInt(cacheMatches[CacheMatch.Evictions]!, 0);
+      el[NodeProp.CACHE_OVERFLOWS] = parseInt(cacheMatches[CacheMatch.Overflows]!, 0);
+      el[NodeProp.PEAK_MEMORY_USAGE] = parseInt(cacheMatches[CacheMatch.MemoryUsage]!, 0);
       return true;
     }
     return false;
@@ -1466,11 +1477,11 @@ export class PlanService {
       Allocated = 3,
     }
     const memoryRegex = /^(\s*)Memory:\s+used=(\d+)kB.*allocated=(\d+)kB.*$/;
-    const memoryMatches = memoryRegex.exec(text);
+    const memoryMatches = execGroups(memoryRegex, text);
 
     if (memoryMatches) {
-      el[NodeProp.MEMORY_USED] = parseInt(memoryMatches[MemoryMatch.Used], 0);
-      el[NodeProp.MEMORY_ALLOCATED] = parseInt(memoryMatches[MemoryMatch.Allocated], 0);
+      el[NodeProp.MEMORY_USED] = parseInt(memoryMatches[MemoryMatch.Used]!, 0);
+      el[NodeProp.MEMORY_ALLOCATED] = parseInt(memoryMatches[MemoryMatch.Allocated]!, 0);
       return true;
     }
     return false;
@@ -1483,12 +1494,13 @@ export class PlanService {
     //   Sort Key: status
     // Possibly converted to Grouping Sets / Group Keys of multiple values
 
-    const match = /^\s*(Group|Hash|Sort) Key:\s+(.*)$/.exec(text);
+    const match = execGroups(/^\s*(Group|Hash|Sort) Key:\s+(.*)$/, text);
     if (!match) {
       return false;
     }
 
-    const [, keyType, rawValue] = match;
+    const keyType = match[1]!;
+    const rawValue = match[2]!;
     const values = rawValue === "()" ? [] : rawValue.split(/\s*,\s*/);
 
     switch (keyType) {

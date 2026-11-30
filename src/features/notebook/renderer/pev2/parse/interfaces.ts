@@ -247,45 +247,45 @@ export class Node {
     const aggregateRegex = /^(Partial|Finalize)*\s*(Group|Hash|Mixed|[A-z]*)*Aggregate$/.exec(type);
 
     if (scanAndOperationsRegex) {
-      this[NodeProp.NODE_TYPE] = scanAndOperationsRegex[ScanAndOperationMatch.NodeType];
-      this[NodeProp.RELATION_NAME] = scanAndOperationsRegex[ScanAndOperationMatch.RelationName];
+      this[NodeProp.NODE_TYPE] = scanAndOperationsRegex[ScanAndOperationMatch.NodeType]!;
+      this[NodeProp.RELATION_NAME] = scanAndOperationsRegex[ScanAndOperationMatch.RelationName]!;
       this[NodeProp.ALIAS] =
-        scanAndOperationsRegex[ScanAndOperationMatch.Alias] || this[NodeProp.RELATION_NAME];
-      if (scanAndOperationsRegex[ScanAndOperationMatch.AsyncCapable]) {
+        scanAndOperationsRegex[ScanAndOperationMatch.Alias]! || this[NodeProp.RELATION_NAME];
+      if (scanAndOperationsRegex[ScanAndOperationMatch.AsyncCapable]!) {
         this[NodeProp.ASYNC_CAPABLE] = true;
         this[NodeProp.NODE_TYPE] = this[NodeProp.NODE_TYPE].replace(/Async\s+/, "");
       }
     } else if (bitmapRegex) {
-      this[NodeProp.NODE_TYPE] = bitmapRegex[BitmapMatch.NodeType];
-      this[NodeProp.INDEX_NAME] = bitmapRegex[BitmapMatch.IndexName];
+      this[NodeProp.NODE_TYPE] = bitmapRegex[BitmapMatch.NodeType]!;
+      this[NodeProp.INDEX_NAME] = bitmapRegex[BitmapMatch.IndexName]!;
     } else if (indexRegex) {
-      this[NodeProp.NODE_TYPE] = indexRegex[IndexMatch.NodeType];
-      this[NodeProp.INDEX_NAME] = indexRegex[IndexMatch.IndexName];
-      this[NodeProp.SCAN_DIRECTION] = indexRegex[IndexMatch.ScanDirection] ? "Backward" : "Forward";
-      this[NodeProp.RELATION_NAME] = indexRegex[IndexMatch.RelationName];
-      if (indexRegex[IndexMatch.Alias]) {
-        this[NodeProp.ALIAS] = indexRegex[IndexMatch.Alias];
+      this[NodeProp.NODE_TYPE] = indexRegex[IndexMatch.NodeType]!;
+      this[NodeProp.INDEX_NAME] = indexRegex[IndexMatch.IndexName]!;
+      this[NodeProp.SCAN_DIRECTION] = indexRegex[IndexMatch.ScanDirection]! ? "Backward" : "Forward";
+      this[NodeProp.RELATION_NAME] = indexRegex[IndexMatch.RelationName]!;
+      if (indexRegex[IndexMatch.Alias]!) {
+        this[NodeProp.ALIAS] = indexRegex[IndexMatch.Alias]!;
       }
     } else if (cteRegex) {
-      this[NodeProp.NODE_TYPE] = cteRegex[CteMatch.NodeType];
-      this[NodeProp.CTE_NAME] = cteRegex[CteMatch.CteName];
-      if (cteRegex[CteMatch.Alias]) {
-        this[NodeProp.ALIAS] = cteRegex[CteMatch.Alias];
+      this[NodeProp.NODE_TYPE] = cteRegex[CteMatch.NodeType]!;
+      this[NodeProp.CTE_NAME] = cteRegex[CteMatch.CteName]!;
+      if (cteRegex[CteMatch.Alias]!) {
+        this[NodeProp.ALIAS] = cteRegex[CteMatch.Alias]!;
       }
     } else if (functionRegex) {
-      this[NodeProp.NODE_TYPE] = functionRegex[FunctionMatch.NodeType];
-      this[NodeProp.FUNCTION_NAME] = functionRegex[FunctionMatch.FunctionName];
-      if (functionRegex[FunctionMatch.Alias]) {
-        this[NodeProp.ALIAS] = functionRegex[FunctionMatch.Alias];
+      this[NodeProp.NODE_TYPE] = functionRegex[FunctionMatch.NodeType]!;
+      this[NodeProp.FUNCTION_NAME] = functionRegex[FunctionMatch.FunctionName]!;
+      if (functionRegex[FunctionMatch.Alias]!) {
+        this[NodeProp.ALIAS] = functionRegex[FunctionMatch.Alias]!;
       }
     } else if (subqueryRegex) {
-      this[NodeProp.NODE_TYPE] = subqueryRegex[SubqueryMatch.NodeType];
-      this[NodeProp.ALIAS] = subqueryRegex[SubqueryMatch.Alias];
+      this[NodeProp.NODE_TYPE] = subqueryRegex[SubqueryMatch.NodeType]!;
+      this[NodeProp.ALIAS] = subqueryRegex[SubqueryMatch.Alias]!;
     } else if (aggregateRegex) {
       this[NodeProp.NODE_TYPE] = "Aggregate";
-      this[NodeProp.PARTIAL_MODE] = aggregateRegex[AggregateMatch.PartialMode] || "Simple";
+      this[NodeProp.PARTIAL_MODE] = aggregateRegex[AggregateMatch.PartialMode]! || "Simple";
 
-      const rawStrategy = aggregateRegex[AggregateMatch.Strategy];
+      const rawStrategy = aggregateRegex[AggregateMatch.Strategy]!;
       let strategy;
       if (rawStrategy === undefined) {
         strategy = "Plain";
@@ -296,7 +296,7 @@ export class Node {
         console.error(`Unsupported Aggregate node strategy: ${rawStrategy}`);
       }
 
-      if (["Hash", "Mixed"].includes(rawStrategy)) {
+      if (["Hash", "Mixed"].includes(rawStrategy ?? "")) {
         this[NodeProp.PLANNED_PARTITIONS] = this[NodeProp.PLANNED_PARTITIONS] || 0;
       }
       this[NodeProp.STRATEGY] = strategy;
@@ -306,7 +306,7 @@ export class Node {
     }
     const parallelRegex = /^(Parallel\s+)(.*)/.exec(<string>this[NodeProp.NODE_TYPE]);
     if (parallelRegex) {
-      this[NodeProp.NODE_TYPE] = parallelRegex[ParallelMatch.NodeType];
+      this[NodeProp.NODE_TYPE] = parallelRegex[ParallelMatch.NodeType]!;
       this[NodeProp.PARALLEL_AWARE] = true;
     }
 
@@ -315,7 +315,7 @@ export class Node {
     }
     const asyncRegex = /^(Async\s+)(.*)/.exec(<string>this[NodeProp.NODE_TYPE]);
     if (asyncRegex) {
-      this[NodeProp.NODE_TYPE] = asyncRegex[AsyncMatch.NodeType];
+      this[NodeProp.NODE_TYPE] = asyncRegex[AsyncMatch.NodeType]!;
       this[NodeProp.ASYNC_CAPABLE] = true;
     }
 
@@ -328,8 +328,8 @@ export class Node {
         <string>this[NodeProp.NODE_TYPE],
       );
     if (joinRegex) {
-      this[NodeProp.NODE_TYPE] = joinRegex[JoinMatch.NodeType];
-      this[NodeProp.JOIN_TYPE] = joinRegex[JoinMatch.JoinType] || "Inner";
+      this[NodeProp.NODE_TYPE] = joinRegex[JoinMatch.NodeType]!;
+      this[NodeProp.JOIN_TYPE] = joinRegex[JoinMatch.JoinType]! || "Inner";
       // Re-add "Join" suffix to nodes with type != "Nested Loop"
       this[NodeProp.NODE_TYPE] += this[NodeProp.NODE_TYPE] == "Nested Loop" ? "" : " Join";
     }

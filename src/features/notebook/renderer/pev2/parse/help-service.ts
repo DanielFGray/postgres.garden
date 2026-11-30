@@ -149,7 +149,7 @@ interface SmoothScrollOptions {
     scrollTop: number;
     scrollLeft: number;
   };
-  done?: () => void;
+  done?: (() => void) | undefined;
 }
 
 export function smoothScroll({ duration, element, to, done }: SmoothScrollOptions) {
@@ -251,7 +251,7 @@ export function findNodeById(plan: IPlan, id: number): Node | undefined {
       return child.Plans && child.Plans.some(iter);
     });
     if (!o && plan.ctes) {
-      _.each(plan.ctes, (cte) => {
+      _.each(plan.ctes, (cte): boolean | void => {
         if (cte.nodeId == id) {
           o = cte;
           return false;
@@ -276,7 +276,7 @@ export function findNodeById(plan: IPlan, id: number): Node | undefined {
 export function findNodeBySubplanName(plan: IPlan, subplanName: string): Node | undefined {
   let o: Node | undefined = undefined;
   if (plan.ctes) {
-    _.each(plan.ctes, (cte) => {
+    _.each(plan.ctes, (cte): boolean | void => {
       if (cte[NodeProp.SUBPLAN_NAME] == "CTE " + subplanName) {
         o = cte;
         return false;

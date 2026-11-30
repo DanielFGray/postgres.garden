@@ -25,9 +25,9 @@ describe("pev2 parse", () => {
     const plan = new PlanService().fromSource(SOURCE);
     expect(plan.Plan).toBeDefined();
     const root = plan.Plan as Record<string, unknown>;
-    expect(root[NodeProp.NODE_TYPE]).toBe("Aggregate");
-    expect(root[NodeProp.ACTUAL_ROWS]).toBe(1);
-    expect(root[NodeProp.PLANS]).toHaveLength(1);
+    expect(root[NodeProp.NODE_TYPE]!).toBe("Aggregate");
+    expect(root[NodeProp.ACTUAL_ROWS]!).toBe(1);
+    expect(root[NodeProp.PLANS]!).toHaveLength(1);
   });
 
   it("parsePlan annotates the tree, extracts stats and flattens it", () => {
@@ -108,12 +108,12 @@ describe("pev2 parse", () => {
       "Execution Time: 2.000 ms",
     ].join("\n");
     const parsed = parsePlan(source, QUERY);
-    const hash = parsed.plan!.content.Plan.Plans![0];
-    expect(hash[NodeProp.HASH_BUCKETS]).toBe(1024);
-    expect(hash[NodeProp.ORIGINAL_HASH_BUCKETS]).toBe(2048);
-    expect(hash[NodeProp.HASH_BATCHES]).toBe(2);
-    expect(hash[NodeProp.ORIGINAL_HASH_BATCHES]).toBe(4);
-    expect(hash[NodeProp.PEAK_MEMORY_USAGE]).toBe(25);
+    const hash = parsed.plan!.content.Plan.Plans![0]!;
+    expect(hash[NodeProp.HASH_BUCKETS]!).toBe(1024);
+    expect(hash[NodeProp.ORIGINAL_HASH_BUCKETS]!).toBe(2048);
+    expect(hash[NodeProp.HASH_BATCHES]!).toBe(2);
+    expect(hash[NodeProp.ORIGINAL_HASH_BATCHES]!).toBe(4);
+    expect(hash[NodeProp.PEAK_MEMORY_USAGE]!).toBe(25);
   });
 
   it("parses HashAgg Batches on a standalone HashAggregate", () => {
@@ -125,9 +125,9 @@ describe("pev2 parse", () => {
     ].join("\n");
     const parsed = parsePlan(source, QUERY);
     const root = parsed.plan!.content.Plan;
-    expect(root[NodeProp.HASHAGG_BATCHES]).toBe(2);
-    expect(root[NodeProp.PEAK_MEMORY_USAGE]).toBe(25);
-    expect(root[NodeProp.DISK_USAGE]).toBe(8);
+    expect(root[NodeProp.HASHAGG_BATCHES]!).toBe(2);
+    expect(root[NodeProp.PEAK_MEMORY_USAGE]!).toBe(25);
+    expect(root[NodeProp.DISK_USAGE]!).toBe(8);
   });
 
   it("parses Memoize cache info", () => {
@@ -140,22 +140,22 @@ describe("pev2 parse", () => {
       "Execution Time: 2.000 ms",
     ].join("\n");
     const parsed = parsePlan(source, QUERY);
-    const memoize = parsed.plan!.content.Plan.Plans![0];
-    expect(memoize[NodeProp.NODE_TYPE]).toBe("Memoize");
-    expect(memoize[NodeProp.CACHE_KEY]).toBe("x");
-    expect(memoize[NodeProp.CACHE_HITS]).toBe(998);
-    expect(memoize[NodeProp.CACHE_MISSES]).toBe(2);
-    expect(memoize[NodeProp.CACHE_EVICTIONS]).toBe(0);
-    expect(memoize[NodeProp.CACHE_OVERFLOWS]).toBe(0);
+    const memoize = parsed.plan!.content.Plan.Plans![0]!;
+    expect(memoize[NodeProp.NODE_TYPE]!).toBe("Memoize");
+    expect(memoize[NodeProp.CACHE_KEY]!).toBe("x");
+    expect(memoize[NodeProp.CACHE_HITS]!).toBe(998);
+    expect(memoize[NodeProp.CACHE_MISSES]!).toBe(2);
+    expect(memoize[NodeProp.CACHE_EVICTIONS]!).toBe(0);
+    expect(memoize[NodeProp.CACHE_OVERFLOWS]!).toBe(0);
   });
 
   it("defaults Join Type to Inner, sets Async Capable and Alias", () => {
     const parsed = parsePlan(SOURCE, QUERY);
-    const nestedLoop = parsed.plan!.content.Plan.Plans![0];
+    const nestedLoop = parsed.plan!.content.Plan.Plans![0]!;
     // Parallel nodes are never async-capable in text plans
-    expect(nestedLoop[NodeProp.ASYNC_CAPABLE]).toBe(false);
-    const seqScan = nestedLoop.Plans![0];
-    expect(seqScan[NodeProp.ALIAS]).toBeDefined();
+    expect(nestedLoop[NodeProp.ASYNC_CAPABLE]!).toBe(false);
+    const seqScan = nestedLoop.Plans![0]!;
+    expect(seqScan[NodeProp.ALIAS]!).toBeDefined();
   });
 
   it("sets time to 0 for never-executed nodes", () => {
@@ -165,9 +165,9 @@ describe("pev2 parse", () => {
       "Execution Time: 2.000 ms",
     ].join("\n");
     const parsed = parsePlan(source, QUERY);
-    const child = parsed.plan!.content.Plan.Plans![0];
-    expect(child[NodeProp.ACTUAL_LOOPS]).toBe(0);
-    expect(child[NodeProp.ACTUAL_ROWS]).toBe(0);
-    expect(child[NodeProp.ACTUAL_TOTAL_TIME]).toBe(0);
+    const child = parsed.plan!.content.Plan.Plans![0]!;
+    expect(child[NodeProp.ACTUAL_LOOPS]!).toBe(0);
+    expect(child[NodeProp.ACTUAL_ROWS]!).toBe(0);
+    expect(child[NodeProp.ACTUAL_TOTAL_TIME]!).toBe(0);
   });
 });
