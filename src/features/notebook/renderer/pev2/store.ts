@@ -7,9 +7,11 @@ import { initStats, parsePlan, type FlattenedPlanNode } from "@parse/plan";
 
 type FlattenedNodeMap = Map<number, FlattenedPlanNode>;
 
+// The optional fields are declared as `| undefined` (not `?`) because the
+// parse step assigns possibly-undefined values wholesale.
 interface Store {
-  plan?: IPlan;
-  query?: string;
+  plan: IPlan | undefined;
+  query: string | undefined;
   stats: IPlanStats;
   parse(source: string, query: string): void;
   flat: FlattenedPlanNode[][];
@@ -20,6 +22,8 @@ export const store = reactive<Store>({
   flat: [],
   stats: initStats(),
   nodeById: new Map(),
+  plan: undefined,
+  query: undefined,
   parse(source: string, query: string) {
     const parsed = parsePlan(source, query);
     store.query = parsed.query;

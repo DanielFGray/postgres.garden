@@ -1,13 +1,19 @@
 // pev2's pure formatters. No vue, no DOM — these turn numbers, arrays and
 // prop values into strings. The two prop types that render through Vue apps
 // (sortGroups, jit) live in the renderer's filters, not here.
+//
+// The prop formatters take `unknown`, as upstream's do: the renderer's
+// formatter map is keyed by prop and stores `(value: unknown) => string`, and
+// a narrower parameter would not be assignable to it. Each one narrows the
+// value itself.
 import _ from "lodash";
 
-export function duration(value: number | undefined): string {
+export function duration(value: unknown): string {
   if (value === undefined) {
     return "-";
   }
-  if (value < 0) {
+  const ms = value as number;
+  if (ms < 0) {
     console.error(`
       Duration is negative. This is probably a bug.
       Please report it at https://github.com/dalibo/pev2.
@@ -15,11 +21,11 @@ export function duration(value: number | undefined): string {
   }
   const result: string[] = [];
   let denominator: number = 1000 * 60 * 60 * 24;
-  const days = Math.floor(value / denominator);
+  const days = Math.floor(ms / denominator);
   if (days) {
     result.push(days + "d");
   }
-  let remainder = value % denominator;
+  let remainder = ms % denominator;
   denominator /= 24;
   const hours = Math.floor(remainder / denominator);
   if (hours) {
@@ -50,29 +56,29 @@ export function duration(value: number | undefined): string {
   return result.slice(0, 2).join(" ");
 }
 
-export function cost(value: number | undefined): string {
+export function cost(value: unknown): string {
   if (value === undefined) {
     return "N/A";
   }
-  return value.toLocaleString(undefined, { minimumFractionDigits: 2 });
+  return (value as number).toLocaleString(undefined, { minimumFractionDigits: 2 });
 }
 
-export function rows(value: number | undefined): string {
+export function rows(value: unknown): string {
   if (value === undefined) {
     return "N/A";
   }
-  return value.toLocaleString();
+  return (value as number).toLocaleString();
 }
 
-export function loops(value: number | undefined): string {
+export function loops(value: unknown): string {
   if (value === undefined) {
     return "N/A";
   }
-  return value.toLocaleString();
+  return (value as number).toLocaleString();
 }
 
-export function factor(value: number): string {
-  const f: string = parseFloat(value.toPrecision(2)).toLocaleString();
+export function factor(value: unknown): string {
+  const f: string = parseFloat((value as number).toPrecision(2)).toLocaleString();
   return `${f}&nbsp;&times;`;
 }
 
@@ -100,23 +106,24 @@ export function truncate(text: string, length: number, clamp: string): string {
   return text.length > length ? text.slice(0, length) + clamp : text;
 }
 
-export function kilobytes(value: number): string {
-  return formatBytes(value * 1024);
+export function kilobytes(value: unknown): string {
+  return formatBytes((value as number) * 1024);
 }
 
-export function bytes(value: number): string {
+export function bytes(value: unknown): string {
   return formatBytes(value);
 }
 
-export function formatBytes(value: number, precision = 2) {
-  if (value === 0) {
+export function formatBytes(value: unknown, precision = 2) {
+  const n = value as number;
+  if (n === 0) {
     return "0 kB";
   }
   const k = 1024;
   const dm = precision < 0 ? 0 : precision;
   const units = ["B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
-  const i = Math.floor(Math.log(value) / Math.log(k));
-  const raw = value / Math.pow(k, i);
+  const i = Math.floor(Math.log(n) / Math.log(k));
+  const raw = n / Math.pow(k, i);
   const valueString =
     raw % 1 === 0 ? raw.toLocaleString() : parseFloat(raw.toPrecision(dm)).toLocaleString();
   return `${valueString} ${units[i]}`;
@@ -126,14 +133,15 @@ export function blocksAsBytes(value: number): string {
   return value ? formatBytes(value * 8 * 1024) : "";
 }
 
-export function blocks(value: number, asHtml = false): string {
+export function blocks(value: unknown, asHtml = false): string {
   asHtml = !!asHtml;
-  if (!value) {
+  const n = value as number;
+  if (!n) {
     return "";
   }
-  let r = value.toLocaleString();
+  let r = n.toLocaleString();
   if (asHtml) {
-    r += `<br><small>${blocksAsBytes(value)}</small>`;
+    r += `<br><small>${blocksAsBytes(n)}</small>`;
   }
   return r;
 }
@@ -165,11 +173,12 @@ export function list(value: unknown): string {
   return `<ul class="list-unstyled mb-0">${items}</ul>`;
 }
 
-export function transferRate(value: number): string {
-  if (!value) {
+export function transferRate(value: unknown): string {
+  const n = value as number;
+  if (!n) {
     return "";
   }
-  return blocksAsBytes(value) + "/s";
+  return blocksAsBytes(n) + "/s";
 }
 
 export function durationClass(i: number): string {

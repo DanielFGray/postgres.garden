@@ -6,7 +6,21 @@
 import _ from "lodash";
 import { createApp } from "vue";
 import { EstimateDirection, NodeProp, SortSpaceType } from "@parse/enums";
-import type { GroupingSet, JIT, SortGroups } from "@parse/interfaces";
+import type { GroupingSet } from "@parse/interfaces";
+// The formatters the prop map and its helpers call; `export {} from` does not
+// create local bindings, so without this import every mapped call would throw.
+import {
+  blocks,
+  cost,
+  duration,
+  factor,
+  formatBytes,
+  kilobytes,
+  list,
+  loops,
+  rows,
+  transferRate,
+} from "@parse/formatters";
 import SortGroup from "@/components/SortGroup.vue";
 import JitDetails from "@/components/JitDetails.vue";
 import hljs from "highlight.js/lib/core";
@@ -35,10 +49,6 @@ export {
   transferRate,
   truncate,
 } from "@/parse/formatters";
-
-function formatKilobytes(value: unknown): string {
-  return kilobytes(value as number);
-}
 
 function formatJson(value: unknown): string {
   return JSON.stringify(value, null, 2);
@@ -96,19 +106,20 @@ function formatGroupingSets(value: unknown): string {
   return `<ul>${items.join("")}</ul>`;
 }
 
-function sortGroups(value: string): string {
+function sortGroups(value: unknown): string {
   const app = createApp(SortGroup, { sortGroup: value }).mount(document.createElement("div"));
   return app.$el.outerHTML;
 }
 
-function jit(value: JIT): string {
+function jit(value: unknown): string {
   const app = createApp(JitDetails, { jit: value }).mount(document.createElement("div"));
   return app.$el.outerHTML;
 }
 
 type Formatter = (value: unknown) => string;
 
-const nodePropFormatters: Partial<Record<keyof typeof NodeProp, Formatter>> = {
+// Keyed by the enum's values (the prop strings callers pass), as upstream does.
+const nodePropFormatters: Partial<Record<NodeProp, Formatter>> = {
   [NodeProp.ACTUAL_LOOPS]: loops,
   [NodeProp.ACTUAL_ROWS]: rows,
   [NodeProp.ACTUAL_ROWS_FRACTIONAL]: formatBoolean,
@@ -125,7 +136,7 @@ const nodePropFormatters: Partial<Record<keyof typeof NodeProp, Formatter>> = {
   [NodeProp.AVERAGE_SUM_IO_WRITE_SPEED]: transferRate,
   [NodeProp.AVERAGE_TEMP_IO_READ_SPEED]: transferRate,
   [NodeProp.AVERAGE_TEMP_IO_WRITE_SPEED]: transferRate,
-  [NodeProp.DISK_USAGE]: formatKilobytes,
+  [NodeProp.DISK_USAGE]: kilobytes,
   [NodeProp.EXCLUSIVE_AVERAGE_IO_READ_SPEED]: transferRate,
   [NodeProp.EXCLUSIVE_AVERAGE_IO_WRITE_SPEED]: transferRate,
   [NodeProp.EXCLUSIVE_AVERAGE_LOCAL_IO_READ_SPEED]: transferRate,
@@ -172,7 +183,7 @@ const nodePropFormatters: Partial<Record<keyof typeof NodeProp, Formatter>> = {
   [NodeProp.ORIGINAL_HASH_BUCKETS]: rows,
   [NodeProp.OUTPUT]: list,
   [NodeProp.PARALLEL_AWARE]: formatBoolean,
-  [NodeProp.PEAK_MEMORY_USAGE]: formatKilobytes,
+  [NodeProp.PEAK_MEMORY_USAGE]: kilobytes,
   [NodeProp.PLANNED_PARTITIONS]: rows,
   [NodeProp.PLANNER_ESTIMATE_DIRECTION]: formatEstimateDirection,
   [NodeProp.PLANNER_ESTIMATE_FACTOR]: factor,
@@ -194,7 +205,7 @@ const nodePropFormatters: Partial<Record<keyof typeof NodeProp, Formatter>> = {
   [NodeProp.SHARED_READ_BLOCKS]: blocks,
   [NodeProp.SHARED_WRITTEN_BLOCKS]: blocks,
   [NodeProp.SORT_KEY]: list,
-  [NodeProp.SORT_SPACE_USED]: formatKilobytes,
+  [NodeProp.SORT_SPACE_USED]: kilobytes,
   [NodeProp.SORT_SPACE_TYPE]: formatSortSpaceType,
   [NodeProp.STARTUP_COST]: cost,
   [NodeProp.SUM_IO_READ_TIME]: duration,
@@ -211,7 +222,7 @@ const nodePropFormatters: Partial<Record<keyof typeof NodeProp, Formatter>> = {
 };
 
 export function formatNodeProp(key: string, value: unknown): string {
-  const formatter = nodePropFormatters[key as keyof typeof NodeProp];
+  const formatter = nodePropFormatters[key as NodeProp];
   if (formatter) return formatter(value);
   return _.escape(value as unknown as string);
 }
@@ -223,6 +234,3 @@ export function pgsql_(text: string) {
 export function json_(text: string) {
   return hljs.highlight(text, { language: "json" }).value;
 }
-
-export type SortGroupsCompat = SortGroups;
-void SortGroupsCompat;
