@@ -1,6 +1,6 @@
-import type { View } from "@effect/ui";
-import { Component, Mount, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import type { View } from "effect/ui";
+import { Component, Mount, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { DateTime, Effect, Option, Schema, Schema as S } from "effect";
 import type { SQLResult, SqlValue } from "./types";
 

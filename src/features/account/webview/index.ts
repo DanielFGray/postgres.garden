@@ -1,6 +1,6 @@
 // @entrypoint: vite builds this as account-settings.js and the panel provider
 // loads it into the webview's #root.
-import { BrowserHost } from "@effect/ui/html";
+import { BrowserHost } from "effect/ui/html";
 import { Cause, Console, Effect, Fiber, Layer } from "effect";
 import { vsCodeChannel, webviewApiCaller } from "../../webview/relayTransport";
 import { AccountBridgeLive } from "./commands";

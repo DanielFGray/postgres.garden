@@ -1,5 +1,5 @@
-import { Component, Mount } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Component, Mount } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Cause, Console, Effect, Layer, Schema } from "effect";
 import { AuthFeatureLive } from "../features/auth";
 import { FeedbackFeatureLive } from "../features/feedback/feature";

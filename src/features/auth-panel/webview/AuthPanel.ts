@@ -1,7 +1,7 @@
 // @entrypoint: the webview mounts this component into #root.
 import { BrowserStream } from "@effect/platform-browser";
-import { Subscription, UiSchema, Command } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Subscription, UiSchema, Command } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Match, Option, Schema, Stream } from "effect";
 import { AuthHostMessage, ViewId } from "../types";
 import { AuthCompleteCmd, GitHubSignInCmd, InitializedCmd } from "./commands";

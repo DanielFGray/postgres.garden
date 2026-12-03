@@ -2,8 +2,8 @@
 // like components, and typed by the caller's message so any component can use
 // them. Every `data-pw` hook the Playwright e2e suite relies on is set here or
 // by the views.
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 /** The heading block every auth view opens with. */
 export const Header = <M>(

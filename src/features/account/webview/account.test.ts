@@ -1,8 +1,8 @@
-import { Locator } from "@effect/ui/testing";
-import { HtmlScene } from "@effect/ui/html/testing";
-import { Story } from "@effect/ui/testing";
+import { Locator } from "effect/ui/testing";
+import { HtmlScene } from "effect/ui/html/testing";
+import { Story } from "effect/ui/testing";
 import { it } from "@effect/vitest";
-import { Command } from "@effect/ui";
+import { Command } from "effect/ui";
 import { Effect } from "effect";
 import { AccountDeletedCmd, HostMessage, InitializedCmd } from "./commands";
 import { AccountSettings, DangerZoneEvents, PanelMessage } from "./AccountSettings";

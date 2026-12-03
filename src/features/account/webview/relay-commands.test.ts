@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { Locator, TestHost } from "@effect/ui/testing";
-import { HtmlLocator, HtmlPlay } from "@effect/ui/html/testing";
+import { Locator, TestHost } from "effect/ui/testing";
+import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing";
 import { it } from "@effect/vitest";
 import { Effect, Layer, Option, Schema as S } from "effect";
 import { webviewApiCaller, type RelayChannel } from "../../webview/relayTransport";

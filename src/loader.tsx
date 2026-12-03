@@ -1,7 +1,7 @@
 // @entrypoint: Vite loads this browser module to start the workbench.
 // Patch VS Code's Delayer before any of it is constructed.
 import "./suppressCancellationErrors";
-import { BrowserHost, HtmlHydrate } from "@effect/ui/html";
+import { BrowserHost, HtmlHydrate } from "effect/ui/html";
 import { Cause, Console, Effect, Fiber, Layer, Option, Schema } from "effect";
 import { TelemetryLive } from "./telemetry";
 import { ApiCaller } from "./httpapi-client";

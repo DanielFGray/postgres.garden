@@ -1,4 +1,4 @@
-import { HtmlServer } from "@effect/ui/html";
+import { HtmlServer } from "effect/ui/html";
 import { Context, Duration, Effect, Layer, Match, Schema as S } from "effect";
 import { HttpClient, HttpServerRequest, HttpServerResponse } from "effect/http";
 import { ApiCaller } from "../src/httpapi-client.js";

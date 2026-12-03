@@ -1,8 +1,8 @@
 // Spike entry: the plan diagram on a page of its own, served by Bun's HTML
 // dev server (`bun src/spikes/planDiagram/index.html`). A probe reads
 // `window.planSpike` to count view runs and log entries around a pan.
-import { MessageLog, UiSchema } from "@effect/ui";
-import { BrowserHost, Html } from "@effect/ui/html";
+import { MessageLog, UiSchema } from "effect/ui";
+import { BrowserHost, Html } from "effect/ui/html";
 import { Cause, Console, Effect, Layer, Schema as S } from "effect";
 import { PlanDiagram, viewRuns } from "./PlanDiagram";
 import { syntheticPlan } from "./syntheticPlan";

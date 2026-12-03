@@ -1,8 +1,8 @@
 // @entrypoint: the webview mounts this component into #root.
 import { BrowserStream } from "@effect/platform-browser";
-import { Command, Subscription, UiSchema } from "@effect/ui";
-import { HtmlSubscription } from "@effect/ui/html";
-import { Html } from "@effect/ui/html";
+import { Command, Subscription, UiSchema } from "effect/ui";
+import { HtmlSubscription } from "effect/ui/html";
+import { Html } from "effect/ui/html";
 import { Context, Effect, Layer, Match, Option, Schema, Schema as S, Stream } from "effect";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../../../../httpapi-client";

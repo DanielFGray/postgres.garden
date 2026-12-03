@@ -1,7 +1,7 @@
 // @entrypoint: the notebook result renderer, activated by VS Code's notebook
 // API. Each output mounts an Effect UI component into its shadow root, and its
 // boot fiber owns the mount's Scope, so a discarded output tears down cleanly.
-import { BrowserHost } from "@effect/ui/html";
+import { BrowserHost } from "effect/ui/html";
 import { Cause, Console, Effect, Fiber, Layer } from "effect";
 import type { ActivationFunction } from "vscode-notebook-renderer";
 import errorOverlay from "vscode-notebook-error-overlay";

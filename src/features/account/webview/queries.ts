@@ -1,7 +1,7 @@
 // The reads each settings section shows, through the relay as the signed-in
 // visitor. A failed transport or an answer that does not decode is a defect,
 // not one of these errors.
-import { Query } from "@effect/ui";
+import { Query } from "effect/ui";
 import { Effect, Schema as S } from "effect";
 import { boundaryErrors, Unauthorized } from "@danielfgray/stompbox/http";
 import { refusals } from "../../../../shared/errors.js";

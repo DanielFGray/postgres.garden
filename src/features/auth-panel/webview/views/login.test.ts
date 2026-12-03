@@ -1,5 +1,5 @@
-import { Locator } from "@effect/ui/testing";
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
+import { Locator } from "effect/ui/testing";
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 import { it } from "@effect/vitest";
 import { Effect } from "effect";
 import { AuthLogin, LoginEvents, LoginMessage, LoginView } from "./LoginView";

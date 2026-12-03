@@ -1,5 +1,5 @@
-import { Component, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Component, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Schema } from "effect";
 import type { SQLResult } from "./types";
 import { TableView } from "./TableView";

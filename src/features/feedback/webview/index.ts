@@ -1,6 +1,6 @@
 // @entrypoint: vite builds this as feedback-panel.js and the panel provider
 // loads it into the webview's #root.
-import { BrowserHost } from "@effect/ui/html";
+import { BrowserHost } from "effect/ui/html";
 import { Cause, Console, Effect, Fiber, Layer } from "effect";
 import { vsCodeChannel } from "../../webview/relayTransport";
 import { FeedbackBridgeLive, FeedbackPanel, InitializedCmd, SubmitCmd } from "./FeedbackPanel";

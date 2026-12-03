@@ -2,11 +2,11 @@
 // their loading copy, failures show the error with a retry that invalidates
 // the section's query, and successes render what `render` builds.
 import { AsyncResult } from "effect/reactivity";
-import type { Html } from "@effect/ui/html";
-import type { Children } from "@effect/ui/View";
+import type { Html } from "effect/ui/html";
+import type { View } from "effect/ui";
 
 /** One settings section's chrome, wrapping what a loaded section renders. */
-export const SectionBoundary = <M, C extends Children<M>>(
+export const SectionBoundary = <M, C extends View.Children<M>>(
   h: Html.H<M>,
   options: {
     readonly result: AsyncResult.AsyncResult<unknown, unknown>;

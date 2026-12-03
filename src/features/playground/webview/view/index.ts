@@ -1,6 +1,6 @@
 // @entrypoint: vite builds this as playground-view.js and the view provider
 // loads it into the webview's #root.
-import { BrowserHost } from "@effect/ui/html";
+import { BrowserHost } from "effect/ui/html";
 import { Cause, Console, Effect, Fiber, Layer } from "effect";
 import { vsCodeChannel, webviewApiCaller } from "../../../webview/relayTransport";
 import {

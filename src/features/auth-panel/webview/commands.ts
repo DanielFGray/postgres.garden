@@ -1,6 +1,6 @@
 // The commands that cross the extension-host boundary itself. The auth API
 // calls live beside the views that issue them.
-import { Command, UiSchema } from "@effect/ui";
+import { Command, UiSchema } from "effect/ui";
 import { Context, Effect, Layer, Schema as S } from "effect";
 import type { RelayChannel } from "../../webview/relayTransport";
 import { AuthComplete, AuthWebviewMessage, GitHubSignIn, Initialized } from "../types";

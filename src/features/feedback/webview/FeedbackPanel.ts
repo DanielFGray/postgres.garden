@@ -1,7 +1,7 @@
 // @entrypoint: the webview mounts this component into #root.
 import { BrowserStream } from "@effect/platform-browser";
-import { Command, Subscription, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Command, Subscription, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Context, Effect, Layer, Match, Option, Schema, Stream } from "effect";
 import { FeedbackCategory } from "../../../../shared/api/feedback.js";
 import { FeedbackHostMessage, FeedbackSubmit, FeedbackWebviewMessage, Initialized } from "../types";

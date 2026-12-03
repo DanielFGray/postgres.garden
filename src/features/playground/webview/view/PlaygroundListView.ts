@@ -1,6 +1,6 @@
 // @entrypoint: the webview mounts this component into #root.
-import { Command, Query, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Command, Query, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Context, DateTime, Duration, Effect, Layer, Schema, Schema as S } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import { errorMessage } from "@danielfgray/stompbox/http/client";

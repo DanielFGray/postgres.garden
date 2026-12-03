@@ -1,6 +1,6 @@
 import { errorMessage } from "@danielfgray/stompbox/http/client";
-import { Command, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Command, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Effect, Schema } from "effect";
 import { ApiCaller } from "../../../../httpapi-client";
 import { ViewId } from "../../types";

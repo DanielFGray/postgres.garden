@@ -1,5 +1,5 @@
-import { Feature } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Feature } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Schema } from "effect";
 import { PageStateSchema } from "./pageState";
 

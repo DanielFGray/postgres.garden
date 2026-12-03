@@ -1,5 +1,5 @@
-import { Component, Mount, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Component, Mount, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { Effect, Schema, Schema as S } from "effect";
 import { createApp } from "vue";
 import Plan from "./pev2/components/Plan.vue";

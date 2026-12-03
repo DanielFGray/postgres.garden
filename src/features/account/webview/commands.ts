@@ -1,6 +1,6 @@
 // The commands that cross the extension-host boundary itself. The account API
 // calls live beside the sections that issue them.
-import { Command, UiSchema } from "@effect/ui";
+import { Command, UiSchema } from "effect/ui";
 import { Context, Effect, Layer } from "effect";
 import { AccountDeleted, AccountWebviewMessage, Initialized } from "../types";
 import { postOverChannel } from "../../webview/bridge";

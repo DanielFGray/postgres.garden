@@ -1,9 +1,9 @@
-import { Locator } from "@effect/ui/testing";
-import { HtmlScene } from "@effect/ui/html/testing";
-import { Story } from "@effect/ui/testing";
+import { Locator } from "effect/ui/testing";
+import { HtmlScene } from "effect/ui/html/testing";
+import { Story } from "effect/ui/testing";
 import { it } from "@effect/vitest";
 import { Effect } from "effect";
-import { Command } from "@effect/ui";
+import { Command } from "effect/ui";
 import { LoginEvents, LoginView } from "./views/LoginView";
 import { RegisterEvents, RegisterView } from "./views/RegisterView";
 import { HostMessage, AuthCompleteCmd, GitHubSignInCmd, InitializedCmd } from "./commands";

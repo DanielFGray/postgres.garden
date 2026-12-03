@@ -42,7 +42,7 @@
           { "target": "service", "pattern": "package-identifier" },
           { "target": "custom", "pattern": "package-identifier" }
         ],
-        "allowedExperimentalApis": ["@effect/ui"],
+        "allowedExperimentalApis": ["effect/ui"],
         "diagnosticSeverity": {
           "deterministicKeys": "error",
           "abortControllerInEffect": "warning",

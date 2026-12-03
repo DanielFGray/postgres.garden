@@ -1,5 +1,5 @@
-import { Component, Mount, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Component, Mount, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import * as d3 from "d3";
 import { type FlexLink, type FlexNode, flextree } from "d3-flextree";
 import { Effect, Option, Schema as S, Stream } from "effect";

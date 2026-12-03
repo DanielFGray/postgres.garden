@@ -1,6 +1,6 @@
 import { AsyncResult } from "effect/reactivity";
-import { Command, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { Command, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { DateTime, Effect, Schema } from "effect";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../../../../httpapi-client";

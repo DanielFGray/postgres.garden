@@ -1,5 +1,5 @@
 import { boundaryErrors } from "@danielfgray/stompbox/http";
-import { Query } from "@effect/ui";
+import { Query } from "effect/ui";
 import { Context, Effect, Struct } from "effect";
 import * as S from "effect/Schema";
 import { CommitDetail } from "../../shared/api/playgrounds.js";
