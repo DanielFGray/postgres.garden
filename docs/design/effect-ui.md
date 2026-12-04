@@ -248,10 +248,12 @@ tests that run in seconds.
 
 The second webview port, on this branch. Its parent and five sections
 (profile, emails, security, linked accounts, danger zone) are Effect UI
-components; the shared parts of the auth port carried over (`postOverChannel`
-moved to `src/features/webview/bridge.ts`, and each webview now declares its
-own bridge service typed by its own message union — two `commands.ts` files
-would otherwise collide on the deterministic key).
+components. Every webview boots through `launchWebview`
+(`src/features/webview/launchWebview.ts`), which provides one `HostChannel`
+service and the relayed `ApiCaller`. A command that posts to the host builds
+its `post` with `hostPoster(<feature's message union>)` from
+`src/features/webview/bridge.ts`, so the encode stays typed by the feature's
+own messages without a bridge service per feature.
 
 What the port added to the auth panel's findings:
 

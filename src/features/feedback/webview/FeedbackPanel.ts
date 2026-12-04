@@ -2,25 +2,10 @@
 import { BrowserStream } from "@effect/platform-browser";
 import { Command, Subscription, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
-import { Context, Effect, Layer, Match, Option, Schema, Stream } from "effect";
+import { Effect, Match, Option, Schema, Stream } from "effect";
 import { FeedbackCategory } from "../../../../shared/api/feedback.js";
 import { FeedbackHostMessage, FeedbackSubmit, FeedbackWebviewMessage, Initialized } from "../types";
-import { postOverChannel } from "../../webview/bridge";
-import type { RelayChannel } from "../../webview/relayTransport";
-
-/** What a webview needs from the extension host: a typed `postMessage`. */
-export class FeedbackBridge extends Context.Service<
-  FeedbackBridge,
-  {
-    readonly postMessage: (message: typeof FeedbackWebviewMessage.Type) => Effect.Effect<void>;
-  }
->()("postgres-garden/FeedbackPanel/FeedbackBridge") {}
-
-/** Builds the bridge over one relay channel. */
-export const FeedbackBridgeLive = (channel: RelayChannel<unknown>): Layer.Layer<FeedbackBridge> =>
-  Layer.succeed(FeedbackBridge, {
-    postMessage: postOverChannel({ messages: FeedbackWebviewMessage, channel }),
-  });
+import { hostPoster } from "../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({ SentInitialized: {}, SentSubmit: {} });
@@ -31,11 +16,11 @@ export class InitializedCmd extends Command.Service<InitializedCmd>()("feedback/
 }) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
-      const host = yield* FeedbackBridge;
+      const post = yield* hostPoster(FeedbackWebviewMessage);
       return () =>
-        host
-          .postMessage(new Initialized({ type: "initialized" }))
-          .pipe(Effect.as(HostMessage.SentInitialized()));
+        post(new Initialized({ type: "initialized" })).pipe(
+          Effect.as(HostMessage.SentInitialized()),
+        );
     }),
   );
 }
@@ -52,19 +37,17 @@ export class SubmitCmd extends Command.Service<SubmitCmd>()("feedback/Submit", {
 }) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
-      const host = yield* FeedbackBridge;
+      const post = yield* hostPoster(FeedbackWebviewMessage);
       return ({ message, category, contact, honeypot }) =>
-        host
-          .postMessage(
-            new FeedbackSubmit({
-              type: "feedback-submit",
-              message,
-              category,
-              contact: contact ?? undefined,
-              honeypot: honeypot ?? undefined,
-            }),
-          )
-          .pipe(Effect.as(HostMessage.SentSubmit()));
+        post(
+          new FeedbackSubmit({
+            type: "feedback-submit",
+            message,
+            category,
+            contact: contact ?? undefined,
+            honeypot: honeypot ?? undefined,
+          }),
+        ).pipe(Effect.as(HostMessage.SentSubmit()));
     }),
   );
 }

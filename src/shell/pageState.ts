@@ -1,12 +1,11 @@
-import { boundaryErrors } from "@danielfgray/stompbox/http";
 import { Query } from "effect/ui";
 import { Context, Effect, Struct } from "effect";
 import * as S from "effect/Schema";
 import { CommitDetail } from "../../shared/api/playgrounds.js";
-import { refusals } from "../../shared/errors.js";
 import { SessionUser } from "../../shared/session.js";
 import { ApiCaller } from "../httpapi-client.js";
 import { type RouteInfo, RouteInfoSchema } from "../shared/routes.js";
+import { ApiError } from "../../shared/api/failureBoundary.js";
 
 export const PageStateSchema = S.Struct({
   user: S.NullOr(SessionUser),
@@ -20,9 +19,6 @@ export type PageState = typeof PageStateSchema.Type;
 export class InitialPage extends Context.Service<InitialPage, PageState>()(
   "postgres-garden/pageState/InitialPage",
 ) {}
-
-/** Every error the API answers with. A failed transport or an answer that does not decode is a bug, not one of these. */
-const ApiError = S.Union([...boundaryErrors, ...refusals]);
 
 /**
  * The page state for a route, read through the API as the visitor: the same

@@ -1,31 +1,15 @@
 // @entrypoint: the webview mounts this component into #root.
 import { Command, Query, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
-import { Context, DateTime, Duration, Effect, Layer, Schema, Schema as S } from "effect";
+import { DateTime, Duration, Effect, Schema } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { parseSearchHint } from "lib/searchDSL.js";
-import { boundaryErrors } from "@danielfgray/stompbox/http";
-import { refusals } from "../../../../../shared/errors.js";
 import { ApiCaller } from "../../../../httpapi-client";
 import { OpenPlaygroundMessage, PlaygroundListMessage } from "../../types";
-import { postOverChannel } from "../../../webview/bridge";
+import { hostPoster } from "../../../webview/bridge";
 import { failureMessage } from "../../../webview/failureMessage";
-import type { RelayChannel } from "../../../webview/relayTransport";
-
-/** What a webview needs from the extension host: a typed `postMessage`. */
-export class ListBridge extends Context.Service<
-  ListBridge,
-  {
-    readonly postMessage: (message: typeof PlaygroundListMessage.Type) => Effect.Effect<void>;
-  }
->()("postgres-garden/PlaygroundListView/ListBridge") {}
-
-/** Builds the bridge over one relay channel. */
-export const ListBridgeLive = (channel: RelayChannel<unknown>): Layer.Layer<ListBridge> =>
-  Layer.succeed(ListBridge, {
-    postMessage: postOverChannel({ messages: PlaygroundListMessage, channel }),
-  });
+import { ApiError } from "../../../../../shared/api/failureBoundary.js";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({ SentOpenPlayground: { hash: Schema.String } });
@@ -40,11 +24,11 @@ export class OpenPlaygroundCmd extends Command.Service<OpenPlaygroundCmd>()(
 ) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
-      const host = yield* ListBridge;
+      const post = yield* hostPoster(PlaygroundListMessage);
       return ({ hash }) =>
-        host
-          .postMessage(new OpenPlaygroundMessage({ type: "open-playground", hash }))
-          .pipe(Effect.as(HostMessage.SentOpenPlayground({ hash })));
+        post(new OpenPlaygroundMessage({ type: "open-playground", hash })).pipe(
+          Effect.as(HostMessage.SentOpenPlayground({ hash })),
+        );
     }),
   );
 }
@@ -143,9 +127,6 @@ export class ToggleStar extends Command.Service<ToggleStar>()("playground-list/T
     }),
   );
 }
-
-/** Every error the API answers with, as the shell's page query declares it. */
-const ApiError = S.Union([...boundaryErrors, ...refusals]);
 
 export class LoadPlaygrounds extends Query.Service<LoadPlaygrounds>()("playground-list/Load", {
   args: { q: Schema.NullOr(Schema.String) },

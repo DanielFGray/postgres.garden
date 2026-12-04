@@ -5,7 +5,7 @@ import { it } from "@effect/vitest";
 import { Effect, Layer, Option, Schema as S } from "effect";
 import { webviewApiCaller, type RelayChannel } from "../../webview/relayTransport";
 import { InitializedCmd, GitHubSignInCmd, AuthCompleteCmd } from "./commands";
-import { HostBridgeLive } from "./commands";
+import { HostChannel } from "../../webview/bridge";
 import { AuthLogin, LoginViewLayer } from "./views/LoginView";
 import { RegisterViewLayer } from "./views/RegisterView";
 import { ForgotPasswordViewLayer } from "./views/ForgotPasswordView";
@@ -90,7 +90,7 @@ const fakeHost = (options: { readonly body: string; readonly status: number }) =
     Layer.provide(
       Layer.mergeAll(
         webviewApiCaller({ feature: "auth-panel-test", channel }),
-        HostBridgeLive(channel),
+        Layer.succeed(HostChannel, channel),
       ),
     ),
   );

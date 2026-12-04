@@ -3,7 +3,7 @@ import { BrowserStream } from "@effect/platform-browser";
 import { Command, Subscription, UiSchema } from "effect/ui";
 import { HtmlSubscription } from "effect/ui/html";
 import { Html } from "effect/ui/html";
-import { Context, Effect, Layer, Match, Option, Schema, Schema as S, Stream } from "effect";
+import { Effect, Match, Option, Schema, Schema as S, Stream } from "effect";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../../../../httpapi-client";
 import {
@@ -11,24 +11,7 @@ import {
   PanelInitializedMessage,
   PlaygroundPanelMessage,
 } from "../../types";
-import { postOverChannel } from "../../../webview/bridge";
-import type { RelayChannel } from "../../../webview/relayTransport";
-
-/** What a webview needs from the extension host: a typed `postMessage`. */
-export class PlaygroundBridge extends Context.Service<
-  PlaygroundBridge,
-  {
-    readonly postMessage: (message: typeof PlaygroundPanelMessage.Type) => Effect.Effect<void>;
-  }
->()("postgres-garden/PlaygroundEditorPanel/PlaygroundBridge") {}
-
-/** Builds the bridge over one relay channel. */
-export const PlaygroundBridgeLive = (
-  channel: RelayChannel<unknown>,
-): Layer.Layer<PlaygroundBridge> =>
-  Layer.succeed(PlaygroundBridge, {
-    postMessage: postOverChannel({ messages: PlaygroundPanelMessage, channel }),
-  });
+import { hostPoster } from "../../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({
@@ -45,11 +28,11 @@ export class InitializedCmd extends Command.Service<InitializedCmd>()(
 ) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
-      const host = yield* PlaygroundBridge;
+      const post = yield* hostPoster(PlaygroundPanelMessage);
       return () =>
-        host
-          .postMessage(new PanelInitializedMessage({ type: "initialized" }))
-          .pipe(Effect.as(HostMessage.SentInitialized()));
+        post(new PanelInitializedMessage({ type: "initialized" })).pipe(
+          Effect.as(HostMessage.SentInitialized()),
+        );
     }),
   );
 }
@@ -61,11 +44,11 @@ export class OpenPlaygroundCmd extends Command.Service<OpenPlaygroundCmd>()(
 ) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
-      const host = yield* PlaygroundBridge;
+      const post = yield* hostPoster(PlaygroundPanelMessage);
       return ({ hash }) =>
-        host
-          .postMessage(new OpenPlaygroundMessage({ type: "open-playground", hash }))
-          .pipe(Effect.as(HostMessage.SentOpenPlayground({ hash })));
+        post(new OpenPlaygroundMessage({ type: "open-playground", hash })).pipe(
+          Effect.as(HostMessage.SentOpenPlayground({ hash })),
+        );
     }),
   );
 }

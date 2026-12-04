@@ -3,12 +3,9 @@
 // not one of these errors.
 import { Query } from "effect/ui";
 import { Effect, Schema as S } from "effect";
-import { boundaryErrors, Unauthorized } from "@danielfgray/stompbox/http";
-import { refusals } from "../../../../shared/errors.js";
+import { Unauthorized } from "@danielfgray/stompbox/http";
 import { ApiCaller } from "../../../httpapi-client";
-
-/** Every error the API answers with, as the shell's page query declares it. */
-const ApiError = S.Union([...boundaryErrors, ...refusals]);
+import { ApiError } from "../../../../shared/api/failureBoundary.js";
 
 /** The signed-in visitor's profile; a visitor with no session fails as 401. */
 export type Profile = {

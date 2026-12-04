@@ -4,7 +4,7 @@ import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing";
 import { it } from "@effect/vitest";
 import { Effect, Layer, Option, Schema as S } from "effect";
 import { webviewApiCaller, type RelayChannel } from "../../webview/relayTransport";
-import { AccountBridgeLive } from "./commands";
+import { HostChannel } from "../../webview/bridge";
 import { AccountCommandLayers, AccountQueryLayers, AccountSettings } from "./AccountSettings";
 
 const PatchBody = S.Struct({
@@ -109,7 +109,7 @@ const fakeApi = () => {
     Layer.provide(
       Layer.mergeAll(
         webviewApiCaller({ feature: "account-settings-test", channel }),
-        AccountBridgeLive(channel),
+        Layer.succeed(HostChannel, channel),
       ),
     ),
   );
