@@ -294,8 +294,9 @@ The e2e suite passes unchanged; the account's `data-pw` hooks carried over.
 The 2026-11-28 adoption decision removed Solid from the app. Every webview
 (panels, views, the notebook result renderer) is an Effect UI component, the
 loader boots an Effect UI shell, and the Solid runtime is out of
-`package.json` and every Vite config. The erd view never had a framework;
-pev2 stays Vue inside its Effect UI host.
+`package.json` and every Vite config. The ERD viewer, which never had a
+framework, is an Effect UI component too; pev2 stays Vue inside its Effect UI
+host.
 
 What the last four ports added:
 
@@ -309,6 +310,11 @@ What the last four ports added:
   app and drops the listeners. A Mount's inline-style writes survive
   re-renders, which is what lets the resize drag write widths without the
   Model owning them.
+- **A state that swaps an element must key it.** The ERD viewer shows a
+  loading line, the diagram or an error, each a `div`. Unkeyed, the patcher
+  reused the diagram's `div` for the error and kept the svg its Mount had put
+  in it, so the error text landed under the diagram. Keys make each state its
+  own element, and removing the diagram's element stops its Mount.
 - **`Component.lazy` keeps code-splitting.** pev2 loads when a plan first
   renders, as the Solid `lazy` did.
 - **Each output of the notebook renderer mounts into its own Scope.** The

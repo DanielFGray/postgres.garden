@@ -1,20 +1,10 @@
 // @entrypoint: VS Code calls the webview message and lifecycle callbacks.
 import * as vscode from "vscode";
 import { Effect, Fiber } from "effect";
+import * as S from "effect/Schema";
 import { getMermaidERD, type ERDQueryClient } from "./query.js";
+import { ErdFailed, ErdHostMessage, ErdInitialized, ErdLoaded } from "./types";
 import { buildWebviewHtml } from "../webview/hostBridge";
-
-interface ExtensionToERDMessage {
-  type: "load" | "error";
-  data?: {
-    mermaidCode?: string;
-    message?: string;
-  };
-}
-
-interface ERDToExtensionMessage {
-  type: "initialized" | "refresh";
-}
 
 export class ERDPanelProvider {
   public static readonly viewType = "erdViewer.panel";
@@ -75,15 +65,19 @@ export class ERDPanelProvider {
     // Set initial HTML
     this._panel.webview.html = this._getHtmlForWebview(this._panel.webview);
 
-    // Load ERD data
-    Effect.runFork(this._loadERD());
-
     // Handle dispose
     this._panel.onDidDispose(() => this.dispose(), null, this._disposables);
 
-    // Handle messages from webview
+    // The viewer says it is listening before the host sends the diagram, so
+    // the first load cannot reach a webview whose script has not run yet.
     this._panel.webview.onDidReceiveMessage(
-      (message: ERDToExtensionMessage) => Effect.runFork(this._handleMessage(message)),
+      (message) =>
+        Effect.runFork(
+          S.decodeUnknownEffect(ErdInitialized)(message).pipe(
+            Effect.andThen(() => this._loadERD()),
+            Effect.catchCause(Effect.logError),
+          ),
+        ),
       null,
       this._disposables,
     );
@@ -91,38 +85,27 @@ export class ERDPanelProvider {
 
   private _loadERD(): Effect.Effect<void> {
     return getMermaidERD(this._pgliteService).pipe(
-      Effect.map((mermaidCode) => {
-        this._postMessage({ type: "load", data: { mermaidCode } });
-      }),
+      Effect.flatMap((mermaidCode) => this._post(new ErdLoaded({ type: "load", mermaidCode }))),
       Effect.catch((error) =>
-        Effect.gen({ self: this }, function* () {
-          yield* Effect.logError("Failed to load ERD:", error);
-          this._postMessage({
-            type: "error",
-            data: {
-              message: `Failed to load schema: ${error.cause instanceof Error ? error.cause.message : String(error.cause)}`,
-            },
-          });
-        }),
+        Effect.logError("Failed to load ERD:", error).pipe(
+          Effect.andThen(() =>
+            this._post(
+              new ErdFailed({
+                type: "error",
+                message: `Failed to load schema: ${error.cause instanceof Error ? error.cause.message : String(error.cause)}`,
+              }),
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  private _handleMessage(message: ERDToExtensionMessage): Effect.Effect<void> {
-    return Effect.gen({ self: this }, function* () {
-      switch (message.type) {
-        case "initialized":
-          // Webview is ready, data will be sent automatically
-          break;
-        case "refresh":
-          yield* this._loadERD();
-          break;
-      }
-    });
-  }
-
-  private _postMessage(message: ExtensionToERDMessage) {
-    this._panel.webview.postMessage(message);
+  private _post(message: typeof ErdHostMessage.Type): Effect.Effect<void> {
+    return S.encodeEffect(ErdHostMessage)(message).pipe(
+      Effect.flatMap((encoded) => Effect.promise(() => this._panel.webview.postMessage(encoded))),
+      Effect.catchCause(Effect.logError),
+    );
   }
 
   public dispose() {
