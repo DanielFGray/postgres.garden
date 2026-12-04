@@ -90,7 +90,7 @@ const PanelMessage = UiSchema.TaggedEnum({
     description: Schema.NullOr(Schema.String),
     privacy: Schema.Literals(["private", "secret", "public"]),
     starred: Schema.Boolean,
-    stars: Schema.Number,
+    stars: Schema.Finite,
     createdAt: Schema.DateFromString,
   },
   Cleared: {},
@@ -131,8 +131,8 @@ export class LoadPlayground extends Command.Service<LoadPlayground>()("playgroun
                 createdAt: pg.created_at,
               }),
             ),
-            Effect.catch(() =>
-              Effect.succeed(PanelMessage.Status({ message: "Failed to load", kind: "error" })),
+            Effect.orElseSucceed(() =>
+              PanelMessage.Status({ message: "Failed to load", kind: "error" }),
             ),
           );
     }),
@@ -281,7 +281,7 @@ export const PlaygroundEditorPanel = Html.component({
       }),
     ),
     starred: Schema.Boolean,
-    stars: Schema.Number,
+    stars: Schema.Finite,
     dirty: Schema.Boolean,
     status: Schema.NullOr(
       Schema.Struct({

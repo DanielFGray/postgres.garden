@@ -40,7 +40,7 @@ export const PanelMessage = UiSchema.TaggedEnum({
  * Maps one host message to a panel message. Anything the host sends that does
  * not decode is dropped.
  */
-const hostToPanel = (message: typeof InitState.Type): typeof PanelMessage.Type =>
+const hostToPanel = (message: InitState): typeof PanelMessage.Type =>
   PanelMessage.InitState({
     section: Option.getOrNull(message.section),
     deleteToken: Option.getOrNull(message.deleteToken),

@@ -115,8 +115,8 @@ const takeServerState = Effect.suspend(() => {
   const script = document.getElementById("state");
   if (script === null) return Effect.succeedNone;
   script.remove();
-  return Schema.decodeUnknownEffect(ServerState)(script.textContent).pipe(
-    Effect.map(Option.some),
+  return Schema.decodeEffect(ServerState)(script.textContent).pipe(
+    Effect.asSome,
     Effect.catchTag("SchemaError", (error) =>
       Console.error("[Boot] The server's state did not decode:", error.message).pipe(
         Effect.as(Option.none()),

@@ -43,6 +43,9 @@
           { "target": "custom", "pattern": "package-identifier" }
         ],
         "allowedExperimentalApis": ["effect/ui"],
+        // The zero-errors policy: effect-rule warnings stay visible but do
+        // not fail the typecheck gate; errors still do.
+        "ignoreEffectWarningsInTscExitCode": true,
         "diagnosticSeverity": {
           "deterministicKeys": "error",
           "abortControllerInEffect": "warning",

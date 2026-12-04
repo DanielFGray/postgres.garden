@@ -102,7 +102,7 @@ const hostMessages: Stream.Stream<typeof FeedbackMessage.Type> = Stream.suspend(
 );
 
 const categories: ReadonlyArray<{
-  readonly id: typeof FeedbackCategory.Type;
+  readonly id: FeedbackCategory;
   readonly label: string;
 }> = [
   { id: "bug", label: "Something is broken" },
