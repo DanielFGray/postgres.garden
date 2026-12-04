@@ -109,7 +109,7 @@ const fakeApi = () => {
     Layer.provide(
       Layer.mergeAll(
         webviewApiCaller({ feature: "account-settings-test", channel }),
-        Layer.succeed(HostChannel, channel),
+        HostChannel.layer(channel),
       ),
     ),
   );

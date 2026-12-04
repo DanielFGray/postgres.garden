@@ -90,7 +90,7 @@ const fakeHost = (options: { readonly body: string; readonly status: number }) =
     Layer.provide(
       Layer.mergeAll(
         webviewApiCaller({ feature: "auth-panel-test", channel }),
-        Layer.succeed(HostChannel, channel),
+        HostChannel.layer(channel),
       ),
     ),
   );

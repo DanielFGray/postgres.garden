@@ -2,7 +2,7 @@
 // of this folder so a webview's tests can import it without vscode. A command
 // that posts to the host encodes with its feature's own message union, so the
 // host's decode of `initialized` and friends stays in the feature's schema.
-import { Context, Effect, Schema as S } from "effect";
+import { Context, Effect, Layer, Schema as S } from "effect";
 import type { RelayChannel } from "./relayTransport";
 
 /**
@@ -11,7 +11,9 @@ import type { RelayChannel } from "./relayTransport";
  */
 export class HostChannel extends Context.Service<HostChannel, RelayChannel<unknown>>()(
   "postgres-garden/bridge/HostChannel",
-) {}
+) {
+  static readonly layer = (channel: RelayChannel<unknown>) => Layer.succeed(HostChannel, channel);
+}
 
 /**
  * A `post` for one feature's messages: encode with the feature's message

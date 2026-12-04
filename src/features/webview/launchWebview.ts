@@ -25,7 +25,7 @@ export const launchWebview = (options: {
         .pipe(
           Layer.provide(
             Layer.mergeAll(
-              Layer.succeed(HostChannel, channel),
+              HostChannel.layer(channel),
               webviewApiCaller({ feature: options.feature, channel }),
             ),
           ),
