@@ -65,6 +65,7 @@ export class ForkPlayground extends Command.Service<ForkPlayground>()("playgroun
   args: { hash: Schema.String },
   group: ["hash"],
   success: ListMessage,
+  invalidates: () => [LoadPlaygrounds],
 }) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
@@ -91,6 +92,7 @@ export class DeletePlayground extends Command.Service<DeletePlayground>()(
     args: { hash: Schema.String },
     group: ["hash"],
     success: ListMessage,
+    invalidates: () => [LoadPlaygrounds],
   },
 ) {
   static readonly layer = this.toLayer(
@@ -122,6 +124,7 @@ export class ToggleStar extends Command.Service<ToggleStar>()("playground-list/T
   args: { hash: Schema.String },
   group: ["hash"],
   success: ListMessage,
+  invalidates: () => [LoadPlaygrounds],
 }) {
   static readonly layer = this.toLayer(
     Effect.gen(function* () {
