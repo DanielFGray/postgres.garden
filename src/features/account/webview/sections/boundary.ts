@@ -4,12 +4,13 @@
 import { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
 import type { View } from "effect/ui";
+import { failureMessage } from "../../../webview/failureMessage";
 
 /** One settings section's chrome, wrapping what a loaded section renders. */
 export const SectionBoundary = <M, C extends View.Children<M>>(
   h: Html.H<M>,
   options: {
-    readonly result: AsyncResult.AsyncResult<unknown, unknown>;
+    readonly result: AsyncResult.AsyncResult<unknown, { readonly message: string }>;
     readonly loading: string;
     readonly retry: M;
     readonly render: () => C;
@@ -18,12 +19,12 @@ export const SectionBoundary = <M, C extends View.Children<M>>(
   AsyncResult.match(options.result, {
     onInitial: () => h.div.class("section-loading").children(options.loading),
     onSuccess: () => h.div.children(options.render()),
-    onFailure: (failure: AsyncResult.Failure<unknown, unknown>) =>
+    onFailure: (failure) =>
       h.div
         .class("section-error")
         .children(
           h.i.class("codicon codicon-error"),
-          h.span.children(String(AsyncResult.error(failure))),
+          h.span.children(failureMessage(failure)),
           h.button.class("button").on("click", options.retry).children("Retry"),
         ),
   });

@@ -58,6 +58,8 @@ it.effect("a failed load offers a retry that invalidates the query", () =>
   Effect.gen(function* () {
     const s = yield* HtmlScene.make(ProfileSection, {});
     s.loadFailed("profile", new Unauthorized({ message: "Not signed in" }))
+      .expect(Locator.text("Not signed in", { exact: true }))
+      .toExist()
       .expect(Locator.text("Retry"))
       .toExist()
       .click(Locator.text("Retry"))

@@ -10,6 +10,7 @@ import { refusals } from "../../../../../shared/errors.js";
 import { ApiCaller } from "../../../../httpapi-client";
 import { OpenPlaygroundMessage, PlaygroundListMessage } from "../../types";
 import { postOverChannel } from "../../../webview/bridge";
+import { failureMessage } from "../../../webview/failureMessage";
 import type { RelayChannel } from "../../../webview/relayTransport";
 
 /** What a webview needs from the extension host: a typed `postMessage`. */
@@ -331,7 +332,7 @@ export const PlaygroundListView = Html.component({
             .class("playground-list-error")
             .children(
               h.i.class("codicon codicon-error"),
-              h.span.children(String(AsyncResult.error(failure))),
+              h.span.children(failureMessage(failure)),
               h.button.class("button").on("click", ListMessage.Retried()).children("Retry"),
             ),
         onSuccess: ({ value: playgrounds }) =>
