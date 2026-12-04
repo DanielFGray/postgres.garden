@@ -3,9 +3,8 @@
 The browser app's root is an Effect UI component, `Shell`. The server renders
 it into `index.html`; the browser hydrates the server's nodes and boots VS Code
 inside them. This file describes how a page is served and booted, and records
-what the spike found about Effect UI. Effect UI (`@effect/ui`) is pinned to a
-pkg.pr.new build and every API it exports is `@stability experimental`, so
-`tsconfig.json` allows it by name (`allowedExperimentalApis`).
+what the spike found about Effect UI. Effect UI ships inside `effect` (4.2.0)
+as `effect/ui`, and every API it exports is `@stability unstable`.
 
 ## How a page is served
 
@@ -238,7 +237,6 @@ tests that run in seconds.
 
 ### Open
 
-- `@effect/ui` is not on npm. The migration waits for it.
 - Webviews have no OpenTelemetry exporter, so the Commands' spans
   (`Effect.withSpan` in `ApiCaller.call`, carried on the relayed request as
   `traceparent`) go nowhere yet. Wiring a webview telemetry bootstrap is its
@@ -253,7 +251,10 @@ components. Every webview boots through `launchWebview`
 service and the relayed `ApiCaller`. A command that posts to the host builds
 its `post` with `hostPoster(<feature's message union>)` from
 `src/features/webview/bridge.ts`, so the encode stays typed by the feature's
-own messages without a bridge service per feature.
+own messages without a bridge service per feature. A panel receives the
+host's messages the same way: its Subscription reads `hostMessages(<the
+feature's host message union>)`, which decodes what arrives on `HostChannel`
+and drops the rest, so a test sends host messages through a fake channel.
 
 What the port added to the auth panel's findings:
 
@@ -339,6 +340,5 @@ port upstream fixes onto the fork; the fork is not a pristine checkout (tippy
 
 ## Open
 
-- `@effect/ui` is not on npm. The migration waits for it.
 - `LoadPage` is one query, not one per value: the status needs one result, and
   the workbench needs the user and the commit together.

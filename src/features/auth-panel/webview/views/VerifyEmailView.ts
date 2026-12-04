@@ -42,8 +42,8 @@ export class VerifyEmailCmd extends Command.Service<VerifyEmailCmd>()("auth-pane
 
 /**
  * With a token from the deep link the view verifies once, on mount: `init`
- * runs once per instance, which replaces the module-level "attempted" flag
- * the Solid version needed. Without one it shows the check-your-inbox copy.
+ * runs once per instance, and the auth panel keys the view by its token, so
+ * each link verifies once. Without one it shows the check-your-inbox copy.
  */
 export const VerifyEmailView = Html.component({
   name: "VerifyEmailView",

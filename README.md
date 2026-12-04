@@ -17,7 +17,8 @@ A browser-based PostgreSQL development environment built on a full VSCode workbe
 - **Database**: PostgreSQL 17, managed via [Kysely](https://kysely.dev) query builder + [Graphile Migrate](https://github.com/graphile/migrate)
 - **Cache**: [Valkey](https://valkey.io) (Redis-compatible)
 - **Background jobs**: [Graphile Worker](https://github.com/graphile/worker)
-- **Notebook renderer**: Solid, plus the vendored Vue [pev2](https://github.com/dalibo/pev2) plan visualizer (Shadow DOM, Vite lib mode)
+- **UI**: [Effect UI](https://ui.effect.website/) for the app shell, the webviews and the notebook renderer
+- **Notebook renderer**: Effect UI, plus the vendored Vue [pev2](https://github.com/dalibo/pev2) plan visualizer (Shadow DOM, Vite lib mode)
 
 ## Prerequisites
 
@@ -92,7 +93,7 @@ src/
   setup.*.ts        VSCode service overrides
   features/         Feature modules (auth, notebooks, playground, etc.)
     notebook/
-      renderer/     Solid notebook renderer (Shadow DOM)
+      renderer/     Effect UI notebook renderer (Shadow DOM)
 worker/             Graphile Worker tasks, crontab, mail; the server runs them
 migrations/         Graphile Migrate SQL migrations
 scripts/            Setup and build scripts

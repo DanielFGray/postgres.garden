@@ -12,7 +12,7 @@ export default defineConfig({
       entry: {
         "playground-view": resolve(__dirname, "src/features/playground/webview/view/index.ts"),
         "playground-panel": resolve(__dirname, "src/features/playground/webview/panel/index.ts"),
-        "erd-viewer": resolve(__dirname, "src/features/erd/webview/entry.tsx"),
+        "erd-viewer": resolve(__dirname, "src/features/erd/webview/entry.ts"),
         "account-settings": resolve(__dirname, "src/features/account/webview/index.ts"),
         "auth-panel": resolve(__dirname, "src/features/auth-panel/webview/index.ts"),
         "feedback-panel": resolve(__dirname, "src/features/feedback/webview/index.ts"),

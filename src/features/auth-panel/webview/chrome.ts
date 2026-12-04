@@ -17,7 +17,7 @@ export const Header = <M>(
     .class("auth-header")
     .children(h.h2.children(options.title), h.p.class("auth-subtitle").children(options.subtitle));
 
-/** The error banner. Solid's markup wrapped the text in a `span` beside a codicon. */
+/** The error banner: a codicon beside the text in a `span`. */
 export const ErrorBanner = <M>(
   h: Html.H<M>,
   options: {
@@ -58,7 +58,7 @@ export const Field = <M>(
   options: {
     readonly label: string;
     readonly id: string;
-    /** The e2e hook on the input, as the Solid version carried it. */
+    /** The input's `data-pw` hook for the e2e tests. */
     readonly pw?: string | undefined;
     readonly input: View.ElementBuilder<M, never, any, any>;
   },
