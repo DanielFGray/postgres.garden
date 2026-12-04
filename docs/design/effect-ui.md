@@ -214,10 +214,10 @@ components under `src/features/auth-panel/webview/`.
 
 The auth panel's bundle, minified with esbuild and gzipped, on this branch:
 
-|             | minified | gzip   |
-| ----------- | -------- | ------ |
-| Solid       | 12.7 kB  | 3.3 kB |
-| Effect UI   | 136 kB   | 47 kB  |
+|           | minified | gzip   |
+| --------- | -------- | ------ |
+| Solid     | 12.7 kB  | 3.3 kB |
+| Effect UI | 136 kB   | 47 kB  |
 
 The Effect UI runtime costs about 14× gzipped for a small panel. A webview
 loads it once per panel.
@@ -260,17 +260,23 @@ What the port added to the auth panel's findings:
   component's `queries`, and the view matches the `AsyncResult`: loading copy,
   the failure with a Retry, the section. A Retry issues a silent Command whose
   `invalidates` names the query — there is no view-level refetch.
-- **A successful read seeds the form's drafts through the query's `onChange`.**
-  A failed read keeps what the visitor typed (`DraftsKept`), so a refetch
-  after a failed save does not wipe the fields.
+- **A form's Model holds only the visitor's edits.** Each field shows its
+  edit, or the loaded value when it has none, so no refetch can overwrite
+  what the visitor typed. Copying a read into the Model through the query's
+  `onChange` does overwrite it: a refetch first emits its cached Success with
+  `waiting: true`, and `onChange` fires on that.
 - **A mutation Command declares `invalidates: () => [Query]`**, which replaces
-  the Solid `refresh(emails)` calls; the refetch re-seeds the drafts.
+  the Solid `refresh(emails)` calls. Invalidation applies on every exit of the
+  run, failures included. When the endpoint answers with the new value, as
+  the profile save does, the Command `writes` it into the query instead
+  (`LoadProfile.set({}, profile)`), and its success clears the edits.
 - **Per-row busy state groups on the row's id**: a Command declares
   `group: ["emailId"]` and the view asks `h.isRunning(MakePrimary, { emailId })`,
   so one row's run disables only that row.
 - **Scenes settle queries with `.loaded` / `.loadFailed`**, which also drives
-  the query's `onChange` — that is how the section scenes test the seeded
-  forms without a runtime.
+  the query's `onChange`. `.loaded(name, value, { waiting: true })` is a
+  refetch in flight. A scene does not apply a Command's `writes`; a test
+  follows the `resolve` with the `.loaded` the runtime would store.
 - **`TestHost.settle` drains the runtime in a Play test.** After a window
   event or a relay round-trip, a settle flushes the subscription's decode, the
   child's mount, the query fetch and the re-render; yields do not.
