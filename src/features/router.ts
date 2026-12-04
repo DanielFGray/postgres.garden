@@ -14,7 +14,10 @@ export const RouterFeatureLive = Layer.effectDiscard(
 
       switch (route.type) {
         case "playground":
-          return workspace.loadWorkspace({ playgroundHash: route.playgroundHash, updateUrl: false });
+          return workspace.loadWorkspace({
+            playgroundHash: route.playgroundHash,
+            updateUrl: false,
+          });
         case "commit":
           return workspace.loadWorkspace({
             playgroundHash: route.playgroundHash,

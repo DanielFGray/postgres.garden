@@ -261,7 +261,9 @@ export class Node {
     } else if (indexRegex) {
       this[NodeProp.NODE_TYPE] = indexRegex[IndexMatch.NodeType]!;
       this[NodeProp.INDEX_NAME] = indexRegex[IndexMatch.IndexName]!;
-      this[NodeProp.SCAN_DIRECTION] = indexRegex[IndexMatch.ScanDirection]! ? "Backward" : "Forward";
+      this[NodeProp.SCAN_DIRECTION] = indexRegex[IndexMatch.ScanDirection]!
+        ? "Backward"
+        : "Forward";
       this[NodeProp.RELATION_NAME] = indexRegex[IndexMatch.RelationName]!;
       if (indexRegex[IndexMatch.Alias]!) {
         this[NodeProp.ALIAS] = indexRegex[IndexMatch.Alias]!;

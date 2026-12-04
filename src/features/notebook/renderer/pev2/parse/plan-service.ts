@@ -1192,8 +1192,10 @@ export class PlanService {
   }
 
   private parseHashAggBatches(text: string, el: Node | Worker): boolean {
-    const matches =
-      execGroups(/^\s*Batches:\s+(\d+)\s+Memory Usage:\s+(\d+)kB(?:\s+Disk Usage:\s+(\d+)kB)?\s*$/, text);
+    const matches = execGroups(
+      /^\s*Batches:\s+(\d+)\s+Memory Usage:\s+(\d+)kB(?:\s+Disk Usage:\s+(\d+)kB)?\s*$/,
+      text,
+    );
     if (!matches) {
       return false;
     }

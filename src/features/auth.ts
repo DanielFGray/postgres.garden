@@ -316,217 +316,215 @@ interface AccountMenuItem extends vscode.QuickPickItem {
   value: "profile" | "settings" | "signout";
 }
 
-export const AuthFeatureLive: Layer.Layer<never, never, ApiCaller | InitialPage | VSCode | Workbench> =
-  Layer.effectDiscard(
-    Effect.gen(function* () {
-      const vscodeService = yield* VSCode;
-      const { runFork, runPromise } = yield* Workbench;
-      const { user: initialUser } = yield* InitialPage;
-      const user = Option.fromNullishOr(initialUser);
-      const vscodeApi = vscodeService.api;
-      const extensionUri = vscodeService.extensionUri;
-      const { call } = yield* ApiCaller;
+export const AuthFeatureLive: Layer.Layer<
+  never,
+  never,
+  ApiCaller | InitialPage | VSCode | Workbench
+> = Layer.effectDiscard(
+  Effect.gen(function* () {
+    const vscodeService = yield* VSCode;
+    const { runFork, runPromise } = yield* Workbench;
+    const { user: initialUser } = yield* InitialPage;
+    const user = Option.fromNullishOr(initialUser);
+    const vscodeApi = vscodeService.api;
+    const extensionUri = vscodeService.extensionUri;
+    const { call } = yield* ApiCaller;
 
-      const provider = new AuthProvider(user, call, runPromise);
-      provider.setExtensionUri(extensionUri);
+    const provider = new AuthProvider(user, call, runPromise);
+    provider.setExtensionUri(extensionUri);
 
-      yield* Effect.acquireRelease(
-        Effect.sync(() =>
-          vscode.authentication.registerAuthenticationProvider(
-            AuthProvider.id,
-            AuthProvider.label,
-            provider,
-          ),
+    yield* Effect.acquireRelease(
+      Effect.sync(() =>
+        vscode.authentication.registerAuthenticationProvider(
+          AuthProvider.id,
+          AuthProvider.label,
+          provider,
         ),
-        (disposable) => Effect.sync(() => disposable.dispose()),
-      );
+      ),
+      (disposable) => Effect.sync(() => disposable.dispose()),
+    );
 
-      // === Status Bar Integration ===
-      const statusBarItem = yield* Effect.acquireRelease(
-        Effect.sync(() => {
-          const item = vscodeApi.window.createStatusBarItem(
-            vscodeApi.StatusBarAlignment.Right,
-            100,
-          );
-          item.show();
-          return item;
+    // === Status Bar Integration ===
+    const statusBarItem = yield* Effect.acquireRelease(
+      Effect.sync(() => {
+        const item = vscodeApi.window.createStatusBarItem(vscodeApi.StatusBarAlignment.Right, 100);
+        item.show();
+        return item;
+      }),
+      (item) => Effect.sync(() => item.dispose()),
+    );
+
+    const updateStatusBar = () =>
+      runPromise(
+        Effect.gen(function* () {
+          // Use provider directly since vscode.authentication.getSession() may not
+          // surface sessions from our provider without user interaction
+          const sessions = yield* Effect.promise(() => provider.getSessions());
+          const session = sessions[0];
+
+          if (session) {
+            const username = session.account?.label || "User";
+            statusBarItem.text = `$(account) ${username}`;
+            statusBarItem.tooltip = `Signed in as ${username}\nClick for account options`;
+            statusBarItem.command = GITHUB_ACCOUNT_MENU;
+          } else {
+            statusBarItem.text = "$(account) Sign In";
+            statusBarItem.tooltip = "Click to sign in";
+            statusBarItem.command = GITHUB_SIGNIN;
+          }
         }),
-        (item) => Effect.sync(() => item.dispose()),
       );
 
-      const updateStatusBar = () =>
-        runPromise(
-          Effect.gen(function* () {
-            // Use provider directly since vscode.authentication.getSession() may not
-            // surface sessions from our provider without user interaction
-            const sessions = yield* Effect.promise(() => provider.getSessions());
-            const session = sessions[0];
-
-            if (session) {
-              const username = session.account?.label || "User";
-              statusBarItem.text = `$(account) ${username}`;
-              statusBarItem.tooltip = `Signed in as ${username}\nClick for account options`;
-              statusBarItem.command = GITHUB_ACCOUNT_MENU;
-            } else {
-              statusBarItem.text = "$(account) Sign In";
-              statusBarItem.tooltip = "Click to sign in";
-              statusBarItem.command = GITHUB_SIGNIN;
-            }
-          }),
-        );
-
-      // Register sign in command — opens auth panel directly (sync handler)
-      yield* vscodeService.registerCommand(GITHUB_SIGNIN, () => {
-        AuthPanelProvider.createOrShow(extensionUri, {
-          onAuth: (username: string) => {
-            localStorage.setItem("github-username", username);
-            provider.completeAuth(username);
-          },
-          onGitHubSignIn: () => {
-            provider
-              .createSessionWithGitHub()
-              .then((session) => {
-                AuthPanelProvider.notifyGitHubComplete(session.username);
-              })
-              .catch((err) => {
-                const msg = err instanceof Error ? err.message : String(err);
-                AuthPanelProvider.notifyGitHubError(msg);
-              });
-          },
-          onCancel: () => {
-            // User closed the panel — nothing to do
-          },
-        });
-      });
-
-      // Register sign out command — single source of truth for logout
-      yield* vscodeService.registerCommand(GITHUB_SIGNOUT, () => {
-        runFork(
-          Effect.gen(function* () {
-            const confirmed = yield* Effect.tryPromise({
-              try: () =>
-                vscode.window.showWarningMessage(
-                  "Are you sure you want to sign out?",
-                  { modal: true },
-                  "Sign Out",
-                ),
-              catch: (err) =>
-                new AuthError({
-                  message: err instanceof Error ? err.message : String(err),
-                }),
+    // Register sign in command — opens auth panel directly (sync handler)
+    yield* vscodeService.registerCommand(GITHUB_SIGNIN, () => {
+      AuthPanelProvider.createOrShow(extensionUri, {
+        onAuth: (username: string) => {
+          localStorage.setItem("github-username", username);
+          provider.completeAuth(username);
+        },
+        onGitHubSignIn: () => {
+          provider
+            .createSessionWithGitHub()
+            .then((session) => {
+              AuthPanelProvider.notifyGitHubComplete(session.username);
+            })
+            .catch((err) => {
+              const msg = err instanceof Error ? err.message : String(err);
+              AuthPanelProvider.notifyGitHubError(msg);
             });
-            if (confirmed !== "Sign Out") return;
+        },
+        onCancel: () => {
+          // User closed the panel — nothing to do
+        },
+      });
+    });
 
-            yield* Effect.promise(() => provider.removeSession());
-            window.location.reload();
-          }).pipe(
-            Effect.tapError((error) =>
-              Effect.sync(() => {
-                void vscode.window.showErrorMessage(
-                  `Sign out failed: ${error instanceof Error ? error.message : String(error)}`,
-                );
+    // Register sign out command — single source of truth for logout
+    yield* vscodeService.registerCommand(GITHUB_SIGNOUT, () => {
+      runFork(
+        Effect.gen(function* () {
+          const confirmed = yield* Effect.tryPromise({
+            try: () =>
+              vscode.window.showWarningMessage(
+                "Are you sure you want to sign out?",
+                { modal: true },
+                "Sign Out",
+              ),
+            catch: (err) =>
+              new AuthError({
+                message: err instanceof Error ? err.message : String(err),
               }),
-            ),
-            Effect.ignore,
+          });
+          if (confirmed !== "Sign Out") return;
+
+          yield* Effect.promise(() => provider.removeSession());
+          window.location.reload();
+        }).pipe(
+          Effect.tapError((error) =>
+            Effect.sync(() => {
+              void vscode.window.showErrorMessage(
+                `Sign out failed: ${error instanceof Error ? error.message : String(error)}`,
+              );
+            }),
           ),
-        );
-      });
-
-      // Register account settings command (sync handler)
-      yield* vscodeService.registerCommand(ACCOUNT_SETTINGS_OPEN, () => {
-        AccountSettingsPanelProvider.createOrShow(extensionUri);
-      });
-
-      // Register account menu command
-      yield* vscodeService.registerCommand(GITHUB_ACCOUNT_MENU, () => {
-        runFork(
-          Effect.gen(function* () {
-            const sessions = yield* Effect.promise(() => provider.getSessions());
-            if (sessions.length === 0) return;
-
-            const menuItems: AccountMenuItem[] = [
-              { label: "$(account) Account Settings", value: "settings" },
-              { label: "$(sign-out) Sign Out", value: "signout" },
-            ];
-
-            const selected = yield* Effect.tryPromise({
-              try: () =>
-                vscode.window.showQuickPick(menuItems, {
-                  placeHolder: "Account Options",
-                }),
-              catch: (err) =>
-                new AuthError({
-                  message: err instanceof Error ? err.message : String(err),
-                }),
-            });
-
-            if (!selected) return;
-
-            switch (selected.value) {
-              case "settings":
-                yield* Effect.promise(() =>
-                  vscodeApi.commands.executeCommand(ACCOUNT_SETTINGS_OPEN),
-                );
-                break;
-              case "signout":
-                yield* Effect.promise(() => vscodeApi.commands.executeCommand(GITHUB_SIGNOUT));
-                break;
-            }
-          }).pipe(
-            Effect.tapError((error) =>
-              Effect.sync(() => {
-                void vscode.window.showErrorMessage(
-                  `Account menu failed: ${error instanceof Error ? error.message : String(error)}`,
-                );
-              }),
-            ),
-            Effect.ignore,
-          ),
-        );
-      });
-
-      // Listen for authentication changes (scoped event listener)
-      yield* Effect.acquireRelease(
-        Effect.sync(() =>
-          vscode.authentication.onDidChangeSessions((e) => {
-            if (e.provider.id === AuthProvider.id) {
-              void updateStatusBar();
-            }
-          }),
+          Effect.ignore,
         ),
-        (disposable) => Effect.sync(() => disposable.dispose()),
       );
+    });
 
-      // Initial status bar update
-      void updateStatusBar();
+    // Register account settings command (sync handler)
+    yield* vscodeService.registerCommand(ACCOUNT_SETTINGS_OPEN, () => {
+      AccountSettingsPanelProvider.createOrShow(extensionUri);
+    });
 
-      // === Account mail links ===
-      // worker/accountMail.ts puts each link's parameters in the fragment, so
-      // its token reaches no server log or Referer header.
-      const pathname = window.location.pathname;
-      const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    // Register account menu command
+    yield* vscodeService.registerCommand(GITHUB_ACCOUNT_MENU, () => {
+      runFork(
+        Effect.gen(function* () {
+          const sessions = yield* Effect.promise(() => provider.getSessions());
+          if (sessions.length === 0) return;
 
-      if (pathname === "/reset") {
-        const token = fragment.get("token");
-        if (token) {
-          AuthPanelProvider.createOrShow(extensionUri, undefined, "reset-password", { token });
-          // Clean URL
-          window.history.replaceState({}, "", "/");
-        }
-      } else if (pathname === "/verify") {
-        const token = fragment.get("token");
-        if (token) {
-          AuthPanelProvider.createOrShow(extensionUri, undefined, "verify-email", { token });
-          // Clean URL
-          window.history.replaceState({}, "", "/");
-        }
-      } else if (pathname === "/settings") {
-        const deleteToken = fragment.get("token");
-        AccountSettingsPanelProvider.createOrShow(extensionUri, {
-          section: deleteToken ? "danger-zone" : undefined,
-          deleteToken: deleteToken ?? undefined,
-        });
+          const menuItems: AccountMenuItem[] = [
+            { label: "$(account) Account Settings", value: "settings" },
+            { label: "$(sign-out) Sign Out", value: "signout" },
+          ];
+
+          const selected = yield* Effect.tryPromise({
+            try: () =>
+              vscode.window.showQuickPick(menuItems, {
+                placeHolder: "Account Options",
+              }),
+            catch: (err) =>
+              new AuthError({
+                message: err instanceof Error ? err.message : String(err),
+              }),
+          });
+
+          if (!selected) return;
+
+          switch (selected.value) {
+            case "settings":
+              yield* Effect.promise(() => vscodeApi.commands.executeCommand(ACCOUNT_SETTINGS_OPEN));
+              break;
+            case "signout":
+              yield* Effect.promise(() => vscodeApi.commands.executeCommand(GITHUB_SIGNOUT));
+              break;
+          }
+        }).pipe(
+          Effect.tapError((error) =>
+            Effect.sync(() => {
+              void vscode.window.showErrorMessage(
+                `Account menu failed: ${error instanceof Error ? error.message : String(error)}`,
+              );
+            }),
+          ),
+          Effect.ignore,
+        ),
+      );
+    });
+
+    // Listen for authentication changes (scoped event listener)
+    yield* Effect.acquireRelease(
+      Effect.sync(() =>
+        vscode.authentication.onDidChangeSessions((e) => {
+          if (e.provider.id === AuthProvider.id) {
+            void updateStatusBar();
+          }
+        }),
+      ),
+      (disposable) => Effect.sync(() => disposable.dispose()),
+    );
+
+    // Initial status bar update
+    void updateStatusBar();
+
+    // === Account mail links ===
+    // worker/accountMail.ts puts each link's parameters in the fragment, so
+    // its token reaches no server log or Referer header.
+    const pathname = window.location.pathname;
+    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+
+    if (pathname === "/reset") {
+      const token = fragment.get("token");
+      if (token) {
+        AuthPanelProvider.createOrShow(extensionUri, undefined, "reset-password", { token });
+        // Clean URL
         window.history.replaceState({}, "", "/");
       }
-    }).pipe(Effect.withSpan("feature.auth")),
-  );
+    } else if (pathname === "/verify") {
+      const token = fragment.get("token");
+      if (token) {
+        AuthPanelProvider.createOrShow(extensionUri, undefined, "verify-email", { token });
+        // Clean URL
+        window.history.replaceState({}, "", "/");
+      }
+    } else if (pathname === "/settings") {
+      const deleteToken = fragment.get("token");
+      AccountSettingsPanelProvider.createOrShow(extensionUri, {
+        section: deleteToken ? "danger-zone" : undefined,
+        deleteToken: deleteToken ?? undefined,
+      });
+      window.history.replaceState({}, "", "/");
+    }
+  }).pipe(Effect.withSpan("feature.auth")),
+);
