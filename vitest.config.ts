@@ -17,7 +17,7 @@ export default defineConfig({
     },
   ],
   test: {
-    include: ["server/**/*.test.ts", "worker/**/*.test.ts", "src/features/**/*.test.ts"],
+    include: ["server/**/*.test.ts", "worker/**/*.test.ts", "src/**/*.test.ts"],
     // Database tests run against `<DATABASE_NAME>_test`, rebuilt once per run.
     globalSetup: ["./server/test/globalSetup.ts"],
     setupFiles: ["./server/test/setup.ts"],

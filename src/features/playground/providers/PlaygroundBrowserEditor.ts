@@ -8,6 +8,7 @@ import * as vscode from "vscode";
 import { Effect, Match } from "effect";
 import * as S from "effect/Schema";
 import { navigateTo } from "../../../shared/navigation";
+import { buildPath } from "../../../shared/routes";
 import { buildWebviewHtml, handleRelayRequest } from "../../webview/hostBridge";
 import { PlaygroundListMessage } from "../types";
 
@@ -88,7 +89,8 @@ export class PlaygroundBrowserPanel {
           ),
           Match.discriminator("type")("open-playground", ({ hash }) =>
             Effect.gen(function* () {
-              const url = `/playgrounds/${hash}`;
+              // buildPath encodes the hash, so a webview's string stays one path segment.
+              const url = buildPath({ type: "playground", playgroundHash: hash });
               yield* Effect.log("[PlaygroundBrowser] Navigating to playground:", url);
               navigateTo(url);
             }),
