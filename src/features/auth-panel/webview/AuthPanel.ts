@@ -1,8 +1,7 @@
 // @entrypoint: the webview mounts this component into #root.
-import { BrowserStream } from "@effect/platform-browser";
 import { Subscription, UiSchema, Command } from "effect/ui";
 import { Html } from "effect/ui/html";
-import { Match, Option, Schema, Stream } from "effect";
+import { Match, Schema, Stream } from "effect";
 import { AuthHostMessage, ViewId } from "../types";
 import { AuthCompleteCmd, GitHubSignInCmd, InitializedCmd } from "./commands";
 import { ErrorBanner } from "./chrome";
@@ -11,6 +10,7 @@ import { LoginView } from "./views/LoginView";
 import { RegisterView } from "./views/RegisterView";
 import { ResetPasswordView } from "./views/ResetPasswordView";
 import { VerifyEmailView } from "./views/VerifyEmailView";
+import { hostMessages } from "../../webview/bridge";
 
 export const PanelMessage = UiSchema.TaggedEnum({
   Navigated: { view: ViewId },
@@ -44,18 +44,7 @@ const hostToPanel = (message: typeof AuthHostMessage.Type): typeof PanelMessage.
     Match.exhaustive,
   );
 
-// Built lazily: `fromEventListenerWindow` reads `window` at construction, and
-// the module is imported by tests that run outside a browser.
-const hostMessages: Stream.Stream<typeof PanelMessage.Type> = Stream.suspend(() =>
-  BrowserStream.fromEventListenerWindow("message").pipe(
-    // The boundary decode: anything the host sends that does not decode is dropped.
-    Stream.map((event) =>
-      Option.map(Schema.decodeUnknownOption(AuthHostMessage)(event.data), hostToPanel),
-    ),
-    Stream.filter(Option.isSome),
-    Stream.map((some) => some.value),
-  ),
-);
+const fromHost = hostMessages(AuthHostMessage).pipe(Stream.map(hostToPanel));
 
 /**
  * The auth panel: it owns which view is open, relays the host's deep links and
@@ -95,7 +84,7 @@ export const AuthPanel = Html.component({
         });
       },
     }),
-  subscriptions: () => [Subscription.make("auth-panel/host", hostMessages)],
+  subscriptions: () => [Subscription.make("auth-panel/host", fromHost)],
   view: (h, model) => {
     let panel = h.div
       .class("auth-container")
@@ -139,7 +128,9 @@ export const AuthPanel = Html.component({
       case "reset-password":
         return panel.children(
           ResetPasswordView(h, {
-            key: "reset-password",
+            // Keyed by the token: a new deep link is a new reset, so it
+            // mounts a fresh view instead of keeping the old token and result.
+            key: `reset-password/${model.resetToken ?? ""}`,
             props: { token: model.resetToken ?? "" },
             onEmit: { Navigated: ({ view }) => PanelMessage.Navigated({ view }) },
           }),
@@ -147,7 +138,9 @@ export const AuthPanel = Html.component({
       case "verify-email":
         return panel.children(
           VerifyEmailView(h, {
-            key: "verify-email",
+            // Keyed by the token: the view verifies once, on mount, so a new
+            // deep link needs a new instance to verify its token.
+            key: `verify-email/${model.verifyToken ?? ""}`,
             props: { token: model.verifyToken ?? "" },
             onEmit: { Navigated: ({ view }) => PanelMessage.Navigated({ view }) },
           }),

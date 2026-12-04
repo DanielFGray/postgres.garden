@@ -2,7 +2,7 @@ import { expect, it } from "@effect/vitest";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { Array, Effect, Layer, Option, Queue, Ref } from "effect";
+import { Array, Context, Effect, Layer, Option, Queue, Ref } from "effect";
 import * as S from "effect/Schema";
 import { Relay, RelayOrigin } from "./relay";
 import {
@@ -11,7 +11,8 @@ import {
   type RelayRequestEncoded,
   RelayResponse,
 } from "./relayProtocol";
-import { type RelayChannel, createWebviewApiClient } from "./relayTransport";
+import { ApiCaller } from "../../httpapi-client";
+import { type RelayChannel, webviewApiCaller } from "./relayTransport";
 
 const origin = "http://localhost:3000";
 
@@ -120,17 +121,20 @@ const connect = Effect.fnUntraced(function* (respond: (seen: Seen) => Response) 
     },
   };
 
-  // This test sends the host no messages of its own, only relayed requests.
-  const client = createWebviewApiClient({ feature: "relay-test", messages: S.Never, channel });
+  // The caller a webview mounts with, built once for the test's scope.
+  const caller = Context.get(
+    yield* Layer.build(webviewApiCaller({ feature: "relay-test", channel })),
+    ApiCaller,
+  );
 
-  return { client, request: Ref.get(seen).pipe(Effect.map(Array.get(0))) };
+  return { caller, request: Ref.get(seen).pipe(Effect.map(Array.get(0))) };
 });
 
 it.effect("a GET crosses the relay and comes back decoded against the contract", () =>
   Effect.gen(function* () {
-    const { client, request } = yield* connect(() => json(userJson));
+    const { caller, request } = yield* connect(() => json(userJson));
 
-    const result = yield* client.apiCall("test", (api) => api.users.me());
+    const result = yield* caller.call("test", (api) => api.users.me());
 
     expect(Option.map(Option.fromNullishOr(result.user), (user) => user.username)).toStrictEqual(
       Option.some("ada"),
@@ -147,11 +151,11 @@ it.effect("a GET crosses the relay and comes back decoded against the contract",
 
 it.effect("the server's request joins the trace of the webview call that asked for it", () =>
   Effect.gen(function* () {
-    const { client, request } = yield* connect(() => json(userJson));
+    const { caller, request } = yield* connect(() => json(userJson));
 
     const webviewTrace = yield* Effect.gen(function* () {
       const span = yield* Effect.currentSpan;
-      yield* client.apiCall("test", (api) => api.users.me());
+      yield* caller.call("test", (api) => api.users.me());
       return span.traceId;
     }).pipe(Effect.withSpan("webview action"));
 
@@ -167,7 +171,7 @@ it.effect("the server's request joins the trace of the webview call that asked f
 
 it.effect("a PATCH keeps the JSON content type its body would otherwise overwrite", () =>
   Effect.gen(function* () {
-    const { client, request } = yield* connect(() =>
+    const { caller, request } = yield* connect(() =>
       json(
         S.encodeSync(
           S.fromJsonString(
@@ -187,9 +191,7 @@ it.effect("a PATCH keeps the JSON content type its body would otherwise overwrit
       ),
     );
 
-    yield* client.apiCall("test", (api) =>
-      api.users.patchMe({ payload: { name: "Ada Lovelace" } }),
-    );
+    yield* caller.call("test", (api) => api.users.patchMe({ payload: { name: "Ada Lovelace" } }));
 
     expect(
       Option.map(yield* request, (seen) => [seen.method, seen.contentType, seen.body]),

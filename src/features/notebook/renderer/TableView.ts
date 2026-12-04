@@ -134,10 +134,10 @@ function cellContent(
 }
 
 /**
- * Drags one column's edge: it owns the document-level move and up listeners
- * for as long as the element lives, and writes the width to the column's
- * inline style. Those writes survive a re-render, and leaving the Scope
- * removes the listeners.
+ * Drags one column's edge: each drag adds document-level move and up
+ * listeners, and writes the width to the column's inline style. Those writes
+ * survive a re-render. Leaving the Scope removes every listener, including a
+ * drag's that is still in flight.
  */
 export const ResizeDrag = Mount.make(
   "ResizeDrag",
@@ -146,26 +146,34 @@ export const ResizeDrag = Mount.make(
     Effect.acquireRelease(
       Effect.sync(() => {
         const column = el.closest("th");
-        const startX = { x: 0, width: args.startWidth };
+        // The drag in flight, if any: how to end it. The release ends it too,
+        // so an output torn down mid-drag leaves no listener on `document`.
+        let endDrag = () => {};
         const onDown = (e: MouseEvent) => {
           e.preventDefault();
-          startX.x = e.pageX;
-          startX.width = column?.offsetWidth ?? args.startWidth;
+          endDrag();
+          const startX = e.pageX;
+          const startWidth = column?.offsetWidth ?? args.startWidth;
           const onMove = (move: MouseEvent) => {
-            const width = Math.max(50, startX.width + move.pageX - startX.x);
+            const width = Math.max(50, startWidth + move.pageX - startX);
             column?.setAttribute("style", `width: ${String(width)}px`);
           };
           const onUp = () => {
             document.removeEventListener("mousemove", onMove);
             document.removeEventListener("mouseup", onUp);
+            endDrag = () => {};
           };
+          endDrag = onUp;
           document.addEventListener("mousemove", onMove);
           document.addEventListener("mouseup", onUp);
         };
         el.addEventListener("mousedown", onDown);
-        return { el, onDown };
+        return () => {
+          el.removeEventListener("mousedown", onDown);
+          endDrag();
+        };
       }),
-      ({ el, onDown }) => Effect.sync(() => el.removeEventListener("mousedown", onDown)),
+      (release) => Effect.sync(release),
     ).pipe(Effect.as(Component.noop)),
 );
 

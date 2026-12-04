@@ -1,8 +1,8 @@
 // The webview side of the host bridge. Kept apart from the extension-host side
-// of this folder so a webview's tests can import it without vscode. A command
-// that posts to the host encodes with its feature's own message union, so the
-// host's decode of `initialized` and friends stays in the feature's schema.
-import { Context, Effect, Layer, Schema as S } from "effect";
+// of this folder so a webview's tests can import it without vscode. Both
+// directions are typed by the feature's own message unions, so the host's
+// decode of `initialized` and friends stays in the feature's schema.
+import { Context, Effect, Layer, Option, Queue, Schema as S, Stream } from "effect";
 import type { RelayChannel } from "./relayTransport";
 
 /**
@@ -30,3 +30,29 @@ export const hostPoster = <Message, Encoded>(messages: S.Codec<Message, Encoded>
         Effect.asVoid,
       );
   });
+
+/**
+ * The host's messages to this webview that decode as `messages`. Anything
+ * else on the channel, such as a relay reply or another feature's message, is
+ * dropped. Read through `HostChannel`, so a test drives it with a fake channel.
+ */
+export const hostMessages = <Message, Encoded>(
+  messages: S.Codec<Message, Encoded>,
+): Stream.Stream<Message, never, HostChannel> =>
+  Stream.unwrap(
+    Effect.gen(function* () {
+      const channel = yield* HostChannel;
+      return Stream.callback<Message>((queue) =>
+        Effect.acquireRelease(
+          Effect.sync(() =>
+            channel.subscribe((message) =>
+              Option.map(S.decodeUnknownOption(messages)(message), (decoded) =>
+                Queue.offerUnsafe(queue, decoded),
+              ),
+            ),
+          ),
+          (unsubscribe) => Effect.sync(unsubscribe),
+        ),
+      );
+    }),
+  );

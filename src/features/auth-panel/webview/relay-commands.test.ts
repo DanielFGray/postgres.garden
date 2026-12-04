@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { Locator, TestHost } from "effect/ui/testing";
 import { HtmlPlay } from "effect/ui/html/testing";
-import { it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect, Layer, Option, Schema as S } from "effect";
 import { webviewApiCaller, type RelayChannel } from "../../webview/relayTransport";
 import { InitializedCmd, GitHubSignInCmd, AuthCompleteCmd } from "./commands";
@@ -12,6 +12,7 @@ import { ForgotPasswordViewLayer } from "./views/ForgotPasswordView";
 import { ResetPasswordViewLayer } from "./views/ResetPasswordView";
 import { VerifyEmailViewLayer } from "./views/VerifyEmailView";
 import { AuthPanel } from "./AuthPanel";
+import type { AuthHostMessage } from "../types";
 
 /** One signed-in user, as the login endpoint answers on the wire. */
 const fakeUserBody = JSON.stringify({
@@ -30,7 +31,14 @@ const RelayRequest = S.Struct({
   type: S.Literal("api-relay-request"),
   id: S.String,
   path: S.String,
+  body: S.optional(S.NullOr(S.String)),
 });
+
+/** The login payload the contract declares, read back out of a relayed body. */
+const LoginBody = S.fromJsonString(S.Struct({ id: S.String, password: S.String }));
+
+/** The reset-password payload the contract declares. */
+const ResetBody = S.fromJsonString(S.Struct({ token: S.String, password: S.String }));
 
 /** What the panel posts to the extension host, as the bridge records it. */
 const HostPost = S.Struct({
@@ -73,7 +81,7 @@ const fakeHost = (options: { readonly body: string; readonly status: number }) =
     },
     subscribe: (handler) => {
       handlers.push(handler);
-      return () => void (handlers.length = 0);
+      return () => void handlers.splice(handlers.indexOf(handler), 1);
     },
   };
   const live = Layer.mergeAll(
@@ -87,14 +95,18 @@ const fakeHost = (options: { readonly body: string; readonly status: number }) =
     GitHubSignInCmd.layer,
     AuthCompleteCmd.layer,
   ).pipe(
-    Layer.provide(
+    Layer.provideMerge(
       Layer.mergeAll(
         webviewApiCaller({ feature: "auth-panel-test", channel }),
         HostChannel.layer(channel),
       ),
     ),
   );
-  return { channel, posts, live };
+  /** Sends the webview a message from the host, as the extension host would. */
+  const fromHost = (message: typeof AuthHostMessage.Encoded) => {
+    for (const handler of [...handlers]) handler(message);
+  };
+  return { posts, live, fromHost };
 };
 
 it.effect("play: a sign-in crosses the relay and ends in an auth-complete to the host", () =>
@@ -113,9 +125,13 @@ it.effect("play: a sign-in crosses the relay and ends in an auth-complete to the
     const request = posts
       .map((post) => S.decodeUnknownOption(RelayRequest)(post))
       .find(Option.isSome);
-    if (request === undefined) throw new Error("the sign-in never crossed the relay");
-    void request.value.path;
-    if (request === undefined) throw new Error("the sign-in never crossed the relay");
+    if (request === undefined || Option.isNone(request)) {
+      throw new Error("the sign-in never crossed the relay");
+    }
+    expect(request.value.path).toBe("/api/auth/login");
+    expect(S.decodeUnknownOption(LoginBody)(request.value.body)).toStrictEqual(
+      Option.some({ id: "dana", password: "secret-password" }),
+    );
 
     // The result feeds back through the child and out to the host.
     const complete = posts
@@ -146,22 +162,20 @@ it.effect("play: navigating to register swaps the child views", () =>
   }),
 );
 
-it.effect("play: the host's init-view opens the reset-password view with its token", () =>
+it.effect("play: the host's latest init-view decides the reset-password token", () =>
   Effect.gen(function* () {
-    const { live } = fakeHost({ body: fakeUserBody, status: 200 });
+    const { live, posts, fromHost } = fakeHost({ body: fakeUserBody, status: 200 });
     const play = yield* HtmlPlay.make(AuthPanel, {}).pipe(
       Effect.provide(Layer.mergeAll(TestHost.layer(), live)),
     );
 
     yield* play.expect(Locator.attr("data-pw", "login-form")).toExist();
-    // The host deep-links after the panel posts `initialized`.
-    window.dispatchEvent(
-      new MessageEvent("message", {
-        data: { type: "init-view", view: "reset-password", params: { token: "t-9" } },
-      }),
-    );
-
+    // The host deep-links after the panel posts `initialized`. A second link
+    // into the open panel replaces the first one's token.
+    fromHost({ type: "init-view", view: "reset-password", params: { token: "t-1" } });
     yield* play.expect(Locator.attr("data-pw", "reset-password-form")).toExist();
+    fromHost({ type: "init-view", view: "reset-password", params: { token: "t-2" } });
+
     // The deep-linked token replaces the visible token field.
     yield* play.expect(Locator.attr("data-pw", "reset-token-input")).toBeAbsent();
 
@@ -169,5 +183,14 @@ it.effect("play: the host's init-view opens the reset-password view with its tok
     yield* play.type(Locator.attr("data-pw", "reset-confirm-password-input"), "fresh-password-9");
     yield* play.click(Locator.attr("data-pw", "reset-submit-button"));
     yield* play.expect(Locator.attr("data-pw", "password-reset-success")).toExist();
+
+    const reset = posts
+      .map((post) => S.decodeUnknownOption(RelayRequest)(post))
+      .find((decoded) => Option.isSome(decoded) && decoded.value.path.endsWith("/resetPassword"));
+    expect(
+      Option.flatMap(reset ?? Option.none(), (request) =>
+        S.decodeUnknownOption(ResetBody)(request.body),
+      ),
+    ).toStrictEqual(Option.some({ token: "t-2", password: "fresh-password-9" }));
   }),
 );

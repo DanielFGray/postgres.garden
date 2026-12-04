@@ -1,5 +1,4 @@
 // @entrypoint: the webview mounts this component into #root.
-import { BrowserStream } from "@effect/platform-browser";
 import { Command, Subscription, UiSchema } from "effect/ui";
 import { HtmlSubscription } from "effect/ui/html";
 import { Html } from "effect/ui/html";
@@ -11,7 +10,7 @@ import {
   PanelInitializedMessage,
   PlaygroundPanelMessage,
 } from "../../types";
-import { hostPoster } from "../../../webview/bridge";
+import { hostMessages, hostPoster } from "../../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({
@@ -239,17 +238,7 @@ const hostToPanel = (message: typeof HostPlaygroundMessage.Type): typeof PanelMe
     Match.exhaustive,
   );
 
-// Built lazily: `fromEventListenerWindow` reads `window` at construction, and
-// the module is imported by tests that run outside a browser.
-const hostMessages: Stream.Stream<typeof PanelMessage.Type> = Stream.suspend(() =>
-  BrowserStream.fromEventListenerWindow("message").pipe(
-    Stream.map((event) =>
-      Option.map(Schema.decodeUnknownOption(HostPlaygroundMessage)(event.data), hostToPanel),
-    ),
-    Stream.filter(Option.isSome),
-    Stream.map((some) => some.value),
-  ),
-);
+const fromHost = hostMessages(HostPlaygroundMessage).pipe(Stream.map(hostToPanel));
 
 export const PlaygroundEditorPanel = Html.component({
   name: "PlaygroundEditorPanel",
@@ -329,7 +318,7 @@ export const PlaygroundEditorPanel = Html.component({
       LoadFailed: ({ message }) => $.evolve({ status: { message, kind: "error" } }),
     }),
   subscriptions: () => [
-    Subscription.make("playground-panel/host", hostMessages),
+    Subscription.make("playground-panel/host", fromHost),
     HtmlSubscription.onDocument("keydown", (event) => {
       if ((event.ctrl || event.meta) && event.key === "s") return PanelMessage.SaveTriggered();
       return undefined;

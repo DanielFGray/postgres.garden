@@ -1,4 +1,4 @@
-import { Query } from "effect/ui";
+import { Command, Query } from "effect/ui";
 import { Locator } from "effect/ui/testing";
 import { HtmlScene } from "effect/ui/html/testing";
 import { describe, expect, it } from "@effect/vitest";
@@ -7,7 +7,10 @@ import { Unauthorized } from "@danielfgray/stompbox/http";
 import {
   DeletePlayground,
   ForkPlayground,
+  HostMessage,
+  ListMessage,
   LoadPlaygrounds,
+  OpenPlaygroundCmd,
   PlaygroundListView,
   ToggleStar,
 } from "./PlaygroundListView";
@@ -18,6 +21,28 @@ it.effect("a failed load shows the API's message", () =>
     s.loadFailed("playgrounds", new Unauthorized({ message: "Not signed in" }))
       .expect(Locator.text("Not signed in", { exact: true }))
       .toExist();
+  }),
+);
+
+it.effect("a click on a row opens its playground, and a row button does only its own action", () =>
+  Effect.gen(function* () {
+    const s = yield* HtmlScene.make(PlaygroundListView, {});
+    s.loaded("playgrounds", [
+      {
+        hash: "abc",
+        name: "fern",
+        description: null,
+        created_at: new Date("2026-01-01T00:00:00Z"),
+        stars: 0n,
+        username: null,
+      },
+    ])
+      .click(Locator.text("fern", { exact: true }))
+      .expectExact(OpenPlaygroundCmd.make({ hash: "abc" }).pipe(Command.asNoop))
+      .resolve(OpenPlaygroundCmd, HostMessage.SentOpenPlayground({ hash: "abc" }))
+      .click(Locator.className("action-fork"))
+      .expectExact(ForkPlayground.make({ hash: "abc" }))
+      .resolve(ForkPlayground, ListMessage.ItemFailed({ message: null }));
   }),
 );
 

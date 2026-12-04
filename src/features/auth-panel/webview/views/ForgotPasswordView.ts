@@ -59,7 +59,7 @@ export const ForgotPasswordView = Html.component({
   update: ($, message) =>
     ForgotPasswordMessage.match(message, {
       EditedEmail: ({ value }) => $.evolve({ email: value }),
-      Submitted: ({ email }) => $.run(ForgotPasswordCmd.make({ email })),
+      Submitted: ({ email }) => $.evolve({ error: null }).run(ForgotPasswordCmd.make({ email })),
       Completed: () => $.evolve({ sent: true, error: null }),
       Failed: ({ message }) => $.evolve({ error: message }),
       Navigated: ({ view }) => $.emit(ForgotPasswordEvents.Navigated({ view })),

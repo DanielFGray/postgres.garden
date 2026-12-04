@@ -87,7 +87,7 @@ export const RegisterView = Html.component({
         if (password !== confirmPassword) {
           return $.evolve({ error: "Passwords do not match" });
         }
-        return $.run(AuthRegister.make({ username, email, password }));
+        return $.evolve({ error: null }).run(AuthRegister.make({ username, email, password }));
       },
       Completed: ({ username }) => $.emit(RegisterEvents.Authenticated({ username })),
       Failed: ({ message }) => $.evolve({ error: message }),

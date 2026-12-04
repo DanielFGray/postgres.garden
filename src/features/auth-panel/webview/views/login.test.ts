@@ -20,7 +20,7 @@ it.effect("a sign-in submits the typed fields as a Command and resolves to an au
   }),
 );
 
-it.effect("a failed sign-in shows the relay's error message", () =>
+it.effect("a failed sign-in shows the relay's error message until the next try", () =>
   Effect.gen(function* () {
     const s = yield* HtmlScene.make(LoginView, {});
     s.type(HtmlLocator.label("Email or Username"), "dana")
@@ -31,7 +31,13 @@ it.effect("a failed sign-in shows the relay's error message", () =>
       .toHaveText("Wrong password")
       // The busy label is gone.
       .expect(HtmlLocator.role("button", { name: "Sign In" }))
-      .toExist();
+      .toExist()
+      // A retry clears the old error while the new request runs.
+      .click(HtmlLocator.role("button", { name: "Sign In" }))
+      .expect(Locator.attr("data-pw", "login-error"))
+      .toBeAbsent()
+      .resolve(AuthLogin, LoginMessage.Completed({ username: "dana" }))
+      .emitted(LoginEvents.Authenticated({ username: "dana" }));
   }),
 );
 

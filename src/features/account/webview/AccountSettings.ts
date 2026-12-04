@@ -1,5 +1,4 @@
 // @entrypoint: the webview mounts this component into #root.
-import { BrowserStream } from "@effect/platform-browser";
 import { Subscription, UiSchema, Command } from "effect/ui";
 import { Layer } from "effect";
 import { Html } from "effect/ui/html";
@@ -29,6 +28,7 @@ import {
 } from "./sections/LinkedAccountsSection";
 import { ProfileSection, ReloadProfile, SaveProfile } from "./sections/ProfileSection";
 import { ChangePassword, ReloadStatus, SecuritySection } from "./sections/SecuritySection";
+import { hostMessages } from "../../webview/bridge";
 
 export const PanelMessage = UiSchema.TaggedEnum({
   SectionChanged: { section: SectionId },
@@ -46,17 +46,7 @@ const hostToPanel = (message: InitState): typeof PanelMessage.Type =>
     deleteToken: Option.getOrNull(message.deleteToken),
   });
 
-// Built lazily: `fromEventListenerWindow` reads `window` at construction, and
-// the module is imported by tests that run outside a browser.
-const hostMessages: Stream.Stream<typeof PanelMessage.Type> = Stream.suspend(() =>
-  BrowserStream.fromEventListenerWindow("message").pipe(
-    Stream.map((event) =>
-      Option.map(Schema.decodeUnknownOption(InitState)(event.data), hostToPanel),
-    ),
-    Stream.filter(Option.isSome),
-    Stream.map((some) => some.value),
-  ),
-);
+const fromHost = hostMessages(InitState).pipe(Stream.map(hostToPanel));
 
 const sectionNav: ReadonlyArray<{
   readonly id: SectionId;
@@ -94,7 +84,7 @@ export const AccountSettings = Html.component({
         $.evolve({ section: section ?? "profile", deleteToken }),
       AccountDeleted: () => $.run(AccountDeletedCmd.make().pipe(Command.asNoop)),
     }),
-  subscriptions: () => [Subscription.make("account/host", hostMessages)],
+  subscriptions: () => [Subscription.make("account/host", fromHost)],
   view: (h, model) => {
     let panel = h.div
       .class("settings-container")

@@ -6,6 +6,7 @@ import { Effect, Layer, Option, Schema as S } from "effect";
 import { webviewApiCaller, type RelayChannel } from "../../webview/relayTransport";
 import { HostChannel } from "../../webview/bridge";
 import { AccountCommandLayers, AccountQueryLayers, AccountSettings } from "./AccountSettings";
+import type { InitState } from "../types";
 
 const PatchBody = S.Struct({
   bio: S.optional(S.String),
@@ -22,18 +23,17 @@ const RelayRequest = S.Struct({
   body: S.optional(S.NullOr(S.String)),
 });
 
-const userJson = (bio: string) =>
-  JSON.stringify({
-    id: "01890000-0000-7000-8000-000000000000",
-    username: "dana",
-    name: "Dana Gray",
-    avatar_url: null,
-    bio,
-    role: "user",
-    is_verified: true,
-    created_at: "2026-01-01T00:00:00.000Z",
-    updated_at: "2026-01-01T00:00:00.000Z",
-  });
+const user = (bio: string) => ({
+  id: "01890000-0000-7000-8000-000000000000",
+  username: "dana",
+  name: "Dana Gray",
+  avatar_url: null,
+  bio,
+  role: "user",
+  is_verified: true,
+  created_at: "2026-01-01T00:00:00.000Z",
+  updated_at: "2026-01-01T00:00:00.000Z",
+});
 
 /**
  * A channel whose host is a tiny stand-in for `PgGardenApi`: it keeps the
@@ -57,10 +57,9 @@ const fakeApi = () => {
       ) {
         bio = fields.value.value.bio;
       }
-      return { status: 200, body: JSON.stringify({ user: JSON.parse(userJson(bio)) }) };
+      return { status: 200, body: JSON.stringify({ user: user(bio) }) };
     }
-    if (path === "/api/me")
-      return { status: 200, body: JSON.stringify({ user: JSON.parse(userJson(bio)) }) };
+    if (path === "/api/me") return { status: 200, body: JSON.stringify({ user: user(bio) }) };
     if (path === "/api/me/emails") return { status: 200, body: "[]" };
     if (path === "/api/me/has-password")
       return { status: 200, body: JSON.stringify({ has_password: false }) };
@@ -82,13 +81,6 @@ const fakeApi = () => {
         decoded.value.path,
         decoded.value.body,
       );
-      console.log(
-        "[fakeapi] replying",
-        decoded.value.method,
-        decoded.value.path,
-        status,
-        body.slice(0, 60),
-      );
       for (const handler of handlers) {
         handler({
           type: "api-relay-reply",
@@ -101,19 +93,23 @@ const fakeApi = () => {
     },
     subscribe: (handler) => {
       handlers.push(handler);
-      return () => void (handlers.length = 0);
+      return () => void handlers.splice(handlers.indexOf(handler), 1);
     },
   };
   const live = AccountCommandLayers.pipe(
     Layer.provideMerge(AccountQueryLayers),
-    Layer.provide(
+    Layer.provideMerge(
       Layer.mergeAll(
         webviewApiCaller({ feature: "account-settings-test", channel }),
         HostChannel.layer(channel),
       ),
     ),
   );
-  return { posts, live };
+  /** Sends the webview a message from the host, as the extension host would. */
+  const fromHost = (message: typeof InitState.Encoded) => {
+    for (const handler of [...handlers]) handler(message);
+  };
+  return { posts, live, fromHost };
 };
 
 it.effect(
@@ -141,18 +137,13 @@ it.effect(
 );
 
 it.effect("play: the host's init-state deep link opens a section with its token", () => {
-  const { live } = fakeApi();
+  const { live, fromHost } = fakeApi();
   return Effect.gen(function* () {
     const play = yield* HtmlPlay.make(AccountSettings, {});
 
     yield* play.expect(Locator.attr("data-pw", "account-nav-emails")).toExist();
     // The host sends a token only when the panel opened through one.
-    window.dispatchEvent(
-      new MessageEvent("message", {
-        data: { type: "init-state", section: "security" },
-      }),
-    );
-    yield* TestHost.settle;
+    fromHost({ type: "init-state", section: "security" });
     yield* play
       .expect(Locator.attr("data-pw", "account-settings-root"))
       .toHaveAttribute("data-pw-section", "security");

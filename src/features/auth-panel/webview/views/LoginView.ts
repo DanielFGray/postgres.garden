@@ -67,7 +67,8 @@ export const LoginView = Html.component({
     LoginMessage.match(message, {
       EditedId: ({ value }) => $.evolve({ id: value }),
       EditedPassword: ({ value }) => $.evolve({ password: value }),
-      Submitted: ({ id, password }) => $.run(AuthLogin.make({ id, password })),
+      Submitted: ({ id, password }) =>
+        $.evolve({ error: null }).run(AuthLogin.make({ id, password })),
       Completed: ({ username }) => $.emit(LoginEvents.Authenticated({ username })),
       Failed: ({ message }) => $.evolve({ error: message }),
       Navigated: ({ view }) => $.emit(LoginEvents.Navigated({ view })),

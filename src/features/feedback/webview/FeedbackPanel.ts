@@ -1,11 +1,10 @@
 // @entrypoint: the webview mounts this component into #root.
-import { BrowserStream } from "@effect/platform-browser";
 import { Command, Subscription, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Effect, Match, Option, Schema, Stream } from "effect";
 import { FeedbackCategory } from "../../../../shared/api/feedback.js";
 import { FeedbackHostMessage, FeedbackSubmit, FeedbackWebviewMessage, Initialized } from "../types";
-import { hostPoster } from "../../webview/bridge";
+import { hostMessages, hostPoster } from "../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({ SentInitialized: {}, SentSubmit: {} });
@@ -72,17 +71,7 @@ const hostToPanel = (message: typeof FeedbackHostMessage.Type): typeof FeedbackM
     Match.exhaustive,
   );
 
-// Built lazily: `fromEventListenerWindow` reads `window` at construction, and
-// the module is imported by tests that run outside a browser.
-const hostMessages: Stream.Stream<typeof FeedbackMessage.Type> = Stream.suspend(() =>
-  BrowserStream.fromEventListenerWindow("message").pipe(
-    Stream.map((event) =>
-      Option.map(Schema.decodeUnknownOption(FeedbackHostMessage)(event.data), hostToPanel),
-    ),
-    Stream.filter(Option.isSome),
-    Stream.map((some) => some.value),
-  ),
-);
+const fromHost = hostMessages(FeedbackHostMessage).pipe(Stream.map(hostToPanel));
 
 const categories: ReadonlyArray<{
   readonly id: FeedbackCategory;
@@ -129,7 +118,7 @@ export const FeedbackPanel = Html.component({
         if (text === "") return $;
         const contact = $.model.contact.trim();
         const honeypot = $.model.honeypot.trim();
-        return $.run(
+        return $.evolve({ error: null }).run(
           SubmitCmd.make({
             message: text,
             category: $.model.category,
@@ -139,7 +128,7 @@ export const FeedbackPanel = Html.component({
         );
       },
     }),
-  subscriptions: () => [Subscription.make("feedback/host", hostMessages)],
+  subscriptions: () => [Subscription.make("feedback/host", fromHost)],
   view: (h, model) => {
     if (model.sent) {
       return h.div
@@ -171,6 +160,7 @@ export const FeedbackPanel = Html.component({
                 "data-pw": "feedback-message-input",
                 placeholder: "What worked, what broke, what you wish it did",
                 rows: "6",
+                required: "",
               })
               .value(model.message)
               .on("input", ({ value }) => FeedbackMessage.EditedMessage({ value })),

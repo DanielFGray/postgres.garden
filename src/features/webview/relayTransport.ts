@@ -2,9 +2,9 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { Context, Effect, ManagedRuntime, Match, Option } from "effect";
+import { Effect, Match, Option } from "effect";
 import * as S from "effect/Schema";
-import { ApiCaller, type PgGardenClient } from "../../httpapi-client";
+import { ApiCaller } from "../../httpapi-client";
 import {
   RelayMethod,
   RelayRequest,
@@ -191,36 +191,3 @@ export const webviewApiCaller = <Encoded>(options: {
     transport: makeRelayTransport(options.channel),
     feature: options.feature,
   });
-
-/** Gives a sandboxed webview the same typed API client the workbench uses. */
-export const createWebviewApiClient = <Message, Encoded>(options: {
-  readonly feature: string;
-  /** Every message this webview may send the host, so `postMessage` is typed. */
-  readonly messages: S.Codec<Message, Encoded>;
-  readonly channel: RelayChannel<Encoded>;
-}) => {
-  // A webview has no layer graph of its own. The runtime builds the caller once,
-  // on the first call, and keeps it for the webview's lifetime.
-  const caller = ManagedRuntime.make(
-    ApiCaller.layerTransport({
-      baseUrl: relayBaseUrl,
-      transport: makeRelayTransport(options.channel),
-      feature: options.feature,
-    }),
-  );
-
-  return {
-    /** Makes one call against the contract, attributed to a named UI action. */
-    apiCall: <A, E>(action: string, run: (api: PgGardenClient) => Effect.Effect<A, E>) =>
-      caller.contextEffect.pipe(
-        Effect.flatMap((context) => Context.get(context, ApiCaller).call(action, run)),
-      ),
-    /** Sends one of the feature's own messages to the extension host. */
-    postMessage: (message: Message) =>
-      S.encodeEffect(options.messages)(message).pipe(
-        Effect.map((encoded) => {
-          options.channel.post(encoded);
-        }),
-      ),
-  };
-};

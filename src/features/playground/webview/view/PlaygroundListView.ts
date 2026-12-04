@@ -33,7 +33,8 @@ export class OpenPlaygroundCmd extends Command.Service<OpenPlaygroundCmd>()(
   );
 }
 
-const ListMessage = UiSchema.TaggedEnum({
+/** What the list's own Commands answer with; exported so a test can resolve them. */
+export const ListMessage = UiSchema.TaggedEnum({
   EditedSearch: { value: Schema.String },
   OpenRequested: { hash: Schema.String },
   ForkRequested: { hash: Schema.String },
@@ -204,49 +205,54 @@ const PlaygroundItem = (
   },
 ) => {
   const hash = options.item.hash;
-  return h.div.class("playground-item").children(
-    h.div
-      .class("playground-header")
-      .children(
-        h.span.class("playground-name").children(options.item.name || "Untitled"),
-        ...(options.item.username === null
-          ? []
-          : [h.span.class("playground-owner").children(options.item.username)]),
+  // A click anywhere on the row opens it; the host gives a click to the
+  // innermost element with a handler, so the action buttons keep their own.
+  return h.div
+    .class("playground-item")
+    .on("click", ListMessage.OpenRequested({ hash }))
+    .children(
+      h.div
+        .class("playground-header")
+        .children(
+          h.span.class("playground-name").children(options.item.name || "Untitled"),
+          ...(options.item.username === null
+            ? []
+            : [h.span.class("playground-owner").children(options.item.username)]),
+        ),
+      ...(options.item.description === null
+        ? []
+        : [h.div.class("playground-description").children(options.item.description)]),
+      h.div.class("playground-footer").children(
+        h.span.class("playground-date").children(formatDate(options.item.created_at)),
+        h.div.class("playground-actions").children(
+          h.button
+            .class("icon-button action-star")
+            .attrs({ type: "button", title: "Star" })
+            .on("click", ListMessage.ToggleStarRequested({ hash }))
+            .children(
+              h.i.class("codicon codicon-star-empty"),
+              options.item.stars > 0n
+                ? h.span.class("star-count").children(String(options.item.stars))
+                : undefined,
+            ),
+          h.button
+            .class("icon-button action-open")
+            .attrs({ type: "button", title: "Open" })
+            .on("click", ListMessage.OpenRequested({ hash }))
+            .children(h.i.class("codicon codicon-go-to-file")),
+          h.button
+            .class("icon-button action-fork")
+            .attrs({ type: "button", title: "Fork" })
+            .on("click", ListMessage.ForkRequested({ hash }))
+            .children(h.i.class("codicon codicon-repo-forked")),
+          h.button
+            .class("icon-button action-delete")
+            .attrs({ type: "button", title: "Delete" })
+            .on("click", ListMessage.DeleteRequested({ hash }))
+            .children(h.i.class("codicon codicon-trash")),
+        ),
       ),
-    ...(options.item.description === null
-      ? []
-      : [h.div.class("playground-description").children(options.item.description)]),
-    h.div.class("playground-footer").children(
-      h.span.class("playground-date").children(formatDate(options.item.created_at)),
-      h.div.class("playground-actions").children(
-        h.button
-          .class("icon-button action-star")
-          .attrs({ type: "button", title: "Star" })
-          .on("click", ListMessage.ToggleStarRequested({ hash }))
-          .children(
-            h.i.class("codicon codicon-star-empty"),
-            options.item.stars > 0n
-              ? h.span.class("star-count").children(String(options.item.stars))
-              : undefined,
-          ),
-        h.button
-          .class("icon-button action-open")
-          .attrs({ type: "button", title: "Open" })
-          .on("click", ListMessage.OpenRequested({ hash }))
-          .children(h.i.class("codicon codicon-go-to-file")),
-        h.button
-          .class("icon-button action-fork")
-          .attrs({ type: "button", title: "Fork" })
-          .on("click", ListMessage.ForkRequested({ hash }))
-          .children(h.i.class("codicon codicon-repo-forked")),
-        h.button
-          .class("icon-button action-delete")
-          .attrs({ type: "button", title: "Delete" })
-          .on("click", ListMessage.DeleteRequested({ hash }))
-          .children(h.i.class("codicon codicon-trash")),
-      ),
-    ),
-  );
+    );
 };
 
 export const PlaygroundListView = Html.component({
@@ -272,9 +278,11 @@ export const PlaygroundListView = Html.component({
     ListMessage.match(message, {
       EditedSearch: ({ value }) => $.evolve({ searchInput: value }),
       OpenRequested: ({ hash }) => $.run(OpenPlaygroundCmd.make({ hash }).pipe(Command.asNoop)),
-      ForkRequested: ({ hash }) => $.run(ForkPlayground.make({ hash })),
+      ForkRequested: ({ hash }) =>
+        $.evolve({ mutationError: null }).run(ForkPlayground.make({ hash })),
       Forked: ({ hash }) => $.run(OpenPlaygroundCmd.make({ hash }).pipe(Command.asNoop)),
-      DeleteRequested: ({ hash }) => $.run(DeletePlayground.make({ hash })),
+      DeleteRequested: ({ hash }) =>
+        $.evolve({ mutationError: null }).run(DeletePlayground.make({ hash })),
       ToggleStarRequested: ({ hash }) => $.run(ToggleStar.make({ hash })),
       ItemFailed: ({ message }) => $.evolve({ mutationError: message }),
       Retried: () => $.run(ReloadPlaygrounds.make({ q: $.model.query }).pipe(Command.asNoop)),

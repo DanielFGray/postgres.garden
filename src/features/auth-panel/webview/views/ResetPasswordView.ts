@@ -85,7 +85,7 @@ export const ResetPasswordView = Html.component({
         if (password !== confirmPassword) {
           return $.evolve({ error: "Passwords do not match" });
         }
-        return $.run(ResetPasswordCmd.make({ token, password }));
+        return $.evolve({ error: null }).run(ResetPasswordCmd.make({ token, password }));
       },
       Completed: () => $.evolve({ success: true, error: null }),
       Failed: ({ message }) => $.evolve({ error: message }),
