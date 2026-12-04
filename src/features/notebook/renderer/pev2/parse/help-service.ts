@@ -1,6 +1,8 @@
 // Vendored from pev2 (a Vue app, not Effect code): the Effect language
 // service's rules about globals do not apply to it.
-// @effect-diagnostics *:off
+// @effect-diagnostics globalJson:off
+// @effect-diagnostics globalDate:off
+// @effect-diagnostics globalConsole:off
 import _ from "lodash";
 import type { IPlan, Node } from "./interfaces";
 import { NodeProp } from "./enums";

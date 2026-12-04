@@ -1,6 +1,8 @@
 // Vendored from pev2 (a Vue app, not Effect code): the Effect language
 // service's rules about globals do not apply to it.
-// @effect-diagnostics *:off
+// @effect-diagnostics globalJson:off
+// @effect-diagnostics globalDate:off
+// @effect-diagnostics globalConsole:off
 // The renderer-side filters: the pure formatters re-exported from parse/, and
 // the property formatter map (ported from upstream's formatProp) keyed by
 // NodeProp, which covers the newer parsed props (grouping sets, hash

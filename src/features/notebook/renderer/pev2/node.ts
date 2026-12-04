@@ -1,6 +1,8 @@
 // Vendored from pev2 (a Vue app, not Effect code): the Effect language
 // service's rules about globals do not apply to it.
-// @effect-diagnostics *:off
+// @effect-diagnostics globalJson:off
+// @effect-diagnostics globalDate:off
+// @effect-diagnostics globalConsole:off
 // Composable for PlanNode and PlanNodeDetail components
 import _ from "lodash";
 import { computed, onBeforeMount, ref, watch } from "vue";

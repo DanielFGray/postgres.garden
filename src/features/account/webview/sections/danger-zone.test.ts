@@ -1,7 +1,8 @@
 import { Locator } from "effect/ui/testing";
 import { HtmlScene } from "effect/ui/html/testing";
 import { it } from "@effect/vitest";
-import { DateTime, Effect } from "effect";
+import { Effect, Schema as S } from "effect";
+import { User } from "../../../../../shared/schemas.js";
 import {
   ConfirmDelete,
   DangerZoneEvents,
@@ -11,7 +12,8 @@ import {
 } from "./DangerZoneSection";
 import { type Profile } from "../queries";
 
-const loadedProfile: Profile = {
+// Decoded from the wire shape, as the profile query decodes it.
+const loadedProfile: Profile = S.decodeSync(User)({
   id: "01890000-0000-7000-8000-000000000000",
   username: "dana",
   name: null,
@@ -19,9 +21,9 @@ const loadedProfile: Profile = {
   bio: "",
   role: "user",
   is_verified: true,
-  created_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z")),
-  updated_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z")),
-};
+  created_at: "2026-01-01T00:00:00.000Z",
+  updated_at: "2026-01-01T00:00:00.000Z",
+});
 
 it.effect("the request flow needs the username typed and issues the command", () =>
   Effect.gen(function* () {
