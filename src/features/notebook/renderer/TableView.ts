@@ -5,10 +5,7 @@ import { DateTime, Effect, Option, Schema, Schema as S } from "effect";
 import type { SQLResult, SqlValue } from "./types";
 
 const TableViewMessage = UiSchema.TaggedEnum({
-  Noop: {},
-  ResizeStarted: { field: Schema.String, startX: Schema.Finite, startWidth: Schema.Finite },
-  ResizeMoved: { x: Schema.Finite },
-  ResizeEnded: {},
+  JsonToggled: { path: Schema.String },
 });
 type TableViewMessage = typeof TableViewMessage.Type;
 
@@ -17,39 +14,56 @@ function stringifyCell(v: SqlValue): string {
   return S.encodeSync(S.fromJsonString(S.Unknown))(v);
 }
 
-// Inline JSON tree for table cells
+/**
+ * An inline JSON tree for a table cell: a scalar shows its JSON text, and an
+ * object or array starts collapsed behind a toggle. `path` names the node
+ * within the table, and `expanded` holds the paths the reader opened.
+ */
 function JSONCell(
   h: Html.H<TableViewMessage>,
-  options: { readonly value: SqlValue },
+  options: {
+    readonly value: SqlValue;
+    readonly path: string;
+    readonly expanded: ReadonlyArray<string>;
+  },
 ): View.Content<TableViewMessage, never> {
-  const value = options.value;
-  const entries: ReadonlyArray<{ key: string; label: string; child: SqlValue }> =
-    value === null || Object(value) !== value
-      ? []
-      : (Array.isArray(value) ? value.map((_, i) => String(i)) : Object.keys(value)).map((key) => ({
-          key,
-          label: Array.isArray(value) ? `[${key}]` : `"${key}"`,
-          child: (value as Record<string, SqlValue>)[key]!,
-        }));
+  const { value, path, expanded } = options;
+  if (value === null) return h.span.class("json-null").children("null");
+  if (Object(value) !== value) return h.span.class("json-scalar").children(stringifyCell(value));
+  const entries = (Array.isArray(value) ? value.map((_, i) => String(i)) : Object.keys(value)).map(
+    (key) => ({
+      key,
+      label: Array.isArray(value) ? `[${key}]` : `"${key}"`,
+      child: (value as Record<string, SqlValue>)[key]!,
+    }),
+  );
   const preview = Array.isArray(value) ? `[${entries.length}]` : `{${entries.length}}`;
-  return h.span
-    .class("json-cell-tree")
-    .children(
-      h.span.class("json-toggle").children(`▶ ${preview}`),
-      h.div
-        .class("json-cell-children")
-        .children(
+  const open = expanded.includes(path);
+  return h.div.class("json-cell-tree").children(
+    h.span
+      .class("json-toggle")
+      .on("click", TableViewMessage.JsonToggled({ path }))
+      .children(`${open ? "▼" : "▶"} ${preview}`),
+    open
+      ? h.div.class("json-cell-children").children(
           ...entries.map((entry) =>
-            h.div
-              .class("json-cell-entry")
-              .children(
-                h.span.class("json-key").children(`${entry.label}:`),
-                JSONCell(h, { value: entry.child }),
-              ),
+            h.div.class("json-cell-entry").children(
+              h.span.class("json-key").children(`${entry.label}:`),
+              " ",
+              JSONCell(h, {
+                value: entry.child,
+                path: `${path}${pathSeparator}${entry.key}`,
+                expanded,
+              }),
+            ),
           ),
-        ),
-    );
+        )
+      : undefined,
+  );
 }
+
+/** Joins a JSON node's path; a NUL cannot appear in a column name or key. */
+const pathSeparator = "\u0000";
 
 // PostgreSQL type OID mapping
 const PG_TYPES = {
@@ -73,6 +87,7 @@ function cellContent(
   h: Html.H<TableViewMessage>,
   value: SqlValue,
   typeId: number | undefined,
+  json: { readonly path: string; readonly expanded: ReadonlyArray<string> },
 ): View.Content<TableViewMessage, never> {
   if (value === null) {
     return h.i.class("null").children("null");
@@ -103,7 +118,7 @@ function cellContent(
           : Option.some(value),
         {
           onNone: () => h.span.children(stringifyCell(value)),
-          onSome: (parsed) => JSONCell(h, { value: parsed }),
+          onSome: (parsed) => JSONCell(h, { value: parsed, ...json }),
         },
       );
     case "integer":
@@ -124,7 +139,7 @@ function cellContent(
  * inline style. Those writes survive a re-render, and leaving the Scope
  * removes the listeners.
  */
-const ResizeDrag = Mount.make(
+export const ResizeDrag = Mount.make(
   "ResizeDrag",
   { args: S.Struct({ field: S.String, startWidth: S.Finite }) },
   (el: HTMLDivElement, args) =>
@@ -157,52 +172,58 @@ const ResizeDrag = Mount.make(
 export const TableView = Html.component({
   name: "TableView",
   props: S.Struct({ data: S.Any, mime: S.optional(S.String) }),
-  model: S.Struct({}),
+  model: S.Struct({ expandedJson: S.Array(S.String) }),
   message: TableViewMessage,
 }).make({
-  init: () => ({}),
-  update: ($) => $,
+  init: () => ({ expandedJson: [] }),
+  update: ($, message) =>
+    TableViewMessage.match(message, {
+      JsonToggled: ({ path }) =>
+        $.evolve({
+          expandedJson: $.model.expandedJson.includes(path)
+            ? $.model.expandedJson.filter((open) => open !== path)
+            : [...$.model.expandedJson, path],
+        }),
+    }),
   view: (h, model) => {
     const data = h.props.data as SQLResult;
-    void model;
-    return h.div
-      .class("table-container")
-      .children(
-        h.table
-          .class("sql-table")
-          .children(
-            h.thead.children(
-              h.tr.children(
-                ...data.fields.map((field) =>
-                  h.th.children(
-                    field.name,
-                    h.div
-                      .class("resize-handle")
-                      .onMount(ResizeDrag({ field: field.name, startWidth: 150 })),
-                  ),
-                ),
+    return h.div.class("table-container").children(
+      h.table.class("sql-table").children(
+        h.thead.children(
+          h.tr.children(
+            ...data.fields.map((field) =>
+              h.th.children(
+                field.name,
+                h.div
+                  .class("resize-handle")
+                  .onMount(ResizeDrag({ field: field.name, startWidth: 150 })),
               ),
             ),
-            h.tbody.children(
-              data.rows.length === 0
-                ? h.tr.children(
-                    h.td
-                      .attrs({ colspan: String(data.fields.length), class: "empty" })
-                      .children("No results"),
-                  )
-                : data.rows.map((row) =>
-                    h.tr.children(
-                      ...data.fields.map((field) =>
-                        h.td.children(
-                          h.div
-                            .class("cell-content")
-                            .children(cellContent(h, row[field.name] ?? null, field.dataTypeID)),
-                        ),
+          ),
+        ),
+        h.tbody.children(
+          data.rows.length === 0
+            ? h.tr.children(
+                h.td
+                  .attrs({ colspan: String(data.fields.length), class: "empty" })
+                  .children("No results"),
+              )
+            : data.rows.map((row, rowIndex) =>
+                h.tr.children(
+                  ...data.fields.map((field) =>
+                    h.td.children(
+                      h.div.class("cell-content").children(
+                        cellContent(h, row[field.name] ?? null, field.dataTypeID, {
+                          path: `${String(rowIndex)}${pathSeparator}${field.name}`,
+                          expanded: model.expandedJson,
+                        }),
                       ),
                     ),
                   ),
-            ),
-          ),
-      );
+                ),
+              ),
+        ),
+      ),
+    );
   },
 });
