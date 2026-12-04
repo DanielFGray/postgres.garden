@@ -3,16 +3,16 @@ import { Html } from "effect/ui/html";
 import { Effect, Schema, Schema as S } from "effect";
 import { createApp } from "vue";
 import Plan from "./pev2/components/Plan.vue";
-import type { SQLResult, SqlValue } from "./types";
+import { SqlResult, type SqlValue } from "./types";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./pev2/assets/css/tippy-bootstrap.css";
 
-const encodeJson = S.encodeSync(S.fromJsonString(S.Unknown));
+const encodeJson = S.encodeSync(S.fromJsonString(S.Json));
 
 const formatValue = (value: SqlValue | undefined): string =>
   typeof value === "object" && value !== null ? encodeJson(value) : String(value ?? "");
 
-const extractPlan = (data: SQLResult): string => {
+const extractPlan = (data: SqlResult): string => {
   if (data.rows.length === 0) return "";
   const first = data.rows[0]!;
   const field: SqlValue | undefined = first["QUERY PLAN"] ?? first["query plan"] ?? first.Plan;
@@ -55,14 +55,14 @@ const Pev2Host = Mount.make(
 /** The EXPLAIN visualizer, hosting pev2 through its mount. */
 export const ExplainView = Html.component({
   name: "ExplainView",
-  props: Schema.Struct({ data: Schema.Any, mime: Schema.optional(Schema.String) }),
+  props: Schema.Struct({ data: SqlResult, mime: Schema.optional(Schema.String) }),
   model: Schema.Struct({}),
   message: UiSchema.TaggedEnum({ Noop: {} }),
 }).make({
   init: () => ({}),
   update: ($) => $,
   view: (h, model) => {
-    const data = h.props.data as SQLResult;
+    const data = h.props.data;
     void model;
     return h.div.class("explain-view").children(
       h.div.class("pev2-container").onMount(

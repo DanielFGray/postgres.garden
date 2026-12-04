@@ -2,16 +2,18 @@ import type { View } from "effect/ui";
 import { Component, Mount, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { DateTime, Effect, Option, Schema, Schema as S } from "effect";
-import type { SQLResult, SqlValue } from "./types";
+import { SqlResult, type SqlValue } from "./types";
 
 const TableViewMessage = UiSchema.TaggedEnum({
   JsonToggled: { path: Schema.String },
 });
 type TableViewMessage = typeof TableViewMessage.Type;
 
+const JsonText = S.fromJsonString(S.Json);
+
 /** Encode a SQL cell value as JSON. */
 function stringifyCell(v: SqlValue): string {
-  return S.encodeSync(S.fromJsonString(S.Unknown))(v);
+  return S.encodeSync(JsonText)(v);
 }
 
 /**
@@ -30,13 +32,9 @@ function JSONCell(
   const { value, path, expanded } = options;
   if (value === null) return h.span.class("json-null").children("null");
   if (Object(value) !== value) return h.span.class("json-scalar").children(stringifyCell(value));
-  const entries = (Array.isArray(value) ? value.map((_, i) => String(i)) : Object.keys(value)).map(
-    (key) => ({
-      key,
-      label: Array.isArray(value) ? `[${key}]` : `"${key}"`,
-      child: (value as Record<string, SqlValue>)[key]!,
-    }),
-  );
+  const entries = Array.isArray(value)
+    ? value.map((child, i) => ({ key: String(i), label: `[${String(i)}]`, child }))
+    : Object.entries(value).map(([key, child]) => ({ key, label: `"${key}"`, child }));
   const preview = Array.isArray(value) ? `[${entries.length}]` : `{${entries.length}}`;
   const open = expanded.includes(path);
   return h.div.class("json-cell-tree").children(
@@ -103,7 +101,10 @@ function cellContent(
     case "timestamp":
     case "timestamptz":
       return h.span.class("date").children(
-        DateTime.make(value as string | number).pipe(
+        (typeof value === "string" || typeof value === "number"
+          ? DateTime.make(value)
+          : Option.none()
+        ).pipe(
           Option.match({
             onNone: () => stringifyCell(value),
             onSome: (dt) => DateTime.toDate(dt).toLocaleString(),
@@ -113,9 +114,7 @@ function cellContent(
     case "json":
     case "jsonb":
       return Option.match(
-        S.is(S.String)(value)
-          ? (S.decodeOption(S.fromJsonString(S.Unknown))(value) as Option.Option<SqlValue>)
-          : Option.some(value),
+        S.is(S.String)(value) ? S.decodeOption(JsonText)(value) : Option.some(value),
         {
           onNone: () => h.span.children(stringifyCell(value)),
           onSome: (parsed) => JSONCell(h, { value: parsed, ...json }),
@@ -179,7 +178,7 @@ export const ResizeDrag = Mount.make(
 
 export const TableView = Html.component({
   name: "TableView",
-  props: S.Struct({ data: S.Any, mime: S.optional(S.String) }),
+  props: S.Struct({ data: SqlResult, mime: S.optional(S.String) }),
   model: S.Struct({ expandedJson: S.Array(S.String) }),
   message: TableViewMessage,
 }).make({
@@ -194,7 +193,7 @@ export const TableView = Html.component({
         }),
     }),
   view: (h, model) => {
-    const data = h.props.data as SQLResult;
+    const data = h.props.data;
     return h.div.class("table-container").children(
       h.table.class("sql-table").children(
         h.thead.children(

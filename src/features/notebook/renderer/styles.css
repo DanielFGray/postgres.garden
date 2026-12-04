@@ -418,3 +418,8 @@
 .explain-view .plan-node.detailed {
   width: 320px;
 }
+
+.renderer-error {
+  padding: 8px;
+  color: var(--vscode-errorForeground);
+}

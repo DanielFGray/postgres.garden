@@ -266,7 +266,6 @@
     "vite-plugin-wasm": "^3.6.0",
     "vscode": "npm:@codingame/monaco-vscode-extension-api@39.0.5",
     "vscode-languageclient": "^11.0.1",
-    "vscode-notebook-error-overlay": "^1.1.0",
     "vue": "^3.5.46",
     "vue-clipboard3": "^2.0.0",
     "vue-tippy": "^6.8.0"
