@@ -14,8 +14,11 @@ import { VerifyEmailViewLayer } from "./views/VerifyEmailView";
 import { AuthPanel } from "./AuthPanel";
 import type { AuthHostMessage } from "../types";
 
+/** A fake API body: a JSON value as the wire carries it. */
+const encodeJson = S.encodeSync(S.fromJsonString(S.Json));
+
 /** One signed-in user, as the login endpoint answers on the wire. */
-const fakeUserBody = JSON.stringify({
+const fakeUserBody = encodeJson({
   id: "01890000-0000-7000-8000-000000000000",
   username: "dana",
   name: null,
@@ -62,7 +65,7 @@ const fakeHost = (options: { readonly body: string; readonly status: number }) =
     path.includes("resetPassword") ||
     path.includes("verifyEmail") ||
     path.includes("forgotPassword")
-      ? JSON.stringify({ success: true })
+      ? encodeJson({ success: true })
       : options.body;
   const channel: RelayChannel<unknown> = {
     post: (message) => {
@@ -113,8 +116,7 @@ it.effect("play: a sign-in crosses the relay and ends in an auth-complete to the
   Effect.gen(function* () {
     const { posts, live } = fakeHost({ body: fakeUserBody, status: 200 });
     const play = yield* HtmlPlay.make(AuthPanel, {}).pipe(
-      Effect.provide(TestHost.layer()),
-      Effect.provide(live),
+      Effect.provide(Layer.mergeAll(TestHost.layer(), live)),
     );
 
     yield* play.type(Locator.attr("data-pw", "login-id-input"), "dana");
@@ -138,7 +140,7 @@ it.effect("play: a sign-in crosses the relay and ends in an auth-complete to the
       .map((post) => S.decodeUnknownOption(HostPost)(post))
       .find((decoded) => Option.isSome(decoded) && decoded.value.type === "auth-complete");
     if (complete === undefined || Option.isNone(complete) || complete.value.username !== "dana") {
-      throw new Error(`no auth-complete reached the host: ${JSON.stringify(posts)}`);
+      throw new Error(`no auth-complete reached the host: ${String(posts.length)} posts`);
     }
 
     // The form is back to rest.
@@ -150,8 +152,7 @@ it.effect("play: navigating to register swaps the child views", () =>
   Effect.gen(function* () {
     const { live } = fakeHost({ body: fakeUserBody, status: 200 });
     const play = yield* HtmlPlay.make(AuthPanel, {}).pipe(
-      Effect.provide(TestHost.layer()),
-      Effect.provide(live),
+      Effect.provide(Layer.mergeAll(TestHost.layer(), live)),
     );
 
     yield* play.expect(Locator.attr("data-pw", "login-form")).toExist();

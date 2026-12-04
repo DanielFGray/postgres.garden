@@ -1,7 +1,7 @@
 import { Locator } from "effect/ui/testing";
 import { HtmlScene } from "effect/ui/html/testing";
 import { it } from "@effect/vitest";
-import { Effect } from "effect";
+import { DateTime, Effect } from "effect";
 import {
   ConfirmDelete,
   DangerZoneEvents,
@@ -19,8 +19,8 @@ const loadedProfile: Profile = {
   bio: "",
   role: "user",
   is_verified: true,
-  created_at: new Date("2026-01-01T00:00:00.000Z"),
-  updated_at: new Date("2026-01-01T00:00:00.000Z"),
+  created_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z")),
+  updated_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z")),
 };
 
 it.effect("the request flow needs the username typed and issues the command", () =>

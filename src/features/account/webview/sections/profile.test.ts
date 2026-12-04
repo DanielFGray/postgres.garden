@@ -1,7 +1,7 @@
 import { Locator } from "effect/ui/testing";
 import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 import { it } from "@effect/vitest";
-import { Effect } from "effect";
+import { DateTime, Effect } from "effect";
 import { Unauthorized } from "@danielfgray/stompbox/http";
 import { User } from "../../../../../shared/schemas.js";
 import { ProfileMessage, ReloadProfile, SaveProfile, ProfileSection } from "./ProfileSection";
@@ -14,8 +14,8 @@ const loadedProfile: typeof User.Type = {
   bio: "gardener",
   role: "user",
   is_verified: true,
-  created_at: new Date("2026-01-01T00:00:00.000Z"),
-  updated_at: new Date("2026-01-01T00:00:00.000Z"),
+  created_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z")),
+  updated_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00.000Z")),
 };
 
 it.effect("a save shows the profile the server saved", () =>

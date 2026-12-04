@@ -40,9 +40,6 @@
           { "target": "service", "pattern": "package-identifier" },
           { "target": "custom", "pattern": "package-identifier" }
         ],
-        // The zero-errors policy: effect-rule warnings stay visible but do
-        // not fail the typecheck gate; errors still do.
-        "ignoreEffectWarningsInTscExitCode": true,
         "diagnosticSeverity": {
           "deterministicKeys": "error",
           "abortControllerInEffect": "warning",

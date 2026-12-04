@@ -1,3 +1,6 @@
+// Vendored from pev2 (a Vue app, not Effect code): the Effect language
+// service's rules about globals do not apply to it.
+// @effect-diagnostics *:off
 // pev2's pure formatters. No vue, no DOM — these turn numbers, arrays and
 // prop values into strings. The two prop types that render through Vue apps
 // (sortGroups, jit) live in the renderer's filters, not here.

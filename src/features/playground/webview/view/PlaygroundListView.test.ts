@@ -2,7 +2,7 @@ import { Command, Query } from "effect/ui";
 import { Locator } from "effect/ui/testing";
 import { HtmlScene } from "effect/ui/html/testing";
 import { describe, expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { DateTime, Effect } from "effect";
 import { Unauthorized } from "@danielfgray/stompbox/http";
 import {
   DeletePlayground,
@@ -32,7 +32,7 @@ it.effect("a click on a row opens its playground, and a row button does only its
         hash: "abc",
         name: "fern",
         description: null,
-        created_at: new Date("2026-01-01T00:00:00Z"),
+        created_at: DateTime.toDateUtc(DateTime.makeUnsafe("2026-01-01T00:00:00Z")),
         stars: 0n,
         username: null,
       },

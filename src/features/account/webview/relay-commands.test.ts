@@ -8,6 +8,9 @@ import { HostChannel } from "../../webview/bridge";
 import { AccountCommandLayers, AccountQueryLayers, AccountSettings } from "./AccountSettings";
 import type { InitState } from "../types";
 
+/** A fake API body: a JSON value as the wire carries it. */
+const encodeJson = S.encodeSync(S.fromJsonString(S.Json));
+
 const PatchBody = S.Struct({
   bio: S.optional(S.String),
   username: S.optional(S.String),
@@ -57,16 +60,16 @@ const fakeApi = () => {
       ) {
         bio = fields.value.value.bio;
       }
-      return { status: 200, body: JSON.stringify({ user: user(bio) }) };
+      return { status: 200, body: encodeJson({ user: user(bio) }) };
     }
-    if (path === "/api/me") return { status: 200, body: JSON.stringify({ user: user(bio) }) };
+    if (path === "/api/me") return { status: 200, body: encodeJson({ user: user(bio) }) };
     if (path === "/api/me/emails") return { status: 200, body: "[]" };
     if (path === "/api/me/has-password")
-      return { status: 200, body: JSON.stringify({ has_password: false }) };
+      return { status: 200, body: encodeJson({ has_password: false }) };
     if (path === "/api/me/authentications") return { status: 200, body: "[]" };
     if (path.endsWith("/emails") && method === "POST")
-      return { status: 200, body: JSON.stringify({ success: true }) };
-    return { status: 200, body: JSON.stringify({ success: true }) };
+      return { status: 200, body: encodeJson({ success: true }) };
+    return { status: 200, body: encodeJson({ success: true }) };
   };
   const channel: RelayChannel<unknown> = {
     post: (message) => {

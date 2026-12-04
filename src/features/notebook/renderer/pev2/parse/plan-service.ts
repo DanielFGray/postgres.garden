@@ -1,3 +1,6 @@
+// Vendored from pev2 (a Vue app, not Effect code): the Effect language
+// service's rules about globals do not apply to it.
+// @effect-diagnostics *:off
 import _ from "lodash";
 
 import { BufferLocation, EstimateDirection, NodeProp } from "./enums";
