@@ -1,7 +1,8 @@
 import { expect, layer } from "@effect/vitest";
 import { Array as Arr, Effect, Schema as S } from "effect";
 import { sql } from "kysely";
-import { DatabaseLive, PgRootDB, queriesOn, type DB, type Queries } from "../db.js";
+import { ownerDb } from "@danielfgray/stompbox/visitor";
+import { DatabaseLive, type DB, type Queries } from "../database.js";
 import { asUser, deleteUser, randomSuffix, rawQuery } from "../testSupport.js";
 
 /**
@@ -16,7 +17,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("verifies the address with the mailed token alone, once", () =>
       withUnverifiedAddress("verify_valid", ({ emailId, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           expect(yield* verifyEmail(db, token)).toBe(true);
           expect(yield* address(db, emailId)).toEqual({
             is_verified: true,
@@ -30,7 +31,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("rejects the mailed token once it is older than 24 hours", () =>
       withUnverifiedAddress("verify_expired", ({ emailId, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           yield* db.exec((k) =>
             k
               .updateTable("app_private.user_email_secrets")
@@ -46,7 +47,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("keeps the mailed link alive when a resend comes within 3 minutes", () =>
       withUnverifiedAddress("verify_resend_early", ({ userId, emailId, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           expect(yield* resend(db, userId, emailId)).toBe(false);
           expect(yield* verificationTokens(db, emailId)).toEqual([token]);
           expect(yield* verifyEmail(db, token)).toBe(true);
@@ -57,7 +58,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("replaces the mailed link when a resend comes after 3 minutes", () =>
       withUnverifiedAddress("verify_resend_late", ({ userId, emailId, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           yield* db.exec((k) =>
             k
               .updateTable("app_private.user_email_secrets")
@@ -85,7 +86,7 @@ const withUnverifiedAddress = <A, E, R>(
   test: (pending: { userId: string; emailId: string; token: string }) => Effect.Effect<A, E, R>,
 ) =>
   Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const db = ownerDb<DB>();
     const username = `${name}_${yield* randomSuffix}`;
     const user = yield* db.one(
       S.Struct({ id: S.String }),

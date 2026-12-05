@@ -3,7 +3,7 @@ import { expect, layer } from "@effect/vitest";
 import { Effect, Layer, Schema as S, Stream } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { Redis } from "effect/persistence/Redis";
-import { DatabaseLive, type DB, type Queries } from "../db.js";
+import { DatabaseLive, type DB, type Queries } from "../database.js";
 import {
   createUser,
   deleteUser,

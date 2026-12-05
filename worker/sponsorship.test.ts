@@ -3,11 +3,12 @@ import { Effect, Layer, Schema } from "effect";
 import { sql } from "kysely";
 
 import type { DatabaseError } from "@danielfgray/stompbox/db";
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { OwnerPool, ownerDb } from "@danielfgray/stompbox/visitor";
+import { type DB } from "../server/database.js";
 import { randomSuffix, rawQuery } from "../server/testSupport.js";
 import { Sponsorship, SponsorshipEvent } from "./sponsorship.js";
 
-layer(Layer.provideMerge(Sponsorship.layer, PgRootDB.layer), {
+layer(Layer.provideMerge(Sponsorship.layer, OwnerPool.layer), {
   excludeTestServices: true,
   timeout: "30 seconds",
 })("Sponsorship", (it) => {
@@ -58,11 +59,11 @@ const withSponsor = <A, E>(
   role: "user" | "admin",
   test: (
     login: string,
-    role: Effect.Effect<string, DatabaseError>,
-  ) => Effect.Effect<A, E, Sponsorship | PgRootDB>,
+    role: Effect.Effect<string, DatabaseError, OwnerPool>,
+  ) => Effect.Effect<A, E, Sponsorship | OwnerPool>,
 ) =>
   Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const db = ownerDb<DB>();
     const login = `sponsor_${yield* randomSuffix}`;
     const { id } = yield* db.one(
       Schema.Struct({ id: Schema.String }),

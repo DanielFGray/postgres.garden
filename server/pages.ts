@@ -12,6 +12,7 @@ import type { Connect } from "vite";
 import { isApiPath } from "../shared/httpApi.js";
 import { isProduction } from "./config.js";
 import type { DatabaseError } from "@danielfgray/stompbox/db";
+import type { Visitor } from "@danielfgray/stompbox/visitor";
 import { PageData, pathnameOf } from "./services/pageData.js";
 
 /**
@@ -29,7 +30,7 @@ export class Pages extends Context.Service<
     readonly respond: Effect.Effect<
       HttpServerResponse.HttpServerResponse,
       PageError | DatabaseError,
-      HttpServerRequest.HttpServerRequest
+      HttpServerRequest.HttpServerRequest | Visitor
     >;
   }
 >()("postgres-garden/pages", {

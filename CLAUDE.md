@@ -16,7 +16,7 @@
 
 ### Server (`server/`)
 
-Bun + Effect Platform backend. The HTTP contract is `shared/httpApi.ts`, one group per file in `shared/api/`; each group's handlers are in `server/api/<group>.ts`. Feature logic and state live in `Context.Service` classes in `server/services/`, each with `make` and a static `layer`. `server/runtime.ts` holds the one layer graph (`AppLayer`, `ServerLive`); `server/index.ts` adds only the Valkey client and the platform. Kysely for DB queries: a service method that queries as the visitor yields `RequestDatabase` (`server/requestDatabase.ts`), and its handler pipes the call through `withAuthContext`, which opens the request's transaction with the visitor role and session for RLS; owner-role work yields `PgRootDB` from `server/db.ts` in `make`.
+Bun + Effect Platform backend. The HTTP contract is `shared/httpApi.ts`, one group per file in `shared/api/`; each group's handlers are in `server/api/<group>.ts`. Feature logic and state live in `Context.Service` classes in `server/services/`, each with `make` and a static `layer`. `server/runtime.ts` holds the one layer graph (`AppLayer`, `ServerLive`); `server/index.ts` adds only the Valkey client and the platform. Kysely for DB queries: a service method that queries as the visitor is built on stompbox's `visitorDb` (`server/visitor.ts`), and its handler pipes the call through `withAuthContext`, which runs `Visitor.run` with the request's session for RLS; owner-role work yields stompbox's `OwnerPool` in `make` and binds it with `runnerOn` (`server/database.ts`).
 
 ### Tests
 
@@ -31,7 +31,7 @@ Boot sequence starts at `src/loader.tsx`. VSCode service overrides in `src/setup
 The backend follows ~/build/effect-web-template. Before you add or change a
 backend pattern (config, HTTP server, database access, errors, sessions, rate
 limits, Valkey, realtime, worker, tests), read how the template does it and do
-the same. The worker and mail come from `@danielfgray/stompbox` (v0.3.0,
+the same. The worker and mail come from `@danielfgray/stompbox` (v0.4.0,
 ~/build/stompbox). Security code and auth SQL will follow.
 
 When the template has no pattern for what you need, stop and ask the user

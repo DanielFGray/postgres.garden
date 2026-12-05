@@ -1,10 +1,11 @@
 import { Array as Arr, Context, Effect, Layer, Match, Option, Schema } from "effect";
-import { toDatabaseError } from "@danielfgray/stompbox/db";
 import { type Kysely, sql } from "kysely";
 
 import packageJson from "../package.json" with { type: "json" };
 import { rootUrl } from "../server/config.js";
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { runnerOn, toDatabaseError } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../server/database.js";
 import { QueuedEmail } from "./email/mailKinds.js";
 
 /**
@@ -17,8 +18,8 @@ import { QueuedEmail } from "./email/mailKinds.js";
  */
 export class AccountMail extends Context.Service<AccountMail>()("postgres-garden/accountMail", {
   make: Effect.gen(function* () {
-    const pool = yield* PgRootDB;
-    const db = queriesOn<DB>(pool);
+    const pool = yield* OwnerPool;
+    const db = runnerOn<DB, never>(Effect.succeed(pool));
 
     const queue = (email: QueuedEmail) => Effect.flatMap(emailJob(email), (job) => db.exec(job));
 
@@ -181,7 +182,7 @@ export class AccountMail extends Context.Service<AccountMail>()("postgres-garden
     } as const;
   }),
 }) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PgRootDB.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(OwnerPool.layer));
 }
 
 /** A password audit names only the user. */

@@ -2,9 +2,8 @@ import { Cause, Context, Effect, Layer, Option, Schema } from "effect";
 import { HttpServerRequest, HttpServerResponse } from "effect/http";
 import type { PageState } from "../../src/shared/dehydrate.js";
 import { parseRoute, type RouteInfo } from "../../src/shared/routes.js";
-import { requestDb, withAuthContext } from "../requestDatabase.js";
+import { requestDb, withAuthContext } from "../visitor.js";
 import { CommitRow } from "../rows.js";
-import { PgAuthDB } from "../db.js";
 import { CurrentSession } from "../../shared/session.js";
 import { injectInitialData } from "../initialData.js";
 import { Sessions, sessionCookieName } from "./sessions.js";
@@ -25,7 +24,6 @@ import { Sessions, sessionCookieName } from "./sessions.js";
 export class PageData extends Context.Service<PageData>()("postgres-garden/pageData", {
   make: Effect.gen(function* () {
     const sessions = yield* Sessions;
-    const auth = yield* PgAuthDB;
 
     /** The commit a playground names as its head, or `null` if it has none. */
     const headCommit = Effect.fn("PageData.headCommit")((playgroundHash: string) =>
@@ -69,9 +67,8 @@ export class PageData extends Context.Service<PageData>()("postgres-garden/pageD
         )
         .pipe(Effect.flatMap(firstCommit));
 
-    /** Runs `read` as the visitor of `CurrentSession`, on the pool this service resolved. */
-    const visitorRead = <A, E, R>(read: Effect.Effect<A, E, R>) =>
-      withAuthContext(read).pipe(Effect.provideService(PgAuthDB, auth));
+    /** Runs `read` as the visitor of `CurrentSession`, in one request transaction. */
+    const visitorRead = <A, E, R>(read: Effect.Effect<A, E, R>) => withAuthContext(read);
 
     /**
      * The commit the route names, or `null` when the route names none. Only a

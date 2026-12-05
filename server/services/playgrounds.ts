@@ -2,8 +2,8 @@ import { Context, Effect, Layer, pipe } from "effect";
 import * as S from "effect/Schema";
 import { sql, type ExpressionBuilder, type Selectable } from "kysely";
 import { jsonBuildObject } from "kysely/helpers/postgres";
-import type { PublicDB } from "../db.js";
-import { requestDb } from "../requestDatabase.js";
+import type { PublicDB } from "../database.js";
+import { requestDb } from "../visitor.js";
 import { CommitRow, PlaygroundRow, playgroundFields } from "../rows.js";
 import { CurrentSession } from "../../shared/session.js";
 import type { AppPublicPlaygrounds } from "../../generated/db.js";
@@ -178,7 +178,7 @@ const forkFrom = (source: { readonly hash: string; readonly name: string | null 
 /**
  * @effect-expect-leaking CurrentSession
  *
- * `CurrentSession` and `RequestDatabase` differ per HTTP request, so they
+ * `CurrentSession` and the visitor transaction differ per HTTP request, so they
  * cannot be resolved once when this service's Layer is built: each method
  * requires them per call, the same way `HttpServerRequest` would be.
  */
@@ -321,7 +321,9 @@ export class Playgrounds extends Context.Service<Playgrounds>()("postgres-garden
        * claim it later, so the answer carries it once and the database stores
        * nothing the key can be read out of.
        */
-      create: Effect.fn("Playgrounds.create")(function* (body: typeof CreatePlaygroundPayload.Type) {
+      create: Effect.fn("Playgrounds.create")(function* (
+        body: typeof CreatePlaygroundPayload.Type,
+      ) {
         const { user } = yield* CurrentSession;
         const editKey = user === null ? yield* secrets.generate : null;
         const editKeyHash = editKey === null ? null : yield* secrets.digest(editKey);

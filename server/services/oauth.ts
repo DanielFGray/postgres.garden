@@ -14,7 +14,9 @@ import {
 import * as arctic from "arctic";
 import { sql } from "kysely";
 import { rootUrl } from "../config.js";
-import { PgRootDB, queriesOn, type DB } from "../db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../database.js";
 import { Sessions } from "./sessions.js";
 import { Cookies } from "./cookies.js";
 import { UserRole as UserRoleSchema } from "../../shared/schemas.js";
@@ -141,7 +143,8 @@ export class OAuth extends Context.Service<OAuth>()("postgres-garden/oauth", {
     );
     const callbackUrl = `${yield* rootUrl}/auth/github/callback`;
     const cookies = yield* Cookies;
-    const root = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
     const sessions = yield* Sessions;
     const client = yield* HttpClient.HttpClient;
 

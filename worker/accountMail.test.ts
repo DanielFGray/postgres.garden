@@ -4,7 +4,8 @@ import { sql } from "kysely";
 
 import packageJson from "../package.json" with { type: "json" };
 import { rootUrl } from "../server/config.js";
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { OwnerPool, ownerDb } from "@danielfgray/stompbox/visitor";
+import { type DB } from "../server/database.js";
 import { randomSuffix, rawQuery } from "../server/testSupport.js";
 import {
   AccountMail,
@@ -21,7 +22,7 @@ import { QueuedEmail } from "./email/mailKinds.js";
  * worker runs against the test database, so queued jobs stay in the table to
  * be read.
  */
-layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
+layer(Layer.provideMerge(AccountMail.layer, OwnerPool.layer), {
   excludeTestServices: true,
   timeout: "30 seconds",
 })("AccountMail", (it) => {
@@ -29,7 +30,7 @@ layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
     withUsers("vrfy", (marker) =>
       Effect.gen(function* () {
         const { email } = yield* createUser(marker, false);
-        const db = queriesOn<DB>(yield* PgRootDB);
+        const db = ownerDb<DB>();
         const { id } = yield* db.one(Schema.Struct({ id: Schema.String }), (k) =>
           k.selectFrom("app_public.user_emails").select("id").where("email", "=", email),
         );
@@ -58,7 +59,7 @@ layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
     withUsers("stale", (marker) =>
       Effect.gen(function* () {
         const { email } = yield* createUser(marker, false);
-        const db = queriesOn<DB>(yield* PgRootDB);
+        const db = ownerDb<DB>();
         const { id } = yield* db.one(Schema.Struct({ id: Schema.String }), (k) =>
           k.selectFrom("app_public.user_emails").select("id").where("email", "=", email),
         );
@@ -81,7 +82,7 @@ layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
     withUsers("audit", (marker) =>
       Effect.gen(function* () {
         const user = yield* createUser(marker, true);
-        const db = queriesOn<DB>(yield* PgRootDB);
+        const db = ownerDb<DB>();
         const added = `${marker}_second@example.invalid`;
         yield* db.exec(
           rawQuery(
@@ -118,7 +119,7 @@ layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
       Effect.gen(function* () {
         const user = yield* createUser(marker, true);
         const identifier = `${marker}_gh`;
-        const db = queriesOn<DB>(yield* PgRootDB);
+        const db = ownerDb<DB>();
         yield* db.exec(
           rawQuery(
             sql`select app_private.link_or_register_user(null, 'github', ${identifier}, json_build_object('email', ${user.email}::text), '{}'::json)::text`,
@@ -149,7 +150,7 @@ layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
       Effect.gen(function* () {
         const user = yield* createUser(marker, true);
         const unknown = `${marker}_none@example.invalid`;
-        const db = queriesOn<DB>(yield* PgRootDB);
+        const db = ownerDb<DB>();
         yield* db.exec(rawQuery(sql`select app_public.forgot_password(${user.email}::citext)`));
         yield* db.exec(rawQuery(sql`select app_public.forgot_password(${unknown}::citext)`));
         const [reset] = yield* queuedOnce(ForgotPassword, "user__forgot_password", user.email);
@@ -192,7 +193,7 @@ layer(Layer.provideMerge(AccountMail.layer, PgRootDB.layer), {
  */
 const withUsers = <A, E>(
   name: string,
-  test: (marker: string) => Effect.Effect<A, E, AccountMail | PgRootDB>,
+  test: (marker: string) => Effect.Effect<A, E, AccountMail | OwnerPool>,
 ) =>
   Effect.flatMap(randomSuffix, (suffix) => {
     const marker = `${name}_${suffix}`;
@@ -200,7 +201,7 @@ const withUsers = <A, E>(
   });
 
 const createUser = Effect.fn(function* (name: string, verified: boolean) {
-  const db = queriesOn<DB>(yield* PgRootDB);
+  const db = ownerDb<DB>();
   const email = `${name}@example.invalid`;
   const { id } = yield* db.one(
     Schema.Struct({ id: Schema.String }),
@@ -220,7 +221,7 @@ const createUser = Effect.fn(function* (name: string, verified: boolean) {
 
 /** The jobs queued for `task` whose payload mentions `text`, oldest first. */
 const queued = Effect.fn(function* (task: string, text: string) {
-  const db = queriesOn<DB>(yield* PgRootDB);
+  const db = ownerDb<DB>();
   return yield* db.all(
     Schema.Struct({ payload: Schema.Unknown, created_at: Schema.Date }),
     rawQuery(sql<{ payload: unknown; created_at: Date }>`
@@ -250,7 +251,7 @@ const queuedMail = Effect.fn(function* (marker: string) {
 });
 
 const cleanUp = Effect.fn(function* (marker: string) {
-  const db = queriesOn<DB>(yield* PgRootDB);
+  const db = ownerDb<DB>();
   const like = `%${marker}%`;
   yield* db.exec(
     rawQuery(sql`

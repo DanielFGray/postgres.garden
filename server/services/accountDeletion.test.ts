@@ -1,9 +1,9 @@
 import { expect, layer } from "@effect/vitest";
 import type { DatabaseError } from "@danielfgray/stompbox/db";
-import type { ServiceUnavailable } from "@danielfgray/stompbox/http";
 import { Effect, Option, Schema as S } from "effect";
 import { sql } from "kysely";
-import { DatabaseLive, PgRootDB, queriesOn, type DB, type Queries } from "../db.js";
+import { ownerDb } from "@danielfgray/stompbox/visitor";
+import { DatabaseLive, type DB, type Queries } from "../database.js";
 import { asUser, createUser, deleteUser, randomSuffix, rawQuery } from "../testSupport.js";
 
 /**
@@ -18,7 +18,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("deletes the account with the mailed token, and stores only its hash", () =>
       withUsers("delete_valid", ([user]) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           const token = yield* requestDeletion(db, user);
           expect((yield* userSecrets(db, user.id)).delete_account_token_hash).toBe(
             yield* sha256(db, token),
@@ -33,7 +33,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("refuses a wrong token, and another account's token", () =>
       withUsers("delete_refused", ([owner, other]) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           const token = yield* requestDeletion(db, owner);
           const guess = token.replace(/^./, (digit) => (digit === "0" ? "1" : "0"));
 
@@ -52,7 +52,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("refuses the mailed token once it is older than 1 hour", () =>
       withUsers("delete_expired", ([user]) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           const token = yield* requestDeletion(db, user);
           yield* db.exec((k) =>
             k
@@ -80,7 +80,7 @@ const withUsers = <A, E, R>(
   test: (users: readonly [TestUser, TestUser]) => Effect.Effect<A, E, R>,
 ) =>
   Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const db = ownerDb<DB>();
     const suffix = yield* randomSuffix;
     const make = (role: string) =>
       createUser(db, `${name}_${role}_${suffix}`).pipe(
@@ -129,10 +129,8 @@ const confirmDeletion = (db: Queries<DB>, userId: string, token: string) =>
   ).pipe(Effect.map((row) => row.deleted));
 
 /** The SQLSTATE `effect` failed with. */
-const refusal = <A, R>(effect: Effect.Effect<A, DatabaseError | ServiceUnavailable, R>) =>
+const refusal = <A, R>(effect: Effect.Effect<A, DatabaseError, R>) =>
   effect.pipe(
-    // A misconfigured visitor role is a fault of the test setup, not a refusal.
-    Effect.catchTag("ServiceUnavailable", Effect.die),
     Effect.flip,
     Effect.map((error) => Option.map(error.report, (report) => report.code)),
   );

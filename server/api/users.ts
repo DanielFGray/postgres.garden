@@ -3,7 +3,7 @@ import { HttpApiBuilder } from "effect/http-api";
 import { PgGardenApi } from "../../shared/httpApi.js";
 import { NotFound } from "@danielfgray/stompbox/http";
 import { requireSession } from "./http.js";
-import { withAuthContext } from "../requestDatabase.js";
+import { withAuthContext } from "../visitor.js";
 import { CurrentSession } from "../../shared/session.js";
 import { Users } from "../services/users.js";
 

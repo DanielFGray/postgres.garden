@@ -1,7 +1,8 @@
 import { expect, layer } from "@effect/vitest";
 import { Effect, Schema as S } from "effect";
 import { sql } from "kysely";
-import { DatabaseLive, PgRootDB, queriesOn, type DB, type Queries } from "../db.js";
+import { ownerDb } from "@danielfgray/stompbox/visitor";
+import { DatabaseLive, type DB, type Queries } from "../database.js";
 import { createUser, deleteUser, randomSuffix, rawQuery } from "../testSupport.js";
 
 /**
@@ -16,7 +17,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("accepts the mailed token alone, once, and stores only its hash", () =>
       withPendingReset("reset_valid", ({ user, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           const pending = yield* userSecrets(db, user.id);
           expect(pending.reset_password_token_hash).toBe(yield* sha256(db, token));
 
@@ -33,7 +34,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("rejects a token that matches no pending reset", () =>
       withPendingReset("reset_guess", ({ user, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           const before = yield* userSecrets(db, user.id);
           const guess = token.replace(/^./, (digit) => (digit === "0" ? "1" : "0"));
 
@@ -47,7 +48,7 @@ layer(DatabaseLive, { excludeTestServices: true, timeout: "30 seconds" })(
     it.effect("rejects the mailed token once it is older than 1 hour", () =>
       withPendingReset("reset_expired", ({ user, token }) =>
         Effect.gen(function* () {
-          const db = queriesOn<DB>(yield* PgRootDB);
+          const db = ownerDb<DB>();
           yield* db.exec((k) =>
             k
               .updateTable("app_private.user_secrets")
@@ -75,7 +76,7 @@ const withPendingReset = <A, E, R>(
   test: (pending: { user: { id: string }; token: string }) => Effect.Effect<A, E, R>,
 ) =>
   Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const db = ownerDb<DB>();
     const username = `${name}_${yield* randomSuffix}`;
     const email = `${username}@example.com`;
     const user = yield* createUser(db, username);

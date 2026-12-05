@@ -10,7 +10,7 @@ import { UsersApiGroupLive } from "./api/users.js";
 import { WebhooksApiGroupLive } from "./api/webhooks.js";
 import { isProduction } from "./config.js";
 import { FailureBoundaryLive } from "./failureBoundary.js";
-import { DatabaseLive } from "./db.js";
+import { DatabaseLive } from "./database.js";
 import { ValkeyReady } from "./dependencies.js";
 import { HealthLive } from "./health.js";
 import { Pages, PagesRoutesLive, PagesUntraced } from "./pages.js";

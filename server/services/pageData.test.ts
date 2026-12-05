@@ -1,13 +1,13 @@
 import { NodeCrypto } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
 import { DateTime, Effect, Layer, Option } from "effect";
-import { DatabaseLive } from "../db.js";
+import { DatabaseLive } from "../database.js";
 import { randomSuffix, withCapturedLogs, withRoot } from "../testSupport.js";
 import { Sessions } from "./sessions.js";
 import { TestValkeyLive } from "../test/valkey.js";
 import { insertCommit, setHead, withPlayground } from "../test/playgrounds.js";
 import { PageData } from "./pageData.js";
-import { withAuthContext } from "../requestDatabase.js";
+import { withAuthContext } from "../visitor.js";
 import { CurrentSession } from "../../shared/session.js";
 
 /**

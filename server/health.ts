@@ -2,9 +2,9 @@ import { Config, Effect, Layer } from "effect";
 import { HttpMiddleware, HttpRouter, HttpServerResponse } from "effect/http";
 import { Redis } from "effect/persistence/Redis";
 import { toDatabaseError } from "@danielfgray/stompbox/db";
+import { ApiPool, OwnerPool } from "@danielfgray/stompbox/visitor";
 
 import { Worker } from "../worker/worker.js";
-import { PgAuthDB, PgRootDB } from "./db.js";
 
 /**
  * The platform health contract (server-ansible docs/design/health-checks.md):
@@ -22,8 +22,8 @@ export const HealthLive = Layer.unwrap(
   Effect.gen(function* () {
     const commit = yield* Config.String("GIT_COMMIT").pipe(Config.withDefault("unknown"));
     const worker = yield* Worker;
-    const root = yield* PgRootDB;
-    const auth = yield* PgAuthDB;
+    const root = yield* OwnerPool;
+    const auth = yield* ApiPool;
     const redis = yield* Redis;
     // Both pools, because they log in as different roles.
     const databases = Effect.all([root`select 1`, auth`select 1`], {

@@ -14,11 +14,10 @@ import { SecureRandom } from "effect/crypto";
 import { sql } from "kysely";
 import { CurrentSession, type SessionData } from "../../shared/session.js";
 import type { DatabaseError } from "@danielfgray/stompbox/db";
-import type { ServiceUnavailable } from "@danielfgray/stompbox/http";
-import { DatabaseLive, type DB, type Queries } from "../db.js";
+import { DatabaseLive, type DB, type Queries } from "../database.js";
 import { Secrets } from "../secrets.js";
 import { Playgrounds } from "./playgrounds.js";
-import { type requestDb, withAuthContext } from "../requestDatabase.js";
+import { type requestDb, withAuthContext } from "../visitor.js";
 import { asVisitor, createUser, deleteUser, randomSuffix, withRoot } from "../testSupport.js";
 import { dropPlayground } from "../test/playgrounds.js";
 
@@ -169,8 +168,7 @@ const commitCount = (db: Queries<DB>, hash: string) =>
     );
 
 /** What Postgres reported about a refused query: its code, and the message the database wrote. */
-const refusal = (error: DatabaseError | ServiceUnavailable) =>
-  error._tag === "DatabaseError" ? Effect.fromOption(error.report) : Effect.die(error);
+const refusal = (error: DatabaseError) => Effect.fromOption(error.report);
 
 /** Nobody is signed in, so `app_public.current_user_id()` resolves to null. */
 const anonymous = Effect.provideService(CurrentSession, { user: null, session: null });

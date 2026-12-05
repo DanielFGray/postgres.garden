@@ -79,8 +79,8 @@ server/             Bun + Effect HTTP backend
   runtime.ts        The layer graph: routes, services, worker, listener
   pages.ts          Browser app: Vite in dev, dist/ in prod, HTML shell
   rateLimit.ts      Per-caller limits on the auth and email endpoints
-  db.ts             Kysely pools: the owner and authenticator handles
-  requestDatabase.ts  One visitor transaction per request, with RLS context
+  database.ts       stompbox pools, the visitor runner, and their startup checks
+  visitor.ts        One visitor transaction per request, with RLS context
   databaseErrors.ts   The HTTP answer to each Postgres code a query can fail with
   failureBoundary.ts  Logs each unexpected failure once and answers 500 with its trace id
 shared/             Code the browser and the server share
