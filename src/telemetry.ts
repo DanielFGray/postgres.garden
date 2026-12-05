@@ -1,5 +1,5 @@
 import * as WebSdk from "@effect/opentelemetry/WebSdk";
-import { BatchSpanProcessor } from "@opentelemetry/sdk-trace-base";
+import { BatchSpanProcessor } from "@opentelemetry/sdk-trace";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { FetchInstrumentation } from "@opentelemetry/instrumentation-fetch";
 import { DocumentLoadInstrumentation } from "@opentelemetry/instrumentation-document-load";
@@ -22,14 +22,14 @@ registerInstrumentations({
 export const TelemetryLive = collectorUrl
   ? WebSdk.layer(() => ({
       resource: { serviceName: "postgres-garden-web" },
-      spanProcessor: new BatchSpanProcessor(
-        new OTLPTraceExporter({
+      spanProcessor: new BatchSpanProcessor({
+        exporter: new OTLPTraceExporter({
           url: `${collectorUrl}/v1/traces`,
           // Force fetch transport instead of sendBeacon — sendBeacon can't
           // do CORS preflights, which breaks cross-origin JSON POSTs.
           headers: {},
         }),
-      ),
+      }),
     }))
   : WebSdk.layer(() => ({
       resource: { serviceName: "postgres-garden-web" },
