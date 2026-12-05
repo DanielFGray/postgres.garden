@@ -252,9 +252,16 @@ service and the relayed `ApiCaller`. A command that posts to the host builds
 its `post` with `hostPoster(<feature's message union>)` from
 `src/features/webview/bridge.ts`, so the encode stays typed by the feature's
 own messages without a bridge service per feature. A panel receives the
-host's messages the same way: its Subscription reads `hostMessages(<the
+host's messages the same way: its Subscription reads `listenToHost(<the
 feature's host message union>)`, which decodes what arrives on `HostChannel`
 and drops the rest, so a test sends host messages through a fake channel.
+
+A webview tells its host it is ready only once it listens: `listenToHost`
+attaches its listener, then posts the shared `WebviewInitialized`
+(`src/features/webview/webviewProtocol.ts`). A host sends its first message
+in answer to that, so the answer cannot arrive before the listener does. A
+webview listens with one `listenToHost` for its whole life, because each
+start announces again.
 
 What the port added to the auth panel's findings:
 
