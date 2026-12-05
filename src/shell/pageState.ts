@@ -15,7 +15,12 @@ export const PageStateSchema = S.Struct({
 
 export type PageState = typeof PageStateSchema.Type;
 
-/** The page state the workbench booted with: who is signed in, the route, and its commit. */
+/**
+ * The page state the workbench booted with: who is signed in, the route, and
+ * its commit.
+ *
+ * @provided: the `BootWorkbench` mount provides the state it booted from.
+ */
 export class InitialPage extends Context.Service<InitialPage, PageState>()(
   "postgres-garden/pageState/InitialPage",
 ) {}

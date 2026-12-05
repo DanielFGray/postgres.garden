@@ -65,7 +65,11 @@ const initializeWorkbench = (workbenchElement: HTMLDivElement) =>
     );
   });
 
-/** The element the shell gave the workbench to render into. */
+/**
+ * The element the shell gave the workbench to render into.
+ *
+ * @provided: the `BootWorkbench` mount provides its own element.
+ */
 export class WorkbenchContainer extends Context.Service<WorkbenchContainer, HTMLElement>()(
   "postgres-garden/workbench/WorkbenchContainer",
 ) {}

@@ -29,7 +29,7 @@ export type SessionData = {
   readonly session: SessionInfo | null;
 };
 
-/** @perRequest */
+/** @provided: `SessionMiddleware` provides it for each request. */
 export class CurrentSession extends Context.Service<CurrentSession, SessionData>()(
   "postgres-garden/session/CurrentSession",
 ) {}

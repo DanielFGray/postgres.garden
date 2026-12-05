@@ -8,9 +8,16 @@ valid:
     /**
      * The session cookie.
      *
-     * @perRequest: a middleware provides it for each request.
+     * @provided: a middleware provides it for each request.
      */
     export class SessionCookie extends Context.Service<SessionCookie, Shape>()('effect-test/SessionCookie') {}
+  - |
+    /**
+     * The element a Mount renders into.
+     *
+     * @provided: the Mount provides its own element.
+     */
+    export class Container extends Context.Service<Container, HTMLElement>()('effect-test/Container') {}
 invalid:
   - |
     export class Users extends Context.Service<Users>()('effect-test/Users') {}
