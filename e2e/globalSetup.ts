@@ -23,7 +23,7 @@ export default async function globalSetup() {
   } catch {
     throw new Error(
       `The e2e suite could not reach the testing API at ${BASE_URL}. ` +
-        "Start the dev server (`bun run dev:server`) before running the suite.",
+        "Start the dev server (`bun run dev`) before running the suite.",
     );
   }
   if (provider !== "capture") {

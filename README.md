@@ -36,9 +36,18 @@ cd postgres.garden
 # initializes the database, and runs migrations
 bun run init
 
-# Start development (runs server, db watcher, workers, typechecker, etc.)
+# Build the webviews and the notebook renderer, which the dev server serves
+bun run build:webviews && bun run build:renderer
+
+# Start the dev server
 bun run dev
 ```
+
+`bun run dev` runs only the server, which restarts when a server file changes.
+Nothing else rebuilds or checks in the background: after you change a webview
+or the notebook renderer, run its build again; after you edit
+`migrations/current.sql`, run `bun run db:latest`; run `bun typecheck` and the
+tests when you want them.
 
 The dev server starts at `http://localhost:3010`, the `PORT` that `bun run init` writes to `.env`.
 
@@ -58,21 +67,25 @@ bun run env:init          # Generate .env
 bun run db:up             # Shared ops Postgres (ops-dev-pg17) + Valkey
 bun run db:latest         # Apply migrations against the shared cluster
 bun run worker:schema     # Initialize worker schema
+bun run build:webviews    # Build the webviews
+bun run build:renderer    # Build the notebook renderer
 bun run dev               # Start dev server
 ```
 
 ## Scripts
 
-| Command            | Description                                                                        |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| `bun run dev`      | Start all dev processes (server, db watch, typechecker, tests, renderer, webviews) |
-| `bun run build`    | Production build (server + client + renderer + webviews)                           |
-| `bun run start`    | Start production server                                                            |
-| `bun lint`         | Run ESLint                                                                         |
-| `bun typecheck`    | Run TypeScript type checking                                                       |
-| `bun test`         | Run unit + e2e tests                                                               |
-| `bun run db:reset` | Reset database and re-run all migrations                                           |
-| `bun run db:types` | Regenerate TypeScript types from database schema                                   |
+| Command                  | Description                                                  |
+| ------------------------ | ------------------------------------------------------------ |
+| `bun run dev`            | Start the dev server; it restarts when a server file changes |
+| `bun run build:webviews` | Build the webviews the dev server serves                     |
+| `bun run build:renderer` | Build the notebook result renderer the dev server serves     |
+| `bun run build`          | Production build (server + client + renderer + webviews)     |
+| `bun run start`          | Start production server                                      |
+| `bun lint`               | Run oxlint and the ast-grep rules                            |
+| `bun typecheck`          | Run TypeScript type checking                                 |
+| `bun run test`           | Typecheck, lint, ast-grep, unit and e2e tests                |
+| `bun run db:reset`       | Reset database and re-run all migrations                     |
+| `bun run db:types`       | Regenerate TypeScript types from database schema             |
 
 ## Project Structure
 
