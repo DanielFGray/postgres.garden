@@ -142,6 +142,14 @@ export default defineConfig({
       "vscode-oniguruma",
       "@vscode/vscode-languagedetection",
       "marked",
+
+      // Imported only by src/features/pglite.worker.ts. Vite's startup scan does
+      // not follow `new Worker(new URL(...))`, so without these it finds them on
+      // the first page load, bundles every dependency again and reloads the page.
+      "@electric-sql/pglite-pg_ivm",
+      "@electric-sql/pglite-pg_uuidv7",
+      "@electric-sql/pglite-pgtap",
+      "@electric-sql/pglite-pgvector",
     ],
     exclude: ["@electric-sql/pglite", "@postgres-language-server/wasm"],
   },
