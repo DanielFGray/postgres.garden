@@ -18,7 +18,12 @@ const workerRunning = (isRunning: boolean) =>
 /** An auth pool aimed at a port nothing listens on, so every query fails. */
 const AuthDatabaseDown = Layer.effect(
   PgAuthDB,
-  PgClient.make({ url: Redacted.make("postgres://nobody@127.0.0.1:1/none") }).pipe(Effect.orDie),
+  // server/db.ts builds its pools untraced: a new session emits a root
+  // `sql.connect` span under the tracer state captured at build.
+  PgClient.make({ url: Redacted.make("postgres://nobody@127.0.0.1:1/none") }).pipe(
+    Effect.orDie,
+    Effect.withTracerEnabled(false),
+  ),
 ).pipe(Layer.provide(Reactivity.layer));
 
 /** A Valkey whose every command fails, as it does while Valkey is down. */
