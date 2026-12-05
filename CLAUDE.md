@@ -3,9 +3,10 @@
 ## Tooling
 
 - **Runtime**: Bun — always use `bun` instead of `npx`/`node`
-- **Dev server**: `bun run dev` (port 3010, the `PORT` in `.env`; Vite SSR, assume it is running, ask user to run it if down)
-  - **Renderer**: Don't manually run `build:renderer` — it runs in watch mode alongside dev
-  - **Webviews**: Don't manually run `build:webview` — it runs in watch mode alongside dev
+- **Dev server**: `bun run dev` (port 3010, the `PORT` in `.env`; Vite SSR, assume it is running, ask user to run it if down). It runs only the server, which restarts when a server file changes; nothing else rebuilds or checks in the background.
+  - **Webviews**: after changing a webview, run `bun build:webviews`; the dev server serves the last build.
+  - **Renderer**: after changing the notebook renderer, run `bun build:renderer`.
+  - **Migrations**: after editing `migrations/current.sql`, run `bun db:latest`.
 - **Production Build**: `bun run build && bun start` runs on the same `PORT` (the container sets 3000)
 
 ## Debugging
