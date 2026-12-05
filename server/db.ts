@@ -25,11 +25,18 @@ export type Pool = PgClient.PgClient & SqlClient;
 // const, so it is defined before the classes that call it.
 const openPool = Effect.fnUntraced(function* (urlKey: string) {
   const url = yield* Config.Redacted(urlKey);
-  // The pool opens no connection until the first query, so `make` fails only
-  // on a URL it cannot read: a fault in the settings, not a down database.
-  const client = yield* PgClient.make({ url }).pipe(Effect.orDie);
-  // A first query proves Postgres answers.
-  yield* client`select 1`.pipe(waitFor(`postgres (${urlKey})`), Effect.withTracerEnabled(false));
+  // The pool captures the tracer state when it is built, and each session it
+  // opens emits a root `sql.connect` span under that state. Disabling tracing
+  // around the build keeps the readiness check, and every later connection,
+  // untraced.
+  const client = yield* Effect.gen(function* () {
+    // The pool opens no connection until the first query, so `make` fails only
+    // on a URL it cannot read: a fault in the settings, not a down database.
+    const client = yield* PgClient.make({ url }).pipe(Effect.orDie);
+    // A first query proves Postgres answers.
+    yield* client`select 1`.pipe(waitFor(`postgres (${urlKey})`));
+    return client;
+  }).pipe(Effect.withTracerEnabled(false));
   return client;
 });
 
