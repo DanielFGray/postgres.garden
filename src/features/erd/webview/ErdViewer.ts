@@ -1,36 +1,18 @@
 // @entrypoint: the webview mounts this component into #root.
-import { Command, Component, Mount, Subscription, UiSchema } from "effect/ui";
+import { Component, Mount, Subscription, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Cause, Effect, Match, Option, Schema, Stream } from "effect";
 import mermaid from "mermaid";
 import svgPanZoom from "svg-pan-zoom";
-import { ErdHostMessage, ErdInitialized } from "../types";
-import { hostMessages, hostPoster } from "../../webview/bridge";
-
-/** What the host-post command reports, so a test can resolve it. */
-export const HostMessage = UiSchema.TaggedEnum({ SentInitialized: {} });
-
-/** Tells the host the viewer is listening. Exported for the entry's layer. */
-export class InitializedCmd extends Command.Service<InitializedCmd>()("erd/Initialized", {
-  success: HostMessage,
-}) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const post = yield* hostPoster(ErdInitialized);
-      return () =>
-        post(new ErdInitialized({ type: "initialized" })).pipe(
-          Effect.as(HostMessage.SentInitialized()),
-        );
-    }),
-  );
-}
+import { ErdHostMessage } from "../types";
+import { listenToHost } from "../../webview/bridge";
 
 export const ErdMessage = UiSchema.TaggedEnum({
   Loaded: { mermaidCode: Schema.String },
   Failed: { message: Schema.String },
 });
 
-const fromHost = hostMessages(ErdHostMessage).pipe(
+const fromHost = listenToHost(ErdHostMessage).pipe(
   Stream.map((message) =>
     Match.value(message).pipe(
       Match.discriminator("type")("load", ({ mermaidCode }) => ErdMessage.Loaded({ mermaidCode })),
@@ -109,8 +91,7 @@ export const ErdViewer = Html.component({
   }),
   message: ErdMessage,
 }).make({
-  init: ($) =>
-    $.set({ mermaidCode: null, error: null }).run(InitializedCmd.make().pipe(Command.asNoop)),
+  init: ($) => $.set({ mermaidCode: null, error: null }),
   update: ($, message) =>
     ErdMessage.match(message, {
       Loaded: ({ mermaidCode }) => $.evolve({ mermaidCode, error: null }),

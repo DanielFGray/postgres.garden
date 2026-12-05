@@ -4,7 +4,7 @@ import { HtmlPlay } from "effect/ui/html/testing";
 import { expect, it } from "@effect/vitest";
 import { Effect, Layer, Option, Schema as S } from "effect";
 import { webviewApiCaller, type RelayChannel } from "../../webview/relayTransport";
-import { InitializedCmd, GitHubSignInCmd, AuthCompleteCmd } from "./commands";
+import { GitHubSignInCmd, AuthCompleteCmd } from "./commands";
 import { HostChannel } from "../../webview/bridge";
 import { AuthLogin, LoginViewLayer } from "./views/LoginView";
 import { RegisterViewLayer } from "./views/RegisterView";
@@ -94,14 +94,13 @@ const fakeHost = (options: { readonly body: string; readonly status: number }) =
     ForgotPasswordViewLayer,
     ResetPasswordViewLayer,
     VerifyEmailViewLayer,
-    InitializedCmd.layer,
     GitHubSignInCmd.layer,
     AuthCompleteCmd.layer,
   ).pipe(
     Layer.provideMerge(
       Layer.mergeAll(
         webviewApiCaller({ feature: "auth-panel-test", channel }),
-        HostChannel.layer(channel),
+        Layer.succeed(HostChannel, channel),
       ),
     ),
   );

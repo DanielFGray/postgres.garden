@@ -3,7 +3,8 @@ import * as vscode from "vscode";
 import { Effect, Fiber } from "effect";
 import * as S from "effect/Schema";
 import { getMermaidERD, type ERDQueryClient } from "./query.js";
-import { ErdFailed, ErdHostMessage, ErdInitialized, ErdLoaded } from "./types";
+import { ErdFailed, ErdHostMessage, ErdLoaded } from "./types";
+import { WebviewInitialized } from "../webview/webviewProtocol";
 import { buildWebviewHtml } from "../webview/hostBridge";
 
 export class ERDPanelProvider {
@@ -73,7 +74,7 @@ export class ERDPanelProvider {
     this._panel.webview.onDidReceiveMessage(
       (message) =>
         Effect.runFork(
-          S.decodeUnknownEffect(ErdInitialized)(message).pipe(
+          S.decodeUnknownEffect(WebviewInitialized)(message).pipe(
             Effect.andThen(() => this._loadERD()),
             Effect.catchCause(Effect.logError),
           ),

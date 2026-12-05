@@ -1,5 +1,6 @@
 import * as S from "effect/Schema";
 import { RelayRequest } from "../webview/relayProtocol";
+import { WebviewInitialized } from "../webview/webviewProtocol";
 
 export const SectionId = S.Literals([
   "profile",
@@ -10,13 +11,6 @@ export const SectionId = S.Literals([
 ]);
 export type SectionId = typeof SectionId.Type;
 
-/** The webview has mounted and can receive `init-state`. */
-export class Initialized extends S.Class<Initialized, { readonly brand: unique symbol }>(
-  "Initialized",
-)({
-  type: S.Literal("initialized"),
-}) {}
-
 /** The account is gone, so the host closes the panel and leaves the session. */
 export class AccountDeleted extends S.Class<AccountDeleted, { readonly brand: unique symbol }>(
   "AccountDeleted",
@@ -25,7 +19,7 @@ export class AccountDeleted extends S.Class<AccountDeleted, { readonly brand: un
 }) {}
 
 /** Webview → extension host messages. */
-export const AccountWebviewMessage = S.Union([Initialized, AccountDeleted, RelayRequest]);
+export const AccountWebviewMessage = S.Union([WebviewInitialized, AccountDeleted, RelayRequest]);
 
 /** Extension host → webview: which section to open, and a deletion token from an email link. */
 export class InitState extends S.Class<InitState, { readonly brand: unique symbol }>("InitState")({

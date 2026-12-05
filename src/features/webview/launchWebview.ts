@@ -1,7 +1,8 @@
+// @entrypoint: each webview bundle calls launchWebview when its module loads.
 import { Cause, Console, Effect, Layer, Schema } from "effect";
 import type { ApiCaller } from "../../httpapi-client";
 import { HostChannel } from "./bridge";
-import { vsCodeChannel, webviewApiCaller } from "./relayTransport";
+import { webviewApiCaller } from "./relayTransport";
 
 /**
  * Boots a webview bundle: mounts `page` into `#root` with the host channel
@@ -15,21 +16,17 @@ export const launchWebview = (options: {
   readonly feature: string;
   readonly page: (root: Element) => Layer.Layer<never, never, HostChannel | ApiCaller>;
 }): void => {
-  const channel = vsCodeChannel<unknown>();
+  const relay = Layer.unwrap(
+    Effect.gen(function* () {
+      const channel = yield* HostChannel;
+      return webviewApiCaller({ feature: options.feature, channel });
+    }),
+  );
   const program = Effect.gen(function* () {
     const root = document.getElementById("root");
     if (root === null) return yield* new MissingRootElement();
     return yield* Layer.launch(
-      options
-        .page(root)
-        .pipe(
-          Layer.provide(
-            Layer.mergeAll(
-              HostChannel.layer(channel),
-              webviewApiCaller({ feature: options.feature, channel }),
-            ),
-          ),
-        ),
+      options.page(root).pipe(Layer.provide(relay.pipe(Layer.provideMerge(HostChannel.layer)))),
     );
   });
   Effect.runFork(

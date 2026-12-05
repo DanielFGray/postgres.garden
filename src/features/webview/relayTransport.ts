@@ -12,13 +12,11 @@ import {
   RelayResponse,
 } from "./relayProtocol";
 
-declare function acquireVsCodeApi(): { postMessage(message: unknown): void };
-
 /**
  * The duplex message channel a webview shares with the extension host.
  *
- * In a webview it is the VSCode API paired with `window` message events. Naming
- * it lets a test drive the transport below against the real host handler, which
+ * In a webview it is `HostChannel`'s VS Code API channel. Naming the shape
+ * lets a test drive the transport below against the real host handler, which
  * is the only way the relay's correctness can be checked without a browser.
  */
 export type RelayChannel<Encoded> = {
@@ -28,19 +26,6 @@ export type RelayChannel<Encoded> = {
    * Returns the remover, so the caller can scope the listener's life.
    */
   readonly subscribe: (handler: (message: unknown) => void) => () => void;
-};
-
-/** The channel a real webview runs on. */
-export const vsCodeChannel = <Encoded>(): RelayChannel<Encoded> => {
-  const vscode = acquireVsCodeApi();
-  return {
-    post: (message) => vscode.postMessage(message),
-    subscribe: (handler) => {
-      const listener = (event: MessageEvent) => handler(event.data);
-      window.addEventListener("message", listener);
-      return () => window.removeEventListener("message", listener);
-    },
-  };
 };
 
 /**

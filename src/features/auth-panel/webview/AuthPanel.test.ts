@@ -6,7 +6,7 @@ import { Effect } from "effect";
 import { Command } from "effect/ui";
 import { LoginEvents, LoginView } from "./views/LoginView";
 import { RegisterEvents, RegisterView } from "./views/RegisterView";
-import { HostMessage, AuthCompleteCmd, GitHubSignInCmd, InitializedCmd } from "./commands";
+import { HostMessage, AuthCompleteCmd, GitHubSignInCmd } from "./commands";
 import { AuthPanel, PanelMessage } from "./AuthPanel";
 
 const assertModel = (
@@ -28,7 +28,6 @@ const assertModel = (
 it.effect("story: an init-view deep link opens its view with the token", () =>
   Effect.gen(function* () {
     const s = yield* Story.make(AuthPanel, {});
-    s.resolve(InitializedCmd, InitializedMsgSent);
     s.send(PanelMessage.HostInitView({ view: "reset-password", params: { token: "t-1" } }));
     assertModel(
       s.model,
@@ -47,7 +46,6 @@ it.effect("story: an init-view deep link opens its view with the token", () =>
 it.effect("story: a GitHub completion posts auth-complete to the host", () =>
   Effect.gen(function* () {
     const s = yield* Story.make(AuthPanel, {});
-    s.resolve(InitializedCmd, InitializedMsgSent);
     s.send(PanelMessage.GitHubComplete({ username: "dana" }))
       .expectExact(AuthCompleteCmd.make({ username: "dana" }).pipe(Command.asNoop))
       .resolve(AuthCompleteCmd, AuthCompleteMsgSent);
@@ -61,7 +59,6 @@ it.effect("story: a GitHub completion posts auth-complete to the host", () =>
 it.effect("story: a navigation clears the GitHub error", () =>
   Effect.gen(function* () {
     const s = yield* Story.make(AuthPanel, {});
-    s.resolve(InitializedCmd, InitializedMsgSent);
     s.send(PanelMessage.GitHubError({ message: "Popup blocked" }));
     s.send(PanelMessage.Navigated({ view: "register" }));
     if (s.model.view !== "register" || s.model.githubError !== null) {
@@ -75,8 +72,7 @@ it.effect("story: a navigation clears the GitHub error", () =>
 it.effect("scene: the panel opens on the login view and switches on a child's navigation", () =>
   Effect.gen(function* () {
     const s = yield* HtmlScene.make(AuthPanel, {});
-    s.resolve(InitializedCmd, InitializedMsgSent)
-      .expect(Locator.attr("data-pw", "auth-panel"))
+    s.expect(Locator.attr("data-pw", "auth-panel"))
       .toHaveAttribute("data-pw-view", "login")
       // Children appear in a scene's view as placeholders; the form DOM is a
       // Play concern. Navigation arrives through the child's event.
@@ -92,14 +88,12 @@ it.effect("scene: the panel opens on the login view and switches on a child's na
 it.effect("scene: a GitHub request from a child issues the sign-in Command", () =>
   Effect.gen(function* () {
     const s = yield* HtmlScene.make(AuthPanel, {});
-    s.resolve(InitializedCmd, InitializedMsgSent)
-      // The button lives in the child's view; its event reaches the parent.
+    s // The button lives in the child's view; its event reaches the parent.
       .childEmit(LoginView, "login", LoginEvents.GitHubRequested())
       .expectExact(GitHubSignInCmd.make().pipe(Command.asNoop))
       .resolve(GitHubSignInCmd, GitHubSignInMsgSent);
   }),
 );
 
-const InitializedMsgSent = HostMessage.SentInitialized();
 const AuthCompleteMsgSent = HostMessage.SentAuthComplete({ username: "dana" });
 const GitHubSignInMsgSent = HostMessage.SentGitHubSignIn();

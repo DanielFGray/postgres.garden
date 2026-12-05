@@ -3,26 +3,11 @@ import { Command, Subscription, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Effect, Match, Option, Schema, Stream } from "effect";
 import { FeedbackCategory } from "../../../../shared/api/feedback.js";
-import { FeedbackHostMessage, FeedbackSubmit, FeedbackWebviewMessage, Initialized } from "../types";
-import { hostMessages, hostPoster } from "../../webview/bridge";
+import { FeedbackHostMessage, FeedbackSubmit, FeedbackWebviewMessage } from "../types";
+import { hostPoster, listenToHost } from "../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
-export const HostMessage = UiSchema.TaggedEnum({ SentInitialized: {}, SentSubmit: {} });
-
-/** Exported for the entry's layer merge. */
-export class InitializedCmd extends Command.Service<InitializedCmd>()("feedback/Initialized", {
-  success: HostMessage,
-}) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const post = yield* hostPoster(FeedbackWebviewMessage);
-      return () =>
-        post(new Initialized({ type: "initialized" })).pipe(
-          Effect.as(HostMessage.SentInitialized()),
-        );
-    }),
-  );
-}
+export const HostMessage = UiSchema.TaggedEnum({ SentSubmit: {} });
 
 /** Exported for the entry's layer merge. */
 export class SubmitCmd extends Command.Service<SubmitCmd>()("feedback/Submit", {
@@ -71,7 +56,7 @@ const hostToPanel = (message: typeof FeedbackHostMessage.Type): typeof FeedbackM
     Match.exhaustive,
   );
 
-const fromHost = hostMessages(FeedbackHostMessage).pipe(Stream.map(hostToPanel));
+const fromHost = listenToHost(FeedbackHostMessage).pipe(Stream.map(hostToPanel));
 
 const categories: ReadonlyArray<{
   readonly id: FeedbackCategory;
@@ -102,7 +87,7 @@ export const FeedbackPanel = Html.component({
       honeypot: "",
       sent: false,
       error: null,
-    }).run(InitializedCmd.make().pipe(Command.asNoop)),
+    }),
   update: ($, message) =>
     FeedbackMessage.match(message, {
       Accepted: () => $.evolve({ sent: true, error: null }),

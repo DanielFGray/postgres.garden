@@ -4,7 +4,6 @@ import { BrowserHost } from "effect/ui/html";
 import { Layer } from "effect";
 import { launchWebview } from "../../../webview/launchWebview";
 import {
-  InitializedCmd,
   OpenPlaygroundCmd,
   LoadPlayground,
   SavePlayground,
@@ -21,7 +20,6 @@ launchWebview({
     BrowserHost.mount(PlaygroundEditorPanel, {}, root).pipe(
       Layer.provide(
         Layer.mergeAll(
-          InitializedCmd.layer,
           OpenPlaygroundCmd.layer,
           LoadPlayground.layer,
           SavePlayground.layer,

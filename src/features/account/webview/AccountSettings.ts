@@ -4,7 +4,7 @@ import { Layer } from "effect";
 import { Html } from "effect/ui/html";
 import { Option, Schema, Stream } from "effect";
 import { InitState, SectionId } from "../types";
-import { AccountDeletedCmd, InitializedCmd } from "./commands";
+import { AccountDeletedCmd } from "./commands";
 import { LoadAccounts, LoadEmails, LoadPasswordStatus, LoadProfile } from "./queries";
 import {
   AddEmail,
@@ -28,7 +28,7 @@ import {
 } from "./sections/LinkedAccountsSection";
 import { ProfileSection, ReloadProfile, SaveProfile } from "./sections/ProfileSection";
 import { ChangePassword, ReloadStatus, SecuritySection } from "./sections/SecuritySection";
-import { hostMessages } from "../../webview/bridge";
+import { listenToHost } from "../../webview/bridge";
 
 export const PanelMessage = UiSchema.TaggedEnum({
   SectionChanged: { section: SectionId },
@@ -46,7 +46,7 @@ const hostToPanel = (message: InitState): typeof PanelMessage.Type =>
     deleteToken: Option.getOrNull(message.deleteToken),
   });
 
-const fromHost = hostMessages(InitState).pipe(Stream.map(hostToPanel));
+const fromHost = listenToHost(InitState).pipe(Stream.map(hostToPanel));
 
 const sectionNav: ReadonlyArray<{
   readonly id: SectionId;
@@ -73,10 +73,7 @@ export const AccountSettings = Html.component({
   }),
   message: PanelMessage,
 }).make({
-  init: ($) =>
-    $.set({ section: "profile", deleteToken: null }).run(
-      InitializedCmd.make().pipe(Command.asNoop),
-    ),
+  init: ($) => $.set({ section: "profile", deleteToken: null }),
   update: ($, message) =>
     PanelMessage.match(message, {
       SectionChanged: ({ section }) => $.evolve({ section }),
@@ -138,7 +135,6 @@ export const AccountCommandLayers = Layer.mergeAll(
   ReloadUsername.layer,
   SaveProfile.layer,
   ReloadProfile.layer,
-  InitializedCmd.layer,
   AccountDeletedCmd.layer,
 );
 

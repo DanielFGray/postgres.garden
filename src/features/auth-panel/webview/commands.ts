@@ -2,29 +2,14 @@
 // calls live beside the views that issue them.
 import { Command, UiSchema } from "effect/ui";
 import { Effect, Schema as S } from "effect";
-import { AuthComplete, AuthWebviewMessage, GitHubSignIn, Initialized } from "../types";
+import { AuthComplete, AuthWebviewMessage, GitHubSignIn } from "../types";
 import { hostPoster } from "../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({
-  SentInitialized: {},
   SentGitHubSignIn: {},
   SentAuthComplete: { username: S.String },
 });
-
-export class InitializedCmd extends Command.Service<InitializedCmd>()("auth-panel/Initialized", {
-  success: HostMessage,
-}) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const post = yield* hostPoster(AuthWebviewMessage);
-      return () =>
-        post(new Initialized({ type: "initialized" })).pipe(
-          Effect.as(HostMessage.SentInitialized()),
-        );
-    }),
-  );
-}
 
 export class GitHubSignInCmd extends Command.Service<GitHubSignInCmd>()("auth-panel/GitHubSignIn", {
   success: HostMessage,

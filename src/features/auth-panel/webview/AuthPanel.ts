@@ -3,14 +3,14 @@ import { Subscription, UiSchema, Command } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Match, Schema, Stream } from "effect";
 import { AuthHostMessage, ViewId } from "../types";
-import { AuthCompleteCmd, GitHubSignInCmd, InitializedCmd } from "./commands";
+import { AuthCompleteCmd, GitHubSignInCmd } from "./commands";
 import { ErrorBanner } from "./chrome";
 import { ForgotPasswordView } from "./views/ForgotPasswordView";
 import { LoginView } from "./views/LoginView";
 import { RegisterView } from "./views/RegisterView";
 import { ResetPasswordView } from "./views/ResetPasswordView";
 import { VerifyEmailView } from "./views/VerifyEmailView";
-import { hostMessages } from "../../webview/bridge";
+import { listenToHost } from "../../webview/bridge";
 
 export const PanelMessage = UiSchema.TaggedEnum({
   Navigated: { view: ViewId },
@@ -44,7 +44,7 @@ const hostToPanel = (message: typeof AuthHostMessage.Type): typeof PanelMessage.
     Match.exhaustive,
   );
 
-const fromHost = hostMessages(AuthHostMessage).pipe(Stream.map(hostToPanel));
+const fromHost = listenToHost(AuthHostMessage).pipe(Stream.map(hostToPanel));
 
 /**
  * The auth panel: it owns which view is open, relays the host's deep links and
@@ -62,10 +62,7 @@ export const AuthPanel = Html.component({
   }),
   message: PanelMessage,
 }).make({
-  init: ($) =>
-    $.set({ view: "login", githubError: null, resetToken: null, verifyToken: null }).run(
-      InitializedCmd.make().pipe(Command.asNoop),
-    ),
+  init: ($) => $.set({ view: "login", githubError: null, resetToken: null, verifyToken: null }),
   update: ($, message) =>
     PanelMessage.match(message, {
       Navigated: ({ view }) => $.evolve({ view, githubError: null }),

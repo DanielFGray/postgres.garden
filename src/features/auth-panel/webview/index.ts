@@ -3,7 +3,7 @@
 import { BrowserHost } from "effect/ui/html";
 import { Layer } from "effect";
 import { launchWebview } from "../../webview/launchWebview";
-import { InitializedCmd, GitHubSignInCmd, AuthCompleteCmd } from "./commands";
+import { GitHubSignInCmd, AuthCompleteCmd } from "./commands";
 import { AuthPanel } from "./AuthPanel";
 import { LoginViewLayer } from "./views/LoginView";
 import { RegisterViewLayer } from "./views/RegisterView";
@@ -23,7 +23,6 @@ launchWebview({
           ForgotPasswordViewLayer,
           ResetPasswordViewLayer,
           VerifyEmailViewLayer,
-          InitializedCmd.layer,
           GitHubSignInCmd.layer,
           AuthCompleteCmd.layer,
         ),

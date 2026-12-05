@@ -5,36 +5,13 @@ import { Html } from "effect/ui/html";
 import { Effect, Match, Option, Schema, Schema as S, Stream } from "effect";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../../../../httpapi-client";
-import {
-  OpenPlaygroundMessage,
-  PanelInitializedMessage,
-  PlaygroundPanelMessage,
-} from "../../types";
-import { hostMessages, hostPoster } from "../../../webview/bridge";
+import { OpenPlaygroundMessage, PlaygroundPanelMessage } from "../../types";
+import { hostPoster, listenToHost } from "../../../webview/bridge";
 
 /** What the host-post commands report, so a test can resolve them. */
 export const HostMessage = UiSchema.TaggedEnum({
-  SentInitialized: {},
   SentOpenPlayground: { hash: Schema.String },
 });
-
-/** Exported for the entry's layer merge. */
-export class InitializedCmd extends Command.Service<InitializedCmd>()(
-  "playground-panel/Initialized",
-  {
-    success: HostMessage,
-  },
-) {
-  static readonly layer = this.toLayer(
-    Effect.gen(function* () {
-      const post = yield* hostPoster(PlaygroundPanelMessage);
-      return () =>
-        post(new PanelInitializedMessage({ type: "initialized" })).pipe(
-          Effect.as(HostMessage.SentInitialized()),
-        );
-    }),
-  );
-}
 
 /** Opens the playground in the editor view — a fork's next hop. */
 export class OpenPlaygroundCmd extends Command.Service<OpenPlaygroundCmd>()(
@@ -238,7 +215,7 @@ const hostToPanel = (message: typeof HostPlaygroundMessage.Type): typeof PanelMe
     Match.exhaustive,
   );
 
-const fromHost = hostMessages(HostPlaygroundMessage).pipe(Stream.map(hostToPanel));
+const fromHost = listenToHost(HostPlaygroundMessage).pipe(Stream.map(hostToPanel));
 
 export const PlaygroundEditorPanel = Html.component({
   name: "PlaygroundEditorPanel",
@@ -264,10 +241,7 @@ export const PlaygroundEditorPanel = Html.component({
   }),
   message: PanelMessage,
 }).make({
-  init: ($) =>
-    $.set({ pg: null, starred: false, stars: 0, dirty: false, status: null }).run(
-      InitializedCmd.make().pipe(Command.asNoop),
-    ),
+  init: ($) => $.set({ pg: null, starred: false, stars: 0, dirty: false, status: null }),
   update: ($, message) =>
     PanelMessage.match(message, {
       LoadRequested: ({ hash }) => $.run(LoadPlayground.make({ hash })),
