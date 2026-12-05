@@ -1,6 +1,5 @@
 # Local development: Valkey only. Postgres is the shared ops cluster (`ops dev db up`).
 # Usage: docker compose -f docker-compose.dev.yml up -d
-# For observability: cd ../signoz && docker compose -f docker-compose.dev.yml up -d
 
 services:
   valkey:

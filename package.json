@@ -40,7 +40,6 @@
     "worker:schema": "bun --cwd=worker --env-file=../.env graphile-worker --schema-only",
     "env:init": "bun scripts/generateEnvFile.ts",
     "gm": "bun --env-file=.env -b graphile-migrate",
-    "signoz:up": "docker compose -f docker-compose.dev.yml up -d signoz-otel-collector signoz signoz-schema-migrator-async signoz-schema-migrator-sync signoz-clickhouse signoz-zookeeper",
     "db:init": "bun scripts/dbSetup.ts",
     "db:ensure": "bun scripts/dbEnsure.ts",
     "db:up": "ops dev db up && bun run valkey:up",
