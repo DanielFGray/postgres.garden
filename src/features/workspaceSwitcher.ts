@@ -5,7 +5,7 @@
 
 import * as vscode from "vscode";
 import { IWorkingCopyService, getService } from "@codingame/monaco-vscode-api";
-import { Context, DateTime, Effect, Layer, Option, pipe } from "effect";
+import { Context, DateTime, Effect, Layer, Match, Option, pipe } from "effect";
 import * as S from "effect/Schema";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../httpapi-client";
@@ -114,19 +114,23 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
             const playground = yield* call("apiPlaygrounds.playgroundByHash", (api) =>
               api.apiPlaygrounds.playgroundByHash({ params: { hash: playgroundHash } }),
             ).pipe(
-              Effect.catch((error) => {
-                if (error._tag === "NotFound") {
-                  return abandonLoad(`Playground not found: ${playgroundHash}`);
-                }
-                if (error._tag === "Unauthorized") {
-                  return abandonLoad("You don't have permission to view this playground");
-                }
-                return Effect.fail(
-                  new WorkspaceError({
-                    message: `Failed to fetch playground: ${errorMessage(error)}`,
-                  }),
-                );
-              }),
+              Effect.catch((error) =>
+                Match.value(error).pipe(
+                  Match.tag("NotFound", () =>
+                    abandonLoad(`Playground not found: ${playgroundHash}`),
+                  ),
+                  Match.tag("Unauthorized", () =>
+                    abandonLoad("You don't have permission to view this playground"),
+                  ),
+                  Match.orElse((other) =>
+                    Effect.fail(
+                      new WorkspaceError({
+                        message: `Failed to fetch playground: ${errorMessage(other)}`,
+                      }),
+                    ),
+                  ),
+                ),
+              ),
             );
 
             if (playground === null) return Failed.make({});

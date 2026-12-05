@@ -1,4 +1,5 @@
-// Spike entry: the plan diagram on a page of its own, served by Bun's HTML
+// @entrypoint: the spike page loads this module.
+// The plan diagram on a page of its own, served by Bun's HTML
 // dev server (`bun src/spikes/planDiagram/index.html`). A probe reads
 // `window.planSpike` to count view runs and log entries around a pan.
 import { MessageLog, UiSchema } from "effect/ui";
