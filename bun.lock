@@ -150,7 +150,7 @@
         "@codingame/monaco-vscode-workspace-trust-service-override": "39.0.5",
         "@codingame/monaco-vscode-xml-default-extension": "39.0.5",
         "@codingame/monaco-vscode-yaml-default-extension": "39.0.5",
-        "@danielfgray/stompbox": "github:DanielFGray/effect-stompbox#v0.3.0",
+        "@danielfgray/stompbox": "github:DanielFGray/effect-stompbox#v0.4.0",
         "@effect/ai-anthropic": "4.2.0",
         "@effect/ai-openai": "4.2.0",
         "@effect/ai-openai-compat": "4.2.0",
@@ -818,7 +818,7 @@
 
     "@colordx/core": ["@colordx/core@5.8.0", "", {}, "sha512-cG0QJAO6VkaRUlIb0zOzX9gfJgs1pjoOL9gZ/PK1kfvBs0GCkADu5oQh6gPxXgQnZ3gV575h+lQRC0NlMDTclA=="],
 
-    "@danielfgray/stompbox": ["@danielfgray/stompbox@github:DanielFGray/effect-stompbox#7c5d7cb", { "peerDependencies": { "@effect/platform-bun": "^4.2.0", "@effect/sql-pg": "^4.2.0", "effect": "^4.2.0", "graphile-worker": "^0.18.0", "html-to-text": "^10.0.1", "kysely": "^0.29.4", "lodash.template": "^4.18.1", "mjml": "^5.4.1", "nodemailer": "^10.5.0" }, "optionalPeers": ["@effect/platform-bun", "@effect/sql-pg", "graphile-worker", "html-to-text", "kysely", "lodash.template", "mjml", "nodemailer"] }, "DanielFGray-effect-stompbox-7c5d7cb", "sha512-KPnxHkWeUFk8gf+Pisaz6uq4QzXXLUP9DAqlpE0q1oWd7zU79mWgTrS9JlRVehEAGa/+TAdgovdqlo6ieOAkvg=="],
+    "@danielfgray/stompbox": ["@danielfgray/stompbox@github:DanielFGray/effect-stompbox#aebfc27", { "peerDependencies": { "@effect/platform-bun": "^4.2.0", "@effect/sql-pg": "^4.2.0", "effect": "^4.2.0", "graphile-worker": "^0.18.0", "html-to-text": "^10.0.1", "kysely": "^0.29.4", "lodash.template": "^4.18.1", "mjml": "^5.4.1", "nodemailer": "^10.5.0" }, "optionalPeers": ["@effect/platform-bun", "@effect/sql-pg", "graphile-worker", "html-to-text", "kysely", "lodash.template", "mjml", "nodemailer"] }, "DanielFGray-effect-stompbox-aebfc27", "sha512-IGWBlMSI9Ay9JSjTIlTzcapICA0pm5k5RHuoxIJZ++ossoAGPxGr5zoykdIznscCCbjjjbmXDKhyEy1ha6ndHQ=="],
 
     "@effect/ai-anthropic": ["@effect/ai-anthropic@4.2.0", "", { "peerDependencies": { "effect": "^4.2.0" } }, "sha512-iUWiEKqffmhwkDD6B4+7/8fRy6FeKxxLzgLOI6FR15UY/tiDTpflI5rze9idqDrrRN5/o43DoNXTZUwTrJRNtg=="],
 

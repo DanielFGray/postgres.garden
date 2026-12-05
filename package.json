@@ -202,7 +202,7 @@
     "@codingame/monaco-vscode-workspace-trust-service-override": "39.0.5",
     "@codingame/monaco-vscode-xml-default-extension": "39.0.5",
     "@codingame/monaco-vscode-yaml-default-extension": "39.0.5",
-    "@danielfgray/stompbox": "github:DanielFGray/effect-stompbox#v0.3.0",
+    "@danielfgray/stompbox": "github:DanielFGray/effect-stompbox#v0.4.0",
     "@effect/ai-anthropic": "4.2.0",
     "@effect/ai-openai": "4.2.0",
     "@effect/ai-openai-compat": "4.2.0",
