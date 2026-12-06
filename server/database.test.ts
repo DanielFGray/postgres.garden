@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { type Context, Effect, Layer } from "effect";
+import { Effect, Layer } from "effect";
 import { OwnerPool } from "@danielfgray/stompbox/visitor";
 
 import { DatabaseLive } from "./database.js";
@@ -15,7 +15,7 @@ import { DatabaseLive } from "./database.js";
  */
 it.live("a service's OwnerPool.layer is the pool DatabaseLive builds", () =>
   Effect.gen(function* () {
-    const captured: Array<Context.Service.Shape<typeof OwnerPool>> = [];
+    const captured: Array<OwnerPool["Service"]> = [];
     const probe = Layer.effectDiscard(
       OwnerPool.use((pool) => Effect.sync(() => captured.push(pool))),
     ).pipe(Layer.provide(OwnerPool.layer));
