@@ -39,11 +39,17 @@ export const waitFor =
  * while Postgres is down.
  */
 export const OwnerPoolReady = Layer.effectDiscard(
-  OwnerPool.use((sql) => sql`select 1`).pipe(waitFor("postgres (DATABASE_URL)")),
+  OwnerPool.use((sql) => sql`select 1`).pipe(
+    waitFor("postgres (DATABASE_URL)"),
+    Effect.withTracerEnabled(false),
+  ),
 );
 
 export const ApiPoolReady = Layer.effectDiscard(
-  ApiPool.use((sql) => sql`select 1`).pipe(waitFor("postgres (AUTH_DATABASE_URL)")),
+  ApiPool.use((sql) => sql`select 1`).pipe(
+    waitFor("postgres (AUTH_DATABASE_URL)"),
+    Effect.withTracerEnabled(false),
+  ),
 );
 
 export const PostgresReady = Layer.mergeAll(OwnerPoolReady, ApiPoolReady);

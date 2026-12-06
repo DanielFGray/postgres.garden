@@ -20,6 +20,7 @@ import type { SqlClient } from "effect/sql/SqlClient";
 import { Worker } from "../worker/worker.js";
 import { ApiPool, OwnerPool } from "@danielfgray/stompbox/visitor";
 import { DatabaseLive } from "./database.js";
+import { PostgresReady } from "./dependencies.js";
 import { HealthLive } from "./health.js";
 import { TestValkeyLive } from "./test/valkey.js";
 import { requestProbe } from "./test/probeServer.js";
@@ -166,6 +167,19 @@ const getHealth = Effect.fn(function* ({
 }, Effect.scoped);
 
 suite("/healthz", () => {
+  it.live("does not trace Postgres readiness queries", () =>
+    Effect.gen(function* () {
+      const context = yield* Layer.build(DatabaseLive);
+      const spans: Array<string> = [];
+      yield* Layer.build(
+        PostgresReady.pipe(
+          Layer.fresh,
+          Layer.provide(Layer.succeed(Tracer.Tracer, recordingTracer(spans))),
+        ),
+      ).pipe(Effect.provide(context));
+      expect(spans).toEqual([]);
+    }).pipe(Effect.scoped),
+  );
   it.live(
     "answers 200 with the commit, and logs and traces nothing, when every dependency answers",
     () =>

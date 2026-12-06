@@ -30,7 +30,7 @@ export type Queries<Tables> = ReturnType<typeof ownerDb<Tables>>;
  * it opens later creates its root `sql.connect` span under that context. A pool
  * built under the server's tracer would therefore trace a fresh connection
  * opened while serving `/healthz`, which must not be traced. Disabling tracing
- * on the build covers the readiness check and every later connection.
+ * on the build covers connections opened during readiness and later requests.
  *
  * `fromBuildMemo` keeps the layer in the caller's memoization map, so a service
  * that provides the same pool layer by name shares this instance rather than
