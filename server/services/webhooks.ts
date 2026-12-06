@@ -1,7 +1,9 @@
 import { Config, Context, Effect, Layer, Option, Redacted, Schema as S } from "effect";
 import { HttpServerRequest } from "effect/http";
 import { sql } from "kysely";
-import { PgRootDB, queriesOn, type DB } from "../db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../database.js";
 import { recordWebhook } from "../metrics.js";
 
 class WebhookNotConfiguredError extends S.TaggedError<
@@ -28,7 +30,8 @@ class WebhookVerificationError extends S.TaggedError<
 export class Webhooks extends Context.Service<Webhooks>()("postgres-garden/webhooks", {
   make: Effect.gen(function* () {
     const webhookSecret = yield* Config.option(Config.Redacted("GITHUB_WEBHOOK_SECRET"));
-    const root = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
     return {
       handleGitHubSponsor: Effect.fn("Webhooks.handleGitHubSponsor")(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest;
@@ -99,7 +102,7 @@ export class Webhooks extends Context.Service<Webhooks>()("postgres-garden/webho
     } as const;
   }),
 }) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PgRootDB.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(OwnerPool.layer));
 }
 
 export { WebhookNotConfiguredError, WebhookVerificationError };

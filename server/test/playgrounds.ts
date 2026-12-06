@@ -2,7 +2,8 @@ import { Effect } from "effect";
 import * as S from "effect/Schema";
 import { sql } from "kysely";
 
-import { PgRootDB, queriesOn, type DB, type Queries } from "../db.js";
+import { ownerDb } from "@danielfgray/stompbox/visitor";
+import type { DB, Queries } from "../database.js";
 import { randomSuffix } from "../testSupport.js";
 
 /**
@@ -12,7 +13,7 @@ import { randomSuffix } from "../testSupport.js";
 export const withPlayground = <A, E, R>(use: (hash: string) => Effect.Effect<A, E, R>) =>
   Effect.gen(function* () {
     const hash = `pgtest${yield* randomSuffix}`;
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const db = ownerDb<DB>();
     yield* db.exec((k) =>
       k.insertInto("app_public.playgrounds").values({ hash, privacy: "public" }),
     );

@@ -3,8 +3,8 @@ import { ConfigProvider, Effect, Fiber, Layer, Ref } from "effect";
 import { Redis, RedisError, make as makeRedis } from "effect/persistence/Redis";
 import { TestClock } from "effect/testing";
 
-import { PgRootDB } from "./db.js";
-import { ValkeyReady } from "./dependencies.js";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import { OwnerPoolReady, ValkeyReady } from "./dependencies.js";
 
 /** A Redis whose every PING fails, as Valkey's does while it is down. */
 const redisDown = (pings: Ref.Ref<number>) =>
@@ -38,7 +38,7 @@ it.effect("fails with DependencyUnavailable after retrying a Valkey that never a
 
 it.effect("a Postgres pool fails with DependencyUnavailable when Postgres never answers", () =>
   Effect.gen(function* () {
-    const wait = yield* Layer.build(PgRootDB.layer).pipe(
+    const wait = yield* Layer.build(OwnerPoolReady.pipe(Layer.provide(OwnerPool.layer))).pipe(
       Effect.scoped,
       Effect.flip,
       // Port 1 refuses every connection at once.

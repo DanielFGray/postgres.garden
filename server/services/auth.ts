@@ -1,7 +1,9 @@
 import { Context, Effect, Layer, Option, Schema as S } from "effect";
 import { type Selectable, sql } from "kysely";
 import type { DatabaseError } from "@danielfgray/stompbox/db";
-import { PgRootDB, queriesOn, type DB } from "../db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../database.js";
 import type { AppPublicUsers } from "../../generated/db.js";
 import { UserRow } from "../rows.js";
 import { CurrentSession } from "../../shared/session.js";
@@ -27,7 +29,8 @@ const refusalCode = (error: DatabaseError) => Option.map(error.report, (report) 
  */
 export class Auth extends Context.Service<Auth>()("postgres-garden/auth", {
   make: Effect.gen(function* () {
-    const root = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
     const sessions = yield* Sessions;
     const cookies = yield* Cookies;
 

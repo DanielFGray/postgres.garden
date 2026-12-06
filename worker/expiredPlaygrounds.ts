@@ -1,7 +1,9 @@
 import { Context, Effect, Layer, Schema } from "effect";
 import { sql } from "kysely";
 
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../server/database.js";
 
 /**
  * Deletes the playgrounds with no account whose expiry has passed. The crontab
@@ -11,7 +13,8 @@ export class ExpiredPlaygrounds extends Context.Service<ExpiredPlaygrounds>()(
   "postgres-garden/expiredPlaygrounds",
   {
     make: Effect.gen(function* () {
-      const db = queriesOn<DB>(yield* PgRootDB);
+      const pool = yield* OwnerPool;
+      const db = runnerOn<DB, never>(Effect.succeed(pool));
       return {
         prune: Effect.fn("ExpiredPlaygrounds.prune")(function* () {
           const { deleted_count } = yield* db.one(
@@ -33,7 +36,7 @@ export class ExpiredPlaygrounds extends Context.Service<ExpiredPlaygrounds>()(
     }),
   },
 ) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PgRootDB.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(OwnerPool.layer));
 }
 
 /** A crontab job's payload holds only graphile's `_cron` field, which the job does not read. */

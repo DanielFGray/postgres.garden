@@ -2,17 +2,18 @@ import { expect, layer } from "@effect/vitest";
 import { Effect, Layer, Schema } from "effect";
 import { sql } from "kysely";
 
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { OwnerPool, ownerDb } from "@danielfgray/stompbox/visitor";
+import { type DB } from "../server/database.js";
 import { randomSuffix } from "../server/testSupport.js";
 import { ExpiredPlaygrounds } from "./expiredPlaygrounds.js";
 
-layer(Layer.provideMerge(ExpiredPlaygrounds.layer, PgRootDB.layer), {
+layer(Layer.provideMerge(ExpiredPlaygrounds.layer, OwnerPool.layer), {
   excludeTestServices: true,
   timeout: "30 seconds",
 })("ExpiredPlaygrounds", (it) => {
   it.effect("deletes a playground with no account past its expiry, and keeps the rest", () =>
     Effect.gen(function* () {
-      const db = queriesOn<DB>(yield* PgRootDB);
+      const db = ownerDb<DB>();
       const suffix = yield* randomSuffix;
       const expired = `expired_${suffix}`;
       const live = `live_${suffix}`;

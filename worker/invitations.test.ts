@@ -5,7 +5,8 @@ import { DateTime, Effect, Layer, Schema } from "effect";
 import { sql } from "kysely";
 
 import { rootUrl } from "../server/config.js";
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { OwnerPool, ownerDb } from "@danielfgray/stompbox/visitor";
+import { type DB } from "../server/database.js";
 import { RateLimiterMemory } from "../server/services/rateLimiter.js";
 import { createUser, randomSuffix, rawQuery } from "../server/testSupport.js";
 import { EmailDeliveryLive } from "./email/mailKinds.js";
@@ -18,7 +19,7 @@ import { Invitations } from "./invitations.js";
  */
 layer(
   Invitations.layer.pipe(
-    Layer.provideMerge(PgRootDB.layer),
+    Layer.provideMerge(OwnerPool.layer),
     Layer.provideMerge(EmailDeliveryLive),
     Layer.provideMerge(Mailer.layerCapture),
     Layer.provideMerge(MailCapture.layer),
@@ -48,7 +49,7 @@ layer(
   it.effect("mails a user at a verified address with no code in the link", () =>
     withOrganization((organizationId, name) =>
       Effect.gen(function* () {
-        const db = queriesOn<DB>(yield* PgRootDB);
+        const db = ownerDb<DB>();
         const user = yield* createUser(db, `inv_${name}`);
         const id = yield* insertInvitation(organizationId, { user_id: user.id });
         yield* runTask(id);
@@ -78,7 +79,7 @@ const sentTo = (address: string) =>
 
 /** Runs the invitation task as graphile-worker does, in the layer's context. */
 const runTask = Effect.fnUntraced(function* (id: string) {
-  const context = yield* Effect.context<EmailDelivery | Invitations>();
+  const context = yield* Effect.context<EmailDelivery | Invitations | OwnerPool>();
   const { load } = yield* Invitations;
   const task = invitationTask({
     job: "organization_invitations__send_invite",
@@ -107,7 +108,7 @@ const insertInvitation = Effect.fnUntraced(function* (
   organizationId: string,
   who: { readonly email: string; readonly code: string } | { readonly user_id: string },
 ) {
-  const db = queriesOn<DB>(yield* PgRootDB);
+  const db = ownerDb<DB>();
   const row = yield* db.one(Schema.Struct({ id: Schema.String }), (k) =>
     k
       .insertInto("app_public.organization_invitations")
@@ -122,7 +123,7 @@ const withOrganization = <A, E, R>(
   test: (organizationId: string, name: string) => Effect.Effect<A, E, R>,
 ) =>
   Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const db = ownerDb<DB>();
     const name = `inv_${yield* randomSuffix}`;
     const { id } = yield* db.one(Schema.Struct({ id: Schema.String }), (k) =>
       k.insertInto("app_public.organizations").values({ slug: name, name }).returning("id"),

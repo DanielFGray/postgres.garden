@@ -1,7 +1,9 @@
 import { Context, Effect, Layer, Option, Schema as S } from "effect";
 import { type Selectable, sql } from "kysely";
-import { PgRootDB, queriesOn, type DB } from "../db.js";
-import { requestDb } from "../requestDatabase.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../database.js";
+import { requestDb } from "../visitor.js";
 import type { AppPublicUserEmails as UserEmail } from "../../generated/db.js";
 import { UserEmailRow, UserRow } from "../rows.js";
 import type { UpdateProfilePayload } from "../../shared/api/users.js";
@@ -22,7 +24,8 @@ const Flag = S.NullOr(S.Boolean);
 
 export class Users extends Context.Service<Users>()("postgres-garden/users", {
   make: Effect.gen(function* () {
-    const root = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
     return {
       requestAccountDeletion: Effect.fn("Users.requestAccountDeletion")(function* (
         token: string | undefined,
@@ -201,5 +204,5 @@ export class Users extends Context.Service<Users>()("postgres-garden/users", {
     } as const;
   }),
 }) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PgRootDB.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(OwnerPool.layer));
 }

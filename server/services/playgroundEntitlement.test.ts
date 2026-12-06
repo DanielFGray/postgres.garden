@@ -16,7 +16,7 @@ import * as S from "effect/Schema";
 import { sql } from "kysely";
 import type { DatabaseError } from "@danielfgray/stompbox/db";
 import { CurrentSession, type SessionData } from "../../shared/session.js";
-import { DatabaseLive, type DB, type Queries } from "../db.js";
+import { DatabaseLive, type DB, type Queries } from "../database.js";
 import { asVisitor, createUser, deleteUser, randomSuffix, withRoot } from "../testSupport.js";
 import { dropPlayground } from "../test/playgrounds.js";
 

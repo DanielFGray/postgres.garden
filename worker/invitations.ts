@@ -1,7 +1,9 @@
 import type { LoadedInvitation } from "@danielfgray/stompbox/mail";
 import { Context, Effect, Layer, Option, Schema } from "effect";
 
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../server/database.js";
 
 /** The invitation's address or user, its code, and the organization's name. */
 const InvitationRow = Schema.Struct({
@@ -18,7 +20,8 @@ const InvitationRow = Schema.Struct({
  */
 export class Invitations extends Context.Service<Invitations>()("postgres-garden/invitations", {
   make: Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const db = runnerOn<DB, never>(Effect.succeed(pool));
 
     return {
       /**
@@ -71,5 +74,5 @@ export class Invitations extends Context.Service<Invitations>()("postgres-garden
     } as const;
   }),
 }) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PgRootDB.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(OwnerPool.layer));
 }

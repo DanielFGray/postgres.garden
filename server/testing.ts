@@ -17,7 +17,9 @@ import type { AppPublicUsers as User } from "../generated/db.js";
 import { Sessions, sessionKeyOf } from "./services/sessions.js";
 import { rateLimitKeyPrefix } from "./services/rateLimiter.js";
 import { Cookies } from "./services/cookies.js";
-import { PgRootDB, queriesOn, type DB } from "./db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "./database.js";
 import { UserRow } from "./rows.js";
 import { MailCapture, MailMessage } from "@danielfgray/stompbox/mail";
 
@@ -53,7 +55,8 @@ class Testing extends Context.Service<Testing>()("postgres-garden/testing", {
     if (yield* isProduction) {
       return yield* Effect.die("testing routes must not run in production");
     }
-    const root = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
     const sessions = yield* Sessions;
     const redis = yield* Redis;
     const sessionKey = yield* sessionKeyOf;

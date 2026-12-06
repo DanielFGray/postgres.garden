@@ -1,6 +1,5 @@
 import { expect, it, suite } from "@effect/vitest";
-import { Config, Effect, Layer, Schema as S } from "effect";
-import { toDatabaseError } from "@danielfgray/stompbox/db";
+import { Effect, Layer, Option, Schema as S } from "effect";
 import { HttpClientRequest } from "effect/http";
 import {
   HttpApi,
@@ -12,10 +11,12 @@ import {
 import { boundaryErrors } from "@danielfgray/stompbox/http";
 import { sql } from "kysely";
 
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool, RequestSession, Visitor, visitorDb } from "@danielfgray/stompbox/visitor";
 import { FailureBoundary } from "../shared/api/failureBoundary.js";
 import { refusals } from "../shared/errors.js";
 import { toHttpError } from "./databaseErrors.js";
-import { PgAuthDB, PgRootDB, queriesOn, type DB } from "./db.js";
+import { DatabaseLive, type DB } from "./database.js";
 import { FailureBoundaryLive } from "./failureBoundary.js";
 import { requestProbe } from "./test/probeServer.js";
 
@@ -72,10 +73,10 @@ const ProbeHandlers = HttpApiBuilder.group(
   ProbeApi,
   "probe",
   Effect.fnUntraced(function* (handlers) {
-    const root = queriesOn<DB>(yield* PgRootDB);
-    const auth = yield* PgAuthDB;
-    const authQueries = queriesOn<DB>(auth);
-    const visitor = yield* Config.String("DATABASE_VISITOR");
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
+    const visitor = yield* Visitor;
+    const visitorQueries = visitorDb<DB>();
     return handlers
       .handle(
         "raise",
@@ -90,23 +91,13 @@ const ProbeHandlers = HttpApiBuilder.group(
         "visitorInsert",
         Effect.fn("Probe.visitorInsert")(
           function* () {
-            yield* auth
-              .withTransaction(
-                authQueries
-                  .exec((k) =>
-                    k.selectNoFrom(sql<string>`set_config('role', ${visitor}, true)`.as("role")),
-                  )
-                  .pipe(
-                    Effect.andThen(
-                      authQueries.exec((k) =>
-                        k
-                          .insertInto("app_public.user_emails")
-                          .values({ email: "probe@example.com" }),
-                      ),
-                    ),
-                  ),
+            yield* visitor
+              .run(
+                visitorQueries.exec((k) =>
+                  k.insertInto("app_public.user_emails").values({ email: "probe@example.com" }),
+                ),
               )
-              .pipe(toDatabaseError);
+              .pipe(Effect.provideService(RequestSession, Option.none()));
           },
           Effect.catchTag("DatabaseError", toHttpError),
         ),
@@ -119,7 +110,7 @@ const request = (path: string) =>
     HttpApiBuilder.layer(ProbeApi).pipe(
       Layer.provide(ProbeHandlers),
       Layer.provide(FailureBoundaryLive),
-      Layer.provide(Layer.mergeAll(PgRootDB.layer, PgAuthDB.layer)),
+      Layer.provideMerge(DatabaseLive),
     ),
     HttpClientRequest.get(path),
   );

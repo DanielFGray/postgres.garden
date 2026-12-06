@@ -2,7 +2,7 @@
  * What the database-backed test suites share: a unique name, a user to own
  * rows, and a way to read back what an effect logged.
  *
- * Each suite seeds its own rows through `PgRootDB` and removes them again, so
+ * Each suite seeds its own rows through `OwnerPool` and removes them again, so
  * these helpers take the query runner of that pool rather than opening
  * anything themselves.
  */
@@ -10,8 +10,9 @@
 import { Effect, Logger, Random } from "effect";
 import * as S from "effect/Schema";
 import { type Compilable, type Kysely, type RawBuilder, sql } from "kysely";
-import { type DB, PgRootDB, type Queries, queriesOn } from "./db.js";
-import { requestDb, withAuthContext } from "./requestDatabase.js";
+import { ownerDb, OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB, Queries } from "./database.js";
+import { requestDb, withAuthContext } from "./visitor.js";
 import { CurrentSession, SessionUser } from "../shared/session.js";
 
 /** The user fields a session carries, as `app_public.users` returns them. */
@@ -24,7 +25,7 @@ export const randomSuffix = Random.nextIntBetween(0, 0xffffffff).pipe(
 
 /** Runs `use` with the query runner of the owner-role pool. */
 export const withRoot = <A, E, R>(use: (db: Queries<DB>) => Effect.Effect<A, E, R>) =>
-  PgRootDB.use((pool) => use(queriesOn<DB>(pool)));
+  OwnerPool.use(() => use(ownerDb<DB>()));
 
 /**
  * A raw statement as a query builder, for what Kysely's typed builder cannot

@@ -1,6 +1,8 @@
 import { Context, Effect, Layer, Match, Option, Schema } from "effect";
 
-import { PgRootDB, queriesOn, type DB } from "../server/db.js";
+import { runnerOn } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../server/database.js";
 
 /**
  * Gives a GitHub sponsor the sponsor role, and takes it back when the
@@ -12,7 +14,8 @@ import { PgRootDB, queriesOn, type DB } from "../server/db.js";
  */
 export class Sponsorship extends Context.Service<Sponsorship>()("postgres-garden/sponsorship", {
   make: Effect.gen(function* () {
-    const db = queriesOn<DB>(yield* PgRootDB);
+    const pool = yield* OwnerPool;
+    const db = runnerOn<DB, never>(Effect.succeed(pool));
 
     const setRole = (userId: string, from: "user" | "sponsor", to: "user" | "sponsor") =>
       db.exec((k) =>
@@ -58,7 +61,7 @@ export class Sponsorship extends Context.Service<Sponsorship>()("postgres-garden
     } as const;
   }),
 }) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PgRootDB.layer));
+  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(OwnerPool.layer));
 }
 
 /**

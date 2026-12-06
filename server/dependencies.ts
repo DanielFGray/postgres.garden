@@ -1,3 +1,4 @@
+import { ApiPool, OwnerPool } from "@danielfgray/stompbox/visitor";
 import { Duration, Effect, Layer, Schedule, Schema as S } from "effect";
 import { Redis } from "effect/persistence/Redis";
 
@@ -17,7 +18,7 @@ export class DependencyUnavailable extends S.TaggedError<
 /**
  * Retries `effect` until `dependency` answers, for about 78 s, and then fails
  * with DependencyUnavailable. Every hard dependency (both Postgres pools in
- * server/db.ts, and Valkey here) waits this way while its layer is built. The
+ * server/database.ts, and Valkey here) waits this way while its layer is built. The
  * server builds them before its listener and its worker (`ServerLive` in
  * server/runtime.ts), so while one is down the port stays closed, the deploy's
  * health check fails, and the platform keeps the old release.
@@ -30,6 +31,28 @@ export const waitFor =
       Effect.retry(retrySchedule()),
       Effect.mapError((cause) => new DependencyUnavailable({ dependency, cause })),
     );
+
+/**
+ * Builds once both Postgres pools answer a query (`waitFor`): the owner pool
+ * (`DATABASE_URL`) and the API login (`AUTH_DATABASE_URL`). The pools open no
+ * connection until their first query, so this is what keeps the port closed
+ * while Postgres is down.
+ */
+export const OwnerPoolReady = Layer.effectDiscard(
+  OwnerPool.use((sql) => sql`select 1`).pipe(
+    waitFor("postgres (DATABASE_URL)"),
+    Effect.withTracerEnabled(false),
+  ),
+);
+
+export const ApiPoolReady = Layer.effectDiscard(
+  ApiPool.use((sql) => sql`select 1`).pipe(
+    waitFor("postgres (AUTH_DATABASE_URL)"),
+    Effect.withTracerEnabled(false),
+  ),
+);
+
+export const PostgresReady = Layer.mergeAll(OwnerPoolReady, ApiPoolReady);
 
 /**
  * Builds once Valkey answers a PING (`waitFor`).

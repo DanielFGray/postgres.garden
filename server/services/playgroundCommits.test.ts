@@ -15,8 +15,9 @@ import {
 } from "effect";
 import { sql } from "kysely";
 import { CurrentSession } from "../../shared/session.js";
-import { DatabaseLive, PgRootDB, queriesOn, type DB } from "../db.js";
-import { withAuthContext } from "../requestDatabase.js";
+import { ownerDb } from "@danielfgray/stompbox/visitor";
+import { DatabaseLive, type DB } from "../database.js";
+import { withAuthContext } from "../visitor.js";
 import { Secrets } from "../secrets.js";
 import { createUser, deleteUser, randomSuffix, rawQuery, withRoot } from "../testSupport.js";
 import { dropPlayground, insertCommit, setHead, withPlayground } from "../test/playgrounds.js";
@@ -74,9 +75,8 @@ const save = (
 const refusalCode = (error: DatabaseError) => Option.map(error.report, (report) => report.code);
 
 /** A save that fails other than by the database refusing it is a broken test. */
-const refusedBy = (
-  error: DatabaseError | { readonly _tag: "NoSuchElementError" | "ServiceUnavailable" },
-) => (error._tag === "DatabaseError" ? Effect.succeed(error) : Effect.die(error));
+const refusedBy = (error: DatabaseError | { readonly _tag: "NoSuchElementError" }) =>
+  error._tag === "DatabaseError" ? Effect.succeed(error) : Effect.die(error);
 
 /**
  * How many lock requests wait. pg_stat_activity would name the waiting
@@ -167,21 +167,19 @@ layer(
             ),
           ),
         );
-        yield* PgRootDB.use((pool) =>
-          pool.withTransaction(
-            Effect.gen(function* () {
-              yield* queriesOn<DB>(pool).exec(
-                rawQuery(sql`lock table app_public.playground_commits in share mode`),
-              );
-              yield* Deferred.succeed(locked, undefined);
-              yield* locksWaiting.pipe(
-                Effect.repeat({
-                  until: (waiting) => waiting >= 5,
-                  schedule: Schedule.spaced(Duration.millis(10)),
-                }),
-              );
-            }),
-          ),
+        yield* ownerDb<DB>().withTransaction(
+          Effect.gen(function* () {
+            yield* ownerDb<DB>().exec(
+              rawQuery(sql`lock table app_public.playground_commits in share mode`),
+            );
+            yield* Deferred.succeed(locked, undefined);
+            yield* locksWaiting.pipe(
+              Effect.repeat({
+                until: (waiting) => waiting >= 5,
+                schedule: Schedule.spaced(Duration.millis(10)),
+              }),
+            );
+          }),
         );
         const results = yield* Fiber.join(racing);
 

@@ -16,7 +16,7 @@ import { TestValkeyLive } from "./valkey.js";
  * The HttpApi and the `/api/testing` routes, as the dev server serves them, on
  * `TestServer`, with an `HttpClient` aimed at them: requests take a path, such
  * as `/api/me`. The layer also provides the app's services and the Valkey
- * client, so a test reads the database through the same `PgRootDB` pool the
+ * client, so a test reads the database through the same owner pool the
  * API uses.
  *
  * `overrides` is built under the app, so a test can replace a service the app

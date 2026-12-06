@@ -2,8 +2,9 @@ import { NodeCrypto } from "@effect/platform-node";
 import { Config, Context, DateTime, Effect, Layer, Option, Record, Schema as S } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { Redis } from "effect/persistence/Redis";
-import { toDatabaseError } from "@danielfgray/stompbox/db";
-import { PgRootDB, queriesOn, type DB } from "../db.js";
+import { runnerOn, toDatabaseError } from "@danielfgray/stompbox/db";
+import { OwnerPool } from "@danielfgray/stompbox/visitor";
+import type { DB } from "../database.js";
 import { SessionUser, type SessionData } from "../../shared/session.js";
 import { UserRole } from "../../shared/schemas.js";
 import { Secrets, constantTimeEqual } from "../secrets.js";
@@ -52,8 +53,8 @@ const SessionUserRow = S.toType(SessionUser);
 
 export class Sessions extends Context.Service<Sessions>()("postgres-garden/sessions", {
   make: Effect.gen(function* () {
-    const pool = yield* PgRootDB;
-    const root = queriesOn<DB>(pool);
+    const pool = yield* OwnerPool;
+    const root = runnerOn<DB, never>(Effect.succeed(pool));
     const secureRandom = yield* SecureRandom.SecureRandom;
     const secrets = yield* Secrets;
     const redis = yield* Redis;
