@@ -18,7 +18,7 @@ export class DependencyUnavailable extends S.TaggedError<
 /**
  * Retries `effect` until `dependency` answers, for about 78 s, and then fails
  * with DependencyUnavailable. Every hard dependency (both Postgres pools in
- * server/db.ts, and Valkey here) waits this way while its layer is built. The
+ * server/database.ts, and Valkey here) waits this way while its layer is built. The
  * server builds them before its listener and its worker (`ServerLive` in
  * server/runtime.ts), so while one is down the port stays closed, the deploy's
  * health check fails, and the platform keeps the old release.
