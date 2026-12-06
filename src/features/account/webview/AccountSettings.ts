@@ -1,0 +1,149 @@
+// @entrypoint: the webview mounts this component into #root.
+import { Subscription, UiSchema, Command } from "effect/ui";
+import { Layer } from "effect";
+import { Html } from "effect/ui/html";
+import { Option, Schema, Stream } from "effect";
+import { InitState, SectionId } from "../types";
+import { AccountDeletedCmd } from "./commands";
+import { LoadAccounts, LoadEmails, LoadPasswordStatus, LoadProfile } from "./queries";
+import {
+  AddEmail,
+  EmailsSection,
+  MakePrimary,
+  RemoveEmail,
+  ReloadEmails,
+  ResendVerification,
+} from "./sections/EmailsSection";
+import {
+  ConfirmDelete,
+  DangerZoneEvents,
+  DangerZoneSection,
+  ReloadUsername,
+  RequestDelete,
+} from "./sections/DangerZoneSection";
+import {
+  LinkedAccountsSection,
+  ReloadAccounts,
+  UnlinkAccount,
+} from "./sections/LinkedAccountsSection";
+import { ProfileSection, ReloadProfile, SaveProfile } from "./sections/ProfileSection";
+import { ChangePassword, ReloadStatus, SecuritySection } from "./sections/SecuritySection";
+import { listenToHost } from "../../webview/bridge";
+
+export const PanelMessage = UiSchema.TaggedEnum({
+  SectionChanged: { section: SectionId },
+  InitState: { section: Schema.NullOr(SectionId), deleteToken: Schema.NullOr(Schema.String) },
+  AccountDeleted: {},
+});
+
+/**
+ * Maps one host message to a panel message. Anything the host sends that does
+ * not decode is dropped.
+ */
+const hostToPanel = (message: InitState): typeof PanelMessage.Type =>
+  PanelMessage.InitState({
+    section: Option.getOrNull(message.section),
+    deleteToken: Option.getOrNull(message.deleteToken),
+  });
+
+const fromHost = listenToHost(InitState).pipe(Stream.map(hostToPanel));
+
+const sectionNav: ReadonlyArray<{
+  readonly id: SectionId;
+  readonly label: string;
+  readonly icon: string;
+}> = [
+  { id: "profile", label: "Profile", icon: "codicon-account" },
+  { id: "emails", label: "Emails", icon: "codicon-mail" },
+  { id: "security", label: "Security", icon: "codicon-lock" },
+  { id: "linked-accounts", label: "Linked Accounts", icon: "codicon-link" },
+  { id: "danger-zone", label: "Danger Zone", icon: "codicon-warning" },
+];
+
+/**
+ * The account settings panel: it owns which section is open and the deletion
+ * token from an emailed link, and relays the host's `init-state` deep link.
+ * Each section is a child that unmounts on a switch.
+ */
+export const AccountSettings = Html.component({
+  name: "AccountSettings",
+  model: Schema.Struct({
+    section: SectionId,
+    deleteToken: Schema.NullOr(Schema.String),
+  }),
+  message: PanelMessage,
+}).make({
+  init: ($) => $.set({ section: "profile", deleteToken: null }),
+  update: ($, message) =>
+    PanelMessage.match(message, {
+      SectionChanged: ({ section }) => $.evolve({ section }),
+      InitState: ({ section, deleteToken }) =>
+        $.evolve({ section: section ?? "profile", deleteToken }),
+      AccountDeleted: () => $.run(AccountDeletedCmd.make().pipe(Command.asNoop)),
+    }),
+  subscriptions: () => [Subscription.make("account/host", fromHost)],
+  view: (h, model) => {
+    let panel = h.div
+      .class("settings-container")
+      .attr("data-pw", "account-settings-root")
+      .attr("data-pw-section", model.section);
+    panel = panel.children(
+      h.nav.class("settings-nav").children(
+        h.div.class("nav-header").children("Account Settings"),
+        ...sectionNav.map((section) =>
+          h.button
+            .class(`nav-item ${model.section === section.id ? "nav-item-active" : ""}`)
+            .attrs({ type: "button", "data-pw": `account-nav-${section.id}` })
+            .on("click", PanelMessage.SectionChanged({ section: section.id }))
+            .children(h.i.class(`codicon ${section.icon}`), h.span.children(section.label)),
+        ),
+      ),
+    );
+    switch (model.section) {
+      case "profile":
+        return panel.children(ProfileSection(h, { key: "profile" }));
+      case "emails":
+        return panel.children(EmailsSection(h, { key: "emails" }));
+      case "security":
+        return panel.children(SecuritySection(h, { key: "security" }));
+      case "linked-accounts":
+        return panel.children(LinkedAccountsSection(h, { key: "linked-accounts" }));
+      case "danger-zone":
+        return panel.children(
+          DangerZoneSection(h, {
+            key: "danger-zone",
+            props: { deleteToken: model.deleteToken },
+            onEmit: { Deleted: () => PanelMessage.AccountDeleted() },
+          }),
+        );
+    }
+  },
+});
+
+export const AccountCommandLayers = Layer.mergeAll(
+  AddEmail.layer,
+  MakePrimary.layer,
+  ResendVerification.layer,
+  RemoveEmail.layer,
+  ReloadEmails.layer,
+  ChangePassword.layer,
+  ReloadStatus.layer,
+  UnlinkAccount.layer,
+  ReloadAccounts.layer,
+  RequestDelete.layer,
+  ConfirmDelete.layer,
+  ReloadUsername.layer,
+  SaveProfile.layer,
+  ReloadProfile.layer,
+  AccountDeletedCmd.layer,
+);
+
+export const AccountQueryLayers = Layer.mergeAll(
+  LoadProfile.layer,
+  LoadEmails.layer,
+  LoadPasswordStatus.layer,
+  LoadAccounts.layer,
+);
+
+// Re-exported for the tests.
+export { DangerZoneEvents };

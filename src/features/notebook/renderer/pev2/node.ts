@@ -1,10 +1,17 @@
+// Vendored from pev2 (a Vue app, not Effect code): the Effect language
+// service's rules about globals do not apply to it.
+// @effect-diagnostics globalJson:off
+// @effect-diagnostics globalDate:off
+// @effect-diagnostics globalConsole:off
 // Composable for PlanNode and PlanNodeDetail components
 import _ from "lodash";
 import { computed, onBeforeMount, ref, watch } from "vue";
-import type { Node, Worker, ViewOptions } from "@/interfaces";
-import { BufferLocation, NodeProp, EstimateDirection, HighlightType } from "@/enums";
-import { blocks, cost, duration, factor, formatNodeProp, rows } from "@/filters";
-import { numberToColorHsl } from "@/services/color-service";
+import type { Node, Worker, ViewOptions } from "@parse/interfaces";
+import { BufferLocation, NodeProp, EstimateDirection, HighlightType } from "@parse/enums";
+import { blocks, cost, duration, factor, rows } from "@parse/formatters";
+import { REVERSE_STRATEGY_MAP } from "@parse/interfaces";
+import { formatNodeProp } from "@/filters";
+import { numberToColorHsl } from "@parse/color-service";
 import { store } from "@/store";
 
 export default function useNode(node: Node, viewOptions: ViewOptions) {
@@ -70,13 +77,28 @@ export default function useNode(node: Node, viewOptions: ViewOptions) {
 
   const nodeName = computed((): string => {
     let nodeName = isParallelAware.value ? "Parallel " : "";
-    nodeName += node[NodeProp.PARTIAL_MODE] ? node[NodeProp.PARTIAL_MODE] + " " : "";
+    nodeName += node[NodeProp.ASYNC_CAPABLE] ? "Async " : "";
     nodeName += node[NodeProp.NODE_TYPE];
+    if (node[NodeProp.STRATEGY]) {
+      // Hashed/Sorted/Mixed, the reverse of the raw strategy names
+      nodeName =
+        (REVERSE_STRATEGY_MAP[node[NodeProp.STRATEGY] as keyof typeof REVERSE_STRATEGY_MAP] || "") +
+        nodeName;
+    }
+    if (node[NodeProp.PARTIAL_MODE] && node[NodeProp.PARTIAL_MODE] != "Simple") {
+      nodeName = `${node[NodeProp.PARTIAL_MODE]} ${nodeName}`;
+    }
     if (node[NodeProp.SCAN_DIRECTION] && node[NodeProp.SCAN_DIRECTION] !== "Forward") {
       nodeName += " " + node[NodeProp.SCAN_DIRECTION];
     }
-    if (node[NodeProp.JOIN_TYPE]) {
-      nodeName = nodeName.replace("Join", `${node[NodeProp.JOIN_TYPE]} Join`);
+    if (node[NodeProp.JOIN_TYPE] && node[NodeProp.JOIN_TYPE] != "Inner") {
+      // Add the join type to the node name before the "Join" suffix
+      // Note: in the case of a Nested Loop, "Join" isn't part of the node type
+      // (hence the regexp)
+      nodeName = nodeName.replace(/(\s+Join)*$/, ` ${node[NodeProp.JOIN_TYPE]} Join`);
+    }
+    if (node[NodeProp.ASYNC_CAPABLE]) {
+      nodeName = `Async ${nodeName}`;
     }
     return nodeName;
   });
@@ -228,6 +250,18 @@ export default function useNode(node: Node, viewOptions: ViewOptions) {
 
   const isParallelAware = computed((): boolean => {
     return node[NodeProp.PARALLEL_AWARE];
+  });
+
+  const bucketsBatchesClass = computed(() => {
+    let c;
+    const i = node[NodeProp.HASH_BATCHES] as number;
+    if (i > 1) {
+      c = 3;
+    }
+    if (c) {
+      return "c-" + c;
+    }
+    return false;
   });
 
   const workersLaunchedCount = computed((): number => {
@@ -393,6 +427,10 @@ export default function useNode(node: Node, viewOptions: ViewOptions) {
     return !rowsIsFractional.value && hasSeveralLoops.value ? "~" : "";
   });
 
+  const approximativeTooltip = `<b>Value may not be accurate.</b><br />It couldn't be computed precisely because there are several loops and rows count is an average value.`;
+
+  const isApproximative = !rowsIsFractional.value && hasSeveralLoops.value;
+
   const buffersByLocationTooltip = computed(() => (location: BufferLocation): string => {
     let text = "";
     let hit;
@@ -469,8 +507,10 @@ export default function useNode(node: Node, viewOptions: ViewOptions) {
   }
 
   return {
+    approximativeTooltip,
     barColor,
     barWidth,
+    bucketsBatchesClass,
     buffersByLocationTooltip,
     buffersByMetricTooltip,
     costClass,
@@ -487,6 +527,7 @@ export default function useNode(node: Node, viewOptions: ViewOptions) {
     heapFetchesTooltip,
     highlightValue,
     indexRecheckTooltip,
+    isApproximative,
     isNeverExecuted,
     isParallelAware,
     localDirtiedPercent,

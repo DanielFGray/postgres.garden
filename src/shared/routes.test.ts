@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "@effect/vitest";
 import { buildPath, parseRoute } from "./routes";
 
 describe("pg.garden routes", () => {
@@ -27,5 +27,11 @@ describe("pg.garden routes", () => {
     expect(buildPath({ type: "commit", playgroundHash: "pg-1", commitId: "c-2" })).toBe(
       "/playgrounds/pg-1/commits/c-2",
     );
+  });
+
+  test("a hash stays one path segment, whatever it holds", () => {
+    const path = buildPath({ type: "playground", playgroundHash: "../settings" });
+    expect(new URL(path, "http://localhost").pathname).toBe("/playgrounds/..%2Fsettings");
+    expect(parseRoute(path)).toEqual({ type: "playground", playgroundHash: "..%2Fsettings" });
   });
 });

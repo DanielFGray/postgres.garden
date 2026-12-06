@@ -1,9 +1,7 @@
 import { defineConfig } from "vite";
 import { resolve } from "path";
-import solid from "@solidjs/vite-plugin";
 
 export default defineConfig({
-  plugins: [solid()],
   resolve: {
     alias: {
       lib: resolve(__dirname, "lib"),
@@ -12,12 +10,12 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
-        "playground-view": resolve(__dirname, "src/features/playground/webview/view/index.tsx"),
-        "playground-panel": resolve(__dirname, "src/features/playground/webview/panel/index.tsx"),
-        "erd-viewer": resolve(__dirname, "src/features/erd/webview/entry.tsx"),
-        "account-settings": resolve(__dirname, "src/features/account/webview/index.tsx"),
-        "auth-panel": resolve(__dirname, "src/features/auth-panel/webview/index.tsx"),
-        "feedback-panel": resolve(__dirname, "src/features/feedback/webview/index.tsx"),
+        "playground-view": resolve(__dirname, "src/features/playground/webview/view/index.ts"),
+        "playground-panel": resolve(__dirname, "src/features/playground/webview/panel/index.ts"),
+        "erd-viewer": resolve(__dirname, "src/features/erd/webview/index.ts"),
+        "account-settings": resolve(__dirname, "src/features/account/webview/index.ts"),
+        "auth-panel": resolve(__dirname, "src/features/auth-panel/webview/index.ts"),
+        "feedback-panel": resolve(__dirname, "src/features/feedback/webview/index.ts"),
       },
       formats: ["es"],
       fileName: (format, entryName) => `${entryName}.js`,

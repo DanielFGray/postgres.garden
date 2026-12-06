@@ -54,8 +54,10 @@ const buildApiCaller = Effect.fnUntraced(function* (options: {
  * one refusal differently.
  *
  * The workbench provides `ApiCaller.layer`. A sandboxed webview cannot use
- * `fetch`, so it provides `ApiCaller.layerWebview` over a transport that relays each
+ * `fetch`, so it provides `ApiCaller.layerTransport` over a transport that relays each
  * request through the extension host (`features/webview/relayTransport.ts`).
+ * The server renders a page with `ApiCaller.layerTransport` over its in-process
+ * client (`server/inProcessApi.ts`).
  * Both sides get the same client, so both decode the server's answer with the
  * contract instead of trusting a shape they wrote by hand.
  */
@@ -78,7 +80,7 @@ export class ApiCaller extends Context.Service<ApiCaller, ApiCallerService>()(
   static readonly layer = Layer.effect(this, this.make);
 
   /** Calls over `options.transport`, attributed to `options.feature`. */
-  static readonly layerWebview = (options: {
+  static readonly layerTransport = (options: {
     readonly baseUrl: string;
     readonly transport: Layer.Layer<HttpClient.HttpClient>;
     readonly feature: string;

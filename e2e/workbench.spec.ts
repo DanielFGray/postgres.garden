@@ -136,6 +136,27 @@ test.describe("workbench basics", () => {
     await expect(authStatusItem(page)).toContainText(username, { timeout: 15_000 });
   });
 
+  test("panel-level sign-in errors sit in the form's column, not beside it", async ({ page }) => {
+    const auth = await openSignInPanel(page);
+    await expect(auth.locator('[data-pw="login-form"]')).toBeVisible();
+
+    // The host reports a failed GitHub sign-in; its banner is a sibling of the
+    // view inside the flex container, so this pins the column layout.
+    await auth.evaluate(() => {
+      window.postMessage({ type: "github-error", message: "Popup blocked" }, "*");
+    });
+    const banner = auth.locator('[data-pw="github-auth-error"]');
+    await expect(banner).toBeVisible();
+
+    const form = await auth.locator('[data-pw="login-form"]').boundingBox();
+    const error = await banner.boundingBox();
+    expect(error).toBeTruthy();
+    expect(form).toBeTruthy();
+    expect(error!.y).toBeLessThan(form!.y); // stacked above, not beside
+    expect(error!.x).toBeCloseTo(form!.x, -1); // same column
+    expect(error!.width).toBeCloseTo(form!.width, -1);
+  });
+
   test("can request reset link then reset password and log in", async ({ page, request }) => {
     const username = `test_${Date.now().toString(36)}`;
     const oldPassword = "OldPassword123!";

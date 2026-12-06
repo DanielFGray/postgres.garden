@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { JIT } from "@/interfaces";
+import type { JIT } from "@/parse/interfaces";
 interface Props {
   jit: JIT;
 }

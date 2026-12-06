@@ -1,18 +1,25 @@
 <script lang="ts" setup>
 import _ from "lodash";
 import { computed, ref } from "vue";
-import type { ITrigger, Node } from "@/interfaces";
-import { HelpService } from "@/services/help-service";
-import { duration, durationClass } from "@/filters";
+import type { ITrigger, Node } from "@/parse/interfaces";
+import { HelpService } from "@/parse/help-service";
+import { duration, durationClass } from "@/parse/formatters";
 import { directive as vTippy } from "vue-tippy";
-import { NodeProp } from "../enums";
-import { formatNodeProp } from "@/filters";
+import { NodeProp } from "@/parse/enums";
+import { formatNodeProp, kilobytes } from "@/filters";
+import { getUnaccountedTime } from "@/parse/unaccounted-time";
 import JitDetails from "@/components/JitDetails.vue";
-import IoTooltip from "@/components/tooltip/IoTooltip.vue";
+import BuffersDetail from "@/components/BuffersDetail.vue";
+import IoTable from "@/components/IoTable.vue";
 import { store } from "@/store";
 
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-import { faCaretDown, faInfoCircle } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCaretDown,
+  faExclamationTriangle,
+  faInfoCircle,
+} from "@fortawesome/free-solid-svg-icons";
+import type { IPlanning, ISerialization } from "@/parse/interfaces";
 
 const helpService = new HelpService();
 const getHelpMessage = helpService.getHelpMessage;
@@ -20,6 +27,8 @@ const showSettings = ref<boolean>(false);
 const showTriggers = ref<boolean>(false);
 const showJitDetails = ref<boolean>(false);
 const showIO = ref<boolean>(false);
+const showPlanningDetails = ref<boolean>(false);
+const showSerializationDetails = ref<boolean>(false);
 
 const planningTimeClass = (percent: number) => {
   let c = NaN;
@@ -73,6 +82,63 @@ function hasParallelChildren(node: Node) {
     return Array.isArray(a.Plans) && a.Plans.some(iter);
   });
 }
+
+const unaccountedTime = computed(() => getUnaccountedTime(store.stats, store.plan?.content.Plan));
+const unaccountedTimeHint = computed((): string | undefined => {
+  if (!unaccountedTime.value) {
+    return undefined;
+  }
+  return `${getHelpMessage("unaccounted time")}<br/>
+    <b>${duration(unaccountedTime.value.time)}</b>
+    (${_.round(unaccountedTime.value.percent)}% of the execution time)`;
+});
+const hasPlanningDetails = computed((): boolean => store.stats.planning !== undefined);
+const shouldShowPlanningBuffers = computed((): boolean => {
+  if (!store.stats.planning) {
+    return false;
+  }
+  const properties: (keyof IPlanning)[] = [
+    NodeProp.SHARED_HIT_BLOCKS,
+    NodeProp.SHARED_READ_BLOCKS,
+    NodeProp.SHARED_DIRTIED_BLOCKS,
+    NodeProp.SHARED_WRITTEN_BLOCKS,
+    NodeProp.TEMP_READ_BLOCKS,
+    NodeProp.TEMP_WRITTEN_BLOCKS,
+    NodeProp.LOCAL_HIT_BLOCKS,
+    NodeProp.LOCAL_READ_BLOCKS,
+    NodeProp.LOCAL_DIRTIED_BLOCKS,
+    NodeProp.LOCAL_WRITTEN_BLOCKS,
+  ] as (keyof IPlanning)[];
+  const values = _.map(properties, (property) => {
+    const value = store.stats.planning?.[property];
+    return _.isNaN(value) ? 0 : value;
+  });
+  const sum = _.sum(values);
+  return sum > 0;
+});
+const shouldShowSerializationBuffers = computed((): boolean => {
+  if (!store.stats.serialization) {
+    return false;
+  }
+  const properties: (keyof ISerialization)[] = [
+    NodeProp.SHARED_HIT_BLOCKS,
+    NodeProp.SHARED_READ_BLOCKS,
+    NodeProp.SHARED_DIRTIED_BLOCKS,
+    NodeProp.SHARED_WRITTEN_BLOCKS,
+    NodeProp.TEMP_READ_BLOCKS,
+    NodeProp.TEMP_WRITTEN_BLOCKS,
+    NodeProp.LOCAL_HIT_BLOCKS,
+    NodeProp.LOCAL_READ_BLOCKS,
+    NodeProp.LOCAL_DIRTIED_BLOCKS,
+    NodeProp.LOCAL_WRITTEN_BLOCKS,
+  ] as (keyof ISerialization)[];
+  const values = _.map(properties, (property) => {
+    const value = store.stats.serialization?.[property];
+    return _.isNaN(value) ? 0 : value;
+  });
+  const sum = _.sum(values);
+  return sum > 0;
+});
 </script>
 
 <template>
@@ -94,10 +160,16 @@ function hasParallelChildren(node: Node) {
       </template>
       <template v-else>
         <span class="stat-value" v-html="duration(store.stats.executionTime)"></span>
+        <FontAwesomeIcon
+          v-if="unaccountedTimeHint"
+          :icon="faExclamationTriangle"
+          class="cursor-help text-warning ms-1"
+          v-tippy="{ content: unaccountedTimeHint, allowHTML: true }"
+        ></FontAwesomeIcon>
       </template>
     </div>
-    <div class="d-inline-block border-start px-2">
-      Planning time:
+    <div class="d-inline-block border-start px-2 position-relative">
+      Planning:
       <template v-if="!store.stats.planningTime">
         <span class="text-body-tertiary">
           N/A
@@ -121,6 +193,84 @@ function hasParallelChildren(node: Node) {
           ></span>
         </span>
       </template>
+      <button
+        @click.prevent="showPlanningDetails = !showPlanningDetails"
+        v-if="hasPlanningDetails"
+        class="bg-transparent border-0 p-0 m-0 ps-1"
+      >
+        <FontAwesomeIcon :icon="faCaretDown" class="text-body-tertiary"></FontAwesomeIcon>
+      </button>
+      <div class="stat-dropdown-container start-0" v-if="showPlanningDetails && hasPlanningDetails">
+        <button
+          class="btn btn-xs btn-close float-end"
+          v-on:click="showPlanningDetails = false"
+        ></button>
+        <h3>Planning</h3>
+        <div>
+          <b>Time:</b>
+          <span>{{ duration(store.stats.planningTime) }}</span>
+        </div>
+        <template v-if="store.stats.planning">
+          <div v-if="shouldShowPlanningBuffers">
+            <BuffersDetail :object="store.stats.planning" />
+          </div>
+          <IoTable :object="store.stats.planning" class="mb-0" />
+        </template>
+        <div
+          v-if="
+            store.stats.planning?.[NodeProp.MEMORY_USED] ||
+            store.stats.planning?.[NodeProp.MEMORY_ALLOCATED]
+          "
+          class="mt-2"
+        >
+          <b>Memory:</b>
+          <ul class="mb-0">
+            <li>used: {{ kilobytes(store.stats.planning?.[NodeProp.MEMORY_USED]) }}</li>
+            <li>allocated: {{ kilobytes(store.stats.planning?.[NodeProp.MEMORY_ALLOCATED]) }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div
+      class="d-inline-block border-start px-2 position-relative"
+      v-if="store.stats.serialization"
+    >
+      Serialization:
+      <span class="stat-value">
+        <span
+          :class="
+            'mb-0 p-0 px-1 alert ' +
+            planningTimeClass(
+              (store.stats.serialization.Time / (store.stats.executionTime as number)) * 100,
+            )
+          "
+          v-html="duration(store.stats.serialization.Time)"
+        ></span>
+      </span>
+      <button
+        @click.prevent="showSerializationDetails = !showSerializationDetails"
+        class="bg-transparent border-0 p-0 m-0 ps-1"
+      >
+        <FontAwesomeIcon :icon="faCaretDown" class="text-body-tertiary"></FontAwesomeIcon>
+      </button>
+      <div class="stat-dropdown-container" v-if="showSerializationDetails">
+        <button
+          class="btn btn-xs btn-close float-end"
+          v-on:click="showSerializationDetails = false"
+        ></button>
+        <h3>Serialization</h3>
+        <div>
+          <b>Time:</b>
+          <span>{{ duration(store.stats.serialization.Time) }}</span>
+        </div>
+        <div>
+          <b>Output Volume: </b>
+          <span>{{ kilobytes(store.stats.serialization["Output Volume"]) }}</span>
+        </div>
+        <div v-if="shouldShowSerializationBuffers">
+          <BuffersDetail :object="store.stats.serialization" />
+        </div>
+      </div>
     </div>
     <div
       class="d-inline-block border-start px-2 position-relative"
@@ -239,7 +389,7 @@ function hasParallelChildren(node: Node) {
       </button>
       <div class="stat-dropdown-container text-start" v-if="showIO">
         <button class="btn btn-xs btn-close float-end" v-on:click="showIO = false"></button>
-        <IoTooltip :node="store.plan?.content.Plan" class="mb-0" />
+        <IoTable :object="store.plan?.content.Plan" class="mb-0" />
       </div>
     </div>
   </div>

@@ -2,9 +2,9 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { Context, Effect, ManagedRuntime, Match, Option } from "effect";
+import { Effect, Match, Option } from "effect";
 import * as S from "effect/Schema";
-import { ApiCaller, type PgGardenClient } from "../../httpapi-client";
+import { ApiCaller } from "../../httpapi-client";
 import {
   RelayMethod,
   RelayRequest,
@@ -12,29 +12,20 @@ import {
   RelayResponse,
 } from "./relayProtocol";
 
-declare function acquireVsCodeApi(): { postMessage(message: unknown): void };
-
 /**
  * The duplex message channel a webview shares with the extension host.
  *
- * In a webview it is the VSCode API paired with `window` message events. Naming
- * it lets a test drive the transport below against the real host handler, which
+ * In a webview it is `HostChannel`'s VS Code API channel. Naming the shape
+ * lets a test drive the transport below against the real host handler, which
  * is the only way the relay's correctness can be checked without a browser.
  */
 export type RelayChannel<Encoded> = {
   readonly post: (message: Encoded | RelayRequestEncoded) => void;
-  /** Handed every message the host sends. The one boundary decode is inside. */
-  readonly subscribe: (handler: (message: unknown) => void) => void;
-};
-
-/** The channel a real webview runs on. */
-export const vsCodeChannel = <Encoded>(): RelayChannel<Encoded> => {
-  const vscode = acquireVsCodeApi();
-  return {
-    post: (message) => vscode.postMessage(message),
-    subscribe: (handler) =>
-      window.addEventListener("message", (event: MessageEvent) => handler(event.data)),
-  };
+  /**
+   * Handed every message the host sends. The one boundary decode is inside.
+   * Returns the remover, so the caller can scope the listener's life.
+   */
+  readonly subscribe: (handler: (message: unknown) => void) => () => void;
 };
 
 /**
@@ -56,18 +47,7 @@ const relayTimeout = "15 seconds";
  * calls, their arguments and their results all coming from the contract.
  */
 export const makeRelayTransport = <Encoded>(channel: RelayChannel<Encoded>) => {
-  const pending = new Map<string, (response: RelayResponse) => void>();
   let nextRequestId = 0;
-
-  // The host answers on the same channel the webview's own messages arrive on,
-  // so anything that is not a reply belongs to the feature and is left to its
-  // own listener. A reply that does not decode leaves its call to time out,
-  // which surfaces as a failure rather than as silence.
-  channel.subscribe((message) => {
-    Option.map(S.decodeUnknownOption(RelayResponse)(message), (response) => {
-      Option.map(Option.fromNullishOr(pending.get(response.id)), (resolve) => resolve(response));
-    });
-  });
 
   return HttpClient.layerMergedContext(
     Effect.succeed(
@@ -118,17 +98,23 @@ export const makeRelayTransport = <Encoded>(channel: RelayChannel<Encoded>) => {
             }),
           ).pipe(Effect.mapError(encodeFailed));
 
+          // One listener per in-flight request. It resolves its own reply,
+          // removes itself when the reply lands, and the callback's cleanup
+          // removes it on timeout or interruption. The host answers on the
+          // same channel the webview's own messages arrive on, so a reply that
+          // does not decode leaves its call to time out, which surfaces as a
+          // failure rather than as silence.
           const response = yield* Effect.callback<RelayResponse>((resume) => {
-            pending.set(id, (reply) => {
-              // The cleanup below runs only on interruption, so a reply that
-              // arrives normally has to drop its own entry.
-              pending.delete(id);
-              resume(Effect.succeed(reply));
-            });
+            let removeListener: () => void = () => {};
+            removeListener = channel.subscribe((wire) =>
+              Option.map(S.decodeUnknownOption(RelayResponse)(wire), (reply) => {
+                if (reply.id !== id) return;
+                removeListener();
+                resume(Effect.succeed(reply));
+              }),
+            );
             channel.post(message);
-            return Effect.sync(() => {
-              pending.delete(id);
-            });
+            return Effect.sync(removeListener);
           }).pipe(
             Effect.timeoutOrElse({
               duration: relayTimeout,
@@ -176,35 +162,17 @@ export const makeRelayTransport = <Encoded>(channel: RelayChannel<Encoded>) => {
   );
 };
 
-/** Gives a sandboxed webview the same typed API client the workbench uses. */
-export const createWebviewApiClient = <Message, Encoded>(options: {
+/**
+ * The `ApiCaller` layer a webview mounts with: every call crosses the channel
+ * as a relay request and the host makes it with the visitor's session. Built
+ * where the channel lives, so the reply listener is scoped to the layer.
+ */
+export const webviewApiCaller = <Encoded>(options: {
   readonly feature: string;
-  /** Every message this webview may send the host, so `postMessage` is typed. */
-  readonly messages: S.Codec<Message, Encoded>;
   readonly channel: RelayChannel<Encoded>;
-}) => {
-  // A webview has no layer graph of its own. The runtime builds the caller once,
-  // on the first call, and keeps it for the webview's lifetime.
-  const caller = ManagedRuntime.make(
-    ApiCaller.layerWebview({
-      baseUrl: relayBaseUrl,
-      transport: makeRelayTransport(options.channel),
-      feature: options.feature,
-    }),
-  );
-
-  return {
-    /** Makes one call against the contract, attributed to a named UI action. */
-    apiCall: <A, E>(action: string, run: (api: PgGardenClient) => Effect.Effect<A, E>) =>
-      caller.contextEffect.pipe(
-        Effect.flatMap((context) => Context.get(context, ApiCaller).call(action, run)),
-      ),
-    /** Sends one of the feature's own messages to the extension host. */
-    postMessage: (message: Message) =>
-      S.encodeEffect(options.messages)(message).pipe(
-        Effect.map((encoded) => {
-          options.channel.post(encoded);
-        }),
-      ),
-  };
-};
+}) =>
+  ApiCaller.layerTransport({
+    baseUrl: relayBaseUrl,
+    transport: makeRelayTransport(options.channel),
+    feature: options.feature,
+  });

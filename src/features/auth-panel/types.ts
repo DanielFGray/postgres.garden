@@ -1,9 +1,6 @@
 import * as S from "effect/Schema";
 import { RelayRequest } from "../webview/relayProtocol";
-
-export class Initialized extends S.Class<Initialized, { readonly brand: unique symbol }>(
-  "Initialized",
-)({ type: S.Literal("initialized") }) {}
+import { WebviewInitialized } from "../webview/webviewProtocol";
 
 /** GitHub sign-in navigates the top-level window, so the host starts it, not an API call. */
 export class GitHubSignIn extends S.Class<GitHubSignIn, { readonly brand: unique symbol }>(
@@ -15,7 +12,12 @@ export class AuthComplete extends S.Class<AuthComplete, { readonly brand: unique
 )({ type: S.Literal("auth-complete"), username: S.String }) {}
 
 /** Webview → Extension host messages */
-export const AuthWebviewMessage = S.Union([Initialized, GitHubSignIn, AuthComplete, RelayRequest]);
+export const AuthWebviewMessage = S.Union([
+  WebviewInitialized,
+  GitHubSignIn,
+  AuthComplete,
+  RelayRequest,
+]);
 
 export const ViewId = S.Literals([
   "login",

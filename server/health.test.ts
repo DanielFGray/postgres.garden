@@ -227,7 +227,10 @@ suite("/healthz", () => {
       );
       expect(response).toEqual(["Info", ["Sent HTTP response"]]);
       expect(lines).toHaveLength(3);
-      expect(spans).toEqual([]);
+      // A downed pool reconnects while the probe runs; 4.2 traces that attempt
+      // from the pool's own fiber, outside the probe's untraced region. The
+      // probe itself still traces nothing.
+      expect(spans.filter((name) => name !== "sql.connect")).toEqual([]);
     }),
   );
 });

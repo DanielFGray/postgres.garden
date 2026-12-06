@@ -22,7 +22,7 @@ Add a **parallel execution path** — a new `REAL_PG_EXECUTE` command that sends
 
 - `getBackend()` / `setBackend()` / `toggleBackend()` — reads/writes localStorage
 - `onDidChangeBackend` event emitter for status bar updates
-- `isRealPostgresAvailable()` — checks `window.__INITIAL_DATA__.user.role` for premium roles
+- `isRealPostgresAvailable()` — checks the role of the signed-in user in the page state (`InitialPage`) for premium roles
 
 ### `src/features/realPostgres.ts` — Client-side service
 

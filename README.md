@@ -17,7 +17,8 @@ A browser-based PostgreSQL development environment built on a full VSCode workbe
 - **Database**: PostgreSQL 17, managed via [Kysely](https://kysely.dev) query builder + [Graphile Migrate](https://github.com/graphile/migrate)
 - **Cache**: [Valkey](https://valkey.io) (Redis-compatible)
 - **Background jobs**: [Graphile Worker](https://github.com/graphile/worker)
-- **Notebook renderer**: Solid, plus the vendored Vue [pev2](https://github.com/dalibo/pev2) plan visualizer (Shadow DOM, Vite lib mode)
+- **UI**: [Effect UI](https://ui.effect.website/) for the app shell, the webviews and the notebook renderer
+- **Notebook renderer**: Effect UI, plus the vendored Vue [pev2](https://github.com/dalibo/pev2) plan visualizer (Shadow DOM, Vite lib mode)
 
 ## Prerequisites
 
@@ -49,6 +50,8 @@ or the notebook renderer, run its build again; after you edit
 tests when you want them.
 
 The dev server starts at `http://localhost:3010`, the `PORT` that `bun run init` writes to `.env`.
+
+Mail stays in memory on the dev server (`MAIL_PROVIDER=capture` in the generated `.env`): no message leaves the machine, and `GET /api/testing/mailTo?to=<address>` returns what was sent, links included. Set `MAIL_PROVIDER=ethereal` to preview rendered mail at ethereal.email instead; the e2e suite refuses to run against it.
 
 ### What `bun run init` does
 
@@ -103,7 +106,7 @@ src/
   setup.*.ts        VSCode service overrides
   features/         Feature modules (auth, notebooks, playground, etc.)
     notebook/
-      renderer/     Solid notebook renderer (Shadow DOM)
+      renderer/     Effect UI notebook renderer (Shadow DOM)
 worker/             Graphile Worker tasks, crontab, mail; the server runs them
 migrations/         Graphile Migrate SQL migrations
 scripts/            Setup and build scripts

@@ -1,11 +1,7 @@
 import { Struct } from "effect";
 import * as S from "effect/Schema";
 import { FeedbackCategory } from "../../../shared/api/feedback.js";
-
-/** Webview → Extension host messages */
-export class Initialized extends S.Class<Initialized, { readonly brand: unique symbol }>(
-  "Initialized",
-)({ type: S.Literal("initialized") }) {}
+import { WebviewInitialized } from "../webview/webviewProtocol";
 
 /**
  * One filled-in form, as the webview sends it. The page URL, the app version
@@ -22,7 +18,7 @@ export class FeedbackSubmit extends S.Class<FeedbackSubmit, { readonly brand: un
   honeypot: S.optional(S.String),
 }) {}
 
-export const FeedbackWebviewMessage = S.Union([Initialized, FeedbackSubmit]);
+export const FeedbackWebviewMessage = S.Union([WebviewInitialized, FeedbackSubmit]);
 
 /** Extension host → Webview messages */
 export class SubmitAccepted extends S.Class<SubmitAccepted, { readonly brand: unique symbol }>(

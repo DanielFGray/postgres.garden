@@ -9,9 +9,11 @@ body {
   height: 100vh;
 }
 
-/* Container */
+/* Container — a column so a panel-level error stacks above the form in the
+   same column instead of sitting beside it */
 .auth-container {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
@@ -77,11 +79,15 @@ body {
   outline-offset: -1px;
 }
 
-/* Error */
+/* Error — full column width: inside a form it fills the form; at panel level
+   the max-width keeps it aligned with the 360px form column */
 .auth-error {
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
   padding: 10px 12px;
   background: var(--vscode-inputValidation-errorBackground);
   border: 1px solid var(--vscode-inputValidation-errorBorder);

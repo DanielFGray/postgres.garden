@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import _ from "lodash";
 import { computed } from "vue";
-import type { Node, StatsTableItemType } from "@/interfaces";
-import { NodeProp, SortDirection } from "@/enums";
+import type { Node, StatsTableItemType } from "@/parse/interfaces";
+import { NodeProp, SortDirection } from "@/parse/enums";
 import SortedTable from "@/components/SortedTable.vue";
 import SortLink from "@/components/SortLink.vue";
 import StatsTableItem from "@/components/StatsTableItem.vue";

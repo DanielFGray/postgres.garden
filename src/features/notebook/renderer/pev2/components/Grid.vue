@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import _ from "lodash";
 import { computed, onMounted } from "vue";
-import type { Node } from "@/interfaces";
+import type { Node } from "@/parse/interfaces";
 import GridRow from "@/components/GridRow.vue";
-import { NodeProp } from "../enums";
+import { NodeProp } from "@/parse/enums";
 import LevelDivider from "@/components/LevelDivider.vue";
 import { store } from "@/store";
 import type { FlattenedPlanNode } from "@/store";

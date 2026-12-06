@@ -7,8 +7,6 @@
     "lib": ["ESNext", "DOM"],
     "types": ["node", "bun"],
     "moduleResolution": "bundler",
-    "jsx": "preserve",
-    "jsxImportSource": "@solidjs/web",
     "strict": true,
     "exactOptionalPropertyTypes": true,
     "sourceMap": true,
@@ -26,7 +24,9 @@
     "preserveSymlinks": true,
     "paths": {
       "lib/*": ["./lib/*"],
-      "generated/*": ["./generated/*"]
+      "generated/*": ["./generated/*"],
+      "@/*": ["./src/features/notebook/renderer/pev2/*"],
+      "@parse/*": ["./src/features/notebook/renderer/pev2/parse/*"]
     },
     "plugins": [
       {
@@ -72,6 +72,6 @@
       }
     ]
   },
-  "exclude": ["node_modules", "dist", "src/features/notebook/renderer/pev2", "src/sw.ts"],
+  "exclude": ["node_modules", "dist", "src/sw.ts"],
   "include": ["src", "server", "shared", "lib", "scripts", "worker", "generated"]
 }

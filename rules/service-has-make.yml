@@ -5,8 +5,9 @@ message: A Context.Service needs `make`, so that its static layer can build it.
 note: |
   Put the implementation in `make`, and set
   `static readonly layer = Layer.effect(this, this.make)`.
-  A service that a scope provides for each request (the session cookie, the
-  request database) has no `make`: put `@perRequest` in its class's doc comment.
+  A service whose value the code that opens its scope supplies (a middleware
+  for each request, a Mount for its element) has no `make`: put
+  `@provided: <who provides it>` in its class's doc comment.
 rule:
   pattern: Context.Service<$$$TYPES>()($ID)
   not:
@@ -17,4 +18,4 @@ rule:
         - kind: export_statement
       follows:
         kind: comment
-        regex: "@perRequest"
+        regex: "@provided"

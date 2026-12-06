@@ -4,6 +4,7 @@
 
 import * as S from "effect/Schema";
 import { RelayRequest } from "../webview/relayProtocol";
+import { WebviewInitialized } from "../webview/webviewProtocol";
 
 // --- Webview messages ------------------------------------------------------
 //
@@ -20,18 +21,10 @@ export class OpenPlaygroundMessage extends S.Class<
   hash: S.String,
 }) {}
 
-/** The metadata panel's script has loaded and can take its first playground. */
-export class PanelInitializedMessage extends S.Class<
-  PanelInitializedMessage,
-  { readonly brand: unique symbol }
->("PanelInitializedMessage")({
-  type: S.Literal("initialized"),
-}) {}
-
 export const PlaygroundListMessage = S.Union([RelayRequest, OpenPlaygroundMessage]);
 
 export const PlaygroundPanelMessage = S.Union([
   RelayRequest,
-  PanelInitializedMessage,
+  WebviewInitialized,
   OpenPlaygroundMessage,
 ]);

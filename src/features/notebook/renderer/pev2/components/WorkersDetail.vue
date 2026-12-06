@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { inject, reactive } from "vue";
 import _ from "lodash";
-import type { Node, ViewOptions } from "@/interfaces";
-import { NodeProp, WorkerProp } from "@/enums";
+import type { Node, ViewOptions } from "@/parse/interfaces";
+import { NodeProp, WorkerProp } from "@/parse/enums";
 import { ViewOptionsKey } from "@/symbols";
-import { HelpService } from "@/services/help-service";
+import { HelpService } from "@/parse/help-service";
 import useNode from "@/node";
 import { formatNodeProp } from "@/filters";
 import { directive as vTippy } from "vue-tippy";

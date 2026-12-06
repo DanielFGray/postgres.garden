@@ -1,4 +1,5 @@
 import { boundaryErrors } from "@danielfgray/stompbox/http";
+import { Schema as S } from "effect";
 import { HttpApiMiddleware } from "effect/http-api";
 
 import { refusals } from "../errors.js";
@@ -14,3 +15,10 @@ export class FailureBoundary extends HttpApiMiddleware.Service<FailureBoundary>(
   "FailureBoundary",
   { error: [...boundaryErrors, ...refusals] },
 ) {}
+
+/**
+ * Every error the API answers with, as one Schema, for a client query's
+ * `error`. A failed transport or an answer that does not decode is a bug, not
+ * one of these.
+ */
+export const ApiError = S.Union([...boundaryErrors, ...refusals]);

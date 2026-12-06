@@ -17,8 +17,7 @@ export type FeedbackCategory = typeof FeedbackCategory.Type;
  * in the fragment), so a page URL may not travel to a log record with them
  * attached. Both the form and the endpoint run their URL through this.
  */
-export const sanitizePageUrl = (pageUrl: string): string =>
-  pageUrl.split(/[?#]/, 1)[0] ?? "";
+export const sanitizePageUrl = (pageUrl: string): string => pageUrl.split(/[?#]/, 1)[0] ?? "";
 
 /**
  * What the feedback form sends. `page_url` and `app_version` are attached by

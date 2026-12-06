@@ -3,11 +3,11 @@ import { computed, inject, reactive, ref, watch } from "vue";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
 import { HighlightedNodeIdKey, SelectedNodeIdKey, SelectNodeKey, ViewOptionsKey } from "@/symbols";
-import type { ViewOptions } from "@/interfaces";
-import { EstimateDirection, BufferLocation, NodeProp, Metric } from "../enums";
+import type { ViewOptions } from "@/parse/interfaces";
+import { EstimateDirection, BufferLocation, NodeProp, Metric } from "@/parse/enums";
 import LevelDivider from "@/components/LevelDivider.vue";
 import TimeTooltip from "@/components/tooltip/TimeTooltip.vue";
-import IoTooltip from "@/components/tooltip/IoTooltip.vue";
+import IoTable from "@/components/IoTable.vue";
 import useNode from "@/node";
 import { store } from "@/store";
 import type { FlattenedPlanNode } from "@/store";
@@ -82,8 +82,8 @@ const isHighlighted = computed(
         </div>
       </template>
       <TimeTooltip :node="node" v-if="diagramViewOptions.metric == Metric.time" />
-      <IoTooltip
-        :node="node"
+      <IoTable
+        :object="node"
         v-else-if="diagramViewOptions.metric == Metric.io"
         exclusive
         class="mb-0"

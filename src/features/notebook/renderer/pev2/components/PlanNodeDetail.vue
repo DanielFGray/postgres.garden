@@ -1,12 +1,16 @@
 <script lang="ts" setup>
 import { computed, inject, onBeforeMount, reactive, ref, watch } from "vue";
 import { directive as vTippy } from "vue-tippy";
-import type { Node, ViewOptions } from "@/interfaces";
-import { HelpService } from "@/services/help-service";
-import { EstimateDirection, NodeProp } from "@/enums";
+import type { Node, ViewOptions } from "@/parse/interfaces";
+import { HelpService } from "@/parse/help-service";
+import { EstimateDirection, NodeProp } from "@/parse/enums";
 import useNode from "@/node";
 import { store } from "@/store";
-import IoTooltip from "@/components/tooltip/IoTooltip.vue";
+import Approximative from "@/components/Approximative.vue";
+import BucketsDetail from "@/components/BucketsDetail.vue";
+import BuffersDetail from "@/components/BuffersDetail.vue";
+import IoTable from "@/components/IoTable.vue";
+import SortDetail from "@/components/SortDetail.vue";
 import WorkersDetail from "@/components/WorkersDetail.vue";
 import MiscDetail from "@/components/MiscDetail.vue";
 import { ViewOptionsKey } from "@/symbols";
@@ -226,6 +230,7 @@ watch(activeTab, () => {
             ></span>
           </span>
         </span>
+        <Approximative :node="node" />
       </div>
       <div v-if="rowsRemoved">
         <FontAwesomeIcon fixed-width :icon="faFilter" class="text-body-tertiary"></FontAwesomeIcon>
@@ -250,6 +255,7 @@ watch(activeTab, () => {
           v-tippy="{ allowHTML: true, content: filterDetailTooltip }"
           v-else
         ></FontAwesomeIcon>
+        <Approximative :node="node" />
       </div>
       <div v-if="node[NodeProp.HEAP_FETCHES]">
         <FontAwesomeIcon
@@ -292,60 +298,14 @@ watch(activeTab, () => {
         <b>Loops:</b>
         <span class="px-1">{{ formattedProp("ACTUAL_LOOPS") }} </span>
       </div>
+      <SortDetail :node="node" />
       <!-- general tab -->
     </div>
     <div class="tab-pane" :class="{ 'show active': activeTab === 'iobuffer' }">
       <!-- iobuffer tab -->
-      <IoTooltip :node="node" exclusive />
-      <table class="table table-sm">
-        <thead>
-          <tr>
-            <th>Blocks</th>
-            <td class="text-end" width="25%">Hit</td>
-            <td class="text-end" width="25%">Read</td>
-            <td class="text-end" width="25%">Dirtied</td>
-            <td class="text-end" width="25%">Written</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Shared</td>
-            <td class="text-end" v-html="formattedProp('EXCLUSIVE_SHARED_HIT_BLOCKS') || '-'"></td>
-            <td class="text-end" v-html="formattedProp('EXCLUSIVE_SHARED_READ_BLOCKS') || '-'"></td>
-            <td
-              class="text-end"
-              v-html="formattedProp('EXCLUSIVE_SHARED_DIRTIED_BLOCKS') || '-'"
-            ></td>
-            <td
-              class="text-end"
-              v-html="formattedProp('EXCLUSIVE_SHARED_WRITTEN_BLOCKS') || '-'"
-            ></td>
-          </tr>
-          <tr>
-            <td>Temp</td>
-            <td class="text-end bg-hatched"></td>
-            <td class="text-end" v-html="formattedProp('EXCLUSIVE_TEMP_READ_BLOCKS') || '-'"></td>
-            <td class="text-end bg-hatched"></td>
-            <td
-              class="text-end"
-              v-html="formattedProp('EXCLUSIVE_TEMP_WRITTEN_BLOCKS') || '-'"
-            ></td>
-          </tr>
-          <tr>
-            <td>Local</td>
-            <td class="text-end" v-html="formattedProp('EXCLUSIVE_LOCAL_HIT_BLOCKS') || '-'"></td>
-            <td class="text-end" v-html="formattedProp('EXCLUSIVE_LOCAL_READ_BLOCKS') || '-'"></td>
-            <td
-              class="text-end"
-              v-html="formattedProp('EXCLUSIVE_LOCAL_DIRTIED_BLOCKS') || '-'"
-            ></td>
-            <td
-              class="text-end"
-              v-html="formattedProp('EXCLUSIVE_LOCAL_WRITTEN_BLOCKS') || '-'"
-            ></td>
-          </tr>
-        </tbody>
-      </table>
+      <BucketsDetail :node="node" />
+      <IoTable :object="node" exclusive />
+      <BuffersDetail :object="node" />
       <div v-if="node[NodeProp.WAL_RECORDS] || node[NodeProp.WAL_BYTES]" class="mb-2">
         <b> <span class="more-info" v-tippy="'Write-Ahead Logging'">WAL</span>: </b>
         {{ formattedProp("WAL_RECORDS") }} records

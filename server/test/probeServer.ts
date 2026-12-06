@@ -51,6 +51,15 @@ export const requestProbe = Effect.fn(function* <A, E, R>(
     ),
   );
   const client = Context.get(served, HttpClient.HttpClient);
+  // Layer acquisition starts its own spans (a database pool connects eagerly,
+  // for example). Those are setup, not the request this probe serves, so only
+  // what the request starts is reported.
+  const builtAt = spans.length;
   const response = yield* client.execute(request);
-  return { status: response.status, body: yield* response.text, lines, spans };
+  return {
+    status: response.status,
+    body: yield* response.text,
+    lines,
+    spans: spans.slice(builtAt),
+  };
 }, Effect.scoped);

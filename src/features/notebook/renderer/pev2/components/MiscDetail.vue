@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { onBeforeMount, reactive, ref } from "vue";
 import _ from "lodash";
-import type { Node } from "@/interfaces";
-import { NodeProp } from "@/enums";
-import { shouldShowProp } from "@/services/help-service";
+import type { Node } from "@/parse/interfaces";
+import { NodeProp } from "@/parse/enums";
+import { shouldShowProp } from "@/parse/help-service";
 import { formatNodeProp } from "@/filters";
 const nodeProps = ref<
   {

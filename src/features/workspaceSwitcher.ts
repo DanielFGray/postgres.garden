@@ -5,11 +5,11 @@
 
 import * as vscode from "vscode";
 import { IWorkingCopyService, getService } from "@codingame/monaco-vscode-api";
-import { Context, DateTime, Effect, Layer, Option, pipe } from "effect";
+import { Context, DateTime, Effect, Layer, Match, Option, pipe } from "effect";
 import * as S from "effect/Schema";
 import { errorMessage } from "@danielfgray/stompbox/http/client";
 import { ApiCaller } from "../httpapi-client";
-import { readInitialData } from "../shared/dehydrate";
+import { InitialPage } from "../shell/pageState";
 import { toError } from "../shared/errors.js";
 import { CommitDetail } from "../../shared/api/playgrounds.js";
 import { navigateTo } from "../shared/navigation";
@@ -70,6 +70,7 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
   {
     make: Effect.gen(function* () {
       const { call } = yield* ApiCaller;
+      const initialPage = yield* InitialPage;
       const { replace: replaceWorkspace } = yield* LoadedWorkspace;
       const { withProgress } = yield* VSCode;
 
@@ -113,19 +114,23 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
             const playground = yield* call("apiPlaygrounds.playgroundByHash", (api) =>
               api.apiPlaygrounds.playgroundByHash({ params: { hash: playgroundHash } }),
             ).pipe(
-              Effect.catch((error) => {
-                if (error._tag === "NotFound") {
-                  return abandonLoad(`Playground not found: ${playgroundHash}`);
-                }
-                if (error._tag === "Unauthorized") {
-                  return abandonLoad("You don't have permission to view this playground");
-                }
-                return Effect.fail(
-                  new WorkspaceError({
-                    message: `Failed to fetch playground: ${errorMessage(error)}`,
-                  }),
-                );
-              }),
+              Effect.catch((error) =>
+                Match.value(error).pipe(
+                  Match.tag("NotFound", () =>
+                    abandonLoad(`Playground not found: ${playgroundHash}`),
+                  ),
+                  Match.tag("Unauthorized", () =>
+                    abandonLoad("You don't have permission to view this playground"),
+                  ),
+                  Match.orElse((other) =>
+                    Effect.fail(
+                      new WorkspaceError({
+                        message: `Failed to fetch playground: ${errorMessage(other)}`,
+                      }),
+                    ),
+                  ),
+                ),
+              ),
             );
 
             if (playground === null) return Failed.make({});
@@ -278,7 +283,7 @@ export class WorkspaceSwitcher extends Context.Service<WorkspaceSwitcher>()(
       const loadWorkspaceFromInitialData: Effect.Effect<void, Error> = replaceWorkspace(
         reportingEnd(
           Effect.gen(function* () {
-            const { route, commit } = readInitialData();
+            const { route, commit } = initialPage;
 
             if (route?.type === "shared") {
               // Already inside replaceWorkspace — reuse the content op, do not nest replace.
