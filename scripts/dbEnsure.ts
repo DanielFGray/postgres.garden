@@ -91,13 +91,12 @@ const mainProgram = Effect.gen(function* () {
   );
 
   // `ops dev db up` needs a login to the database host, so ask ops only when
-  // the database does not answer. Valkey is local; starting it again is a no-op.
+  // the database does not answer. It also starts the Valkey and writes its URL.
   const result = yield* dbTest(url, { maxTries: 0, verbose: false }).pipe(
     Effect.catch(() =>
       run("db:up").pipe(Effect.andThen(dbTest(url, { maxTries: 7, verbose: false }))),
     ),
   );
-  yield* run("valkey:up");
 
   yield* Effect.log("Database is ready");
   return result;

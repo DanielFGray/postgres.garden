@@ -23,7 +23,7 @@ A browser-based PostgreSQL development environment built on a full VSCode workbe
 ## Prerequisites
 
 - [Bun](https://bun.sh) (v1.x+)
-- [Docker](https://docs.docker.com/get-docker/) and Docker Compose (for PostgreSQL and Valkey)
+- [Docker](https://docs.docker.com/get-docker/) (`ops dev db up` runs PostgreSQL and Valkey in containers)
 
 ## Getting Started
 
@@ -56,7 +56,7 @@ Mail stays in memory on the dev server (`MAIL_PROVIDER=capture` in the generated
 ### What `bun run init` does
 
 1. **`env:init`** — generates a `.env` file with random passwords and sensible defaults
-2. **`db:setup`** — brings up the shared Postgres cluster (`ops dev db up`), Valkey, and runs migrations
+2. **`db:setup`** — runs `ops dev db up`, which starts the shared Postgres and Valkey and writes their URLs to `.env`, then runs migrations
 3. **`worker:schema`** — sets up the Graphile Worker job schema
 
 ### Manual setup (step by step)
@@ -64,7 +64,7 @@ Mail stays in memory on the dev server (`MAIL_PROVIDER=capture` in the generated
 ```bash
 bun install
 bun run env:init          # Generate .env
-bun run db:up             # Shared ops Postgres (ops-dev-pg17) + Valkey
+bun run db:up             # ops dev db up: shared Postgres and Valkey, URLs into .env
 bun run db:latest         # Apply migrations against the shared cluster
 bun run worker:schema     # Initialize worker schema
 bun run build:webviews    # Build the webviews
