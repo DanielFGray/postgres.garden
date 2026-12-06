@@ -128,7 +128,7 @@ const getHealth = Effect.fn(function* ({
   freshConnections = false,
 }: {
   readonly worker: Layer.Layer<Worker>;
-  readonly database?: Layer.Layer<ApiPool | OwnerPool, unknown>;
+  readonly database?: Layer.Layer<ApiPool | OwnerPool, Layer.Error<typeof DatabaseLive>>;
   readonly valkey?: Layer.Layer<Redis, Config.ConfigError | RedisError>;
   readonly freshConnections?: boolean;
 }) {
@@ -153,10 +153,7 @@ const getHealth = Effect.fn(function* ({
       Layer.provide(Layer.mergeAll(worker, valkey)),
     ),
     HttpClientRequest.get("/healthz"),
-  ).pipe(
-    Effect.provide(context),
-    Effect.ensuring(Deferred.succeed(release, undefined)),
-  );
+  ).pipe(Effect.provide(context), Effect.ensuring(Deferred.succeed(release, undefined)));
   yield* Effect.forEach(held, Fiber.join);
   return {
     status,
